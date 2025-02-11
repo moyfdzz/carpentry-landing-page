@@ -3,19 +3,17 @@
   /* Colors */
   --black: #1e1e1e;
   --gray: #e0e0e0;
-  --deep-walnut: #5d4037; /* Rich wood tone */
-  --warm-oak: #8d6e63; /* Lighter wood tone */
-  --soft-beige: #d7ccc8; /* Neutral and inviting */
-  --charcoal-gray: #424242; /* Contrast and sophistication */
-  --forest-green: #4caf50; /* Nature-inspired, fresh */
-  --golden-amber: #ffb300; /* Warm accent color */
-  --warm-white: #faf7f2; /* Clean and soft background */
+  --deep-walnut: #5d4037;
+  --warm-oak: #8d6e63;
+  --soft-beige: #d7ccc8;
+  --charcoal-gray: #424242;
+  --golden-amber: #ffb300;
+  --warm-white: #faf7f2;
   --deep-brown: #3e2f23;
   --warm-caramel: #a67b5b;
   --light-beige: #ede0d4;
   --rich-wood: #704214;
   --soft-wood: #c8b6a6;
-  --deep-gold: #e6a756;
   --copper: #d77a2b;
 
   /* Font */
