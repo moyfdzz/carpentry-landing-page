@@ -111,3 +111,45 @@ document.addEventListener("DOMContentLoaded", function () {
     transition: "cubic-bezier(0,0,0,1)",
   });
 });
+
+// Scroll Animation
+const sr = ScrollReveal({
+  origin: "bottom",
+  disntace: "60px",
+  duration: 1000,
+  delay: 100,
+  easing: "ease-in-out",
+});
+
+// Hero Section
+sr.reveal(".hero__slogan");
+sr.reveal(".hero__title", { delay: 400 });
+sr.reveal(".hero__description", { delay: 500 });
+sr.reveal(".hero__button", { delay: 600 });
+
+// About Section
+sr.reveal(".about__imgs");
+sr.reveal(".about__content", { delay: 400 });
+sr.reveal(".about__years-of-experience", { delay: 500 });
+sr.reveal(".about__services-diversity", { delay: 500 });
+
+// Services Section
+sr.reveal(".services");
+
+// FAQ Section
+sr.reveal(".FAQ__header");
+
+// FAQ Questions Reveal
+const delayIncrement = 100;
+let totalQuestions = 5;
+
+for (let i = 1; i <= totalQuestions; i++) {
+  const selector = `#question${i}`;
+  const delay = 400 + i * delayIncrement;
+
+  sr.reveal(selector, { delay });
+}
+
+// Contact Page
+sr.reveal(".contact__headline");
+sr.reveal(".contact__content", { delay: 400 });
