@@ -92,3 +92,22 @@ function toggleAccordion(accordionId) {
     accordionLink.setAttribute("aria-expanded", "true");
   }
 }
+
+// Index Page Parallax
+document.addEventListener("DOMContentLoaded", function () {
+  let aboutImg = document.getElementsByClassName("about__img");
+  let serviceImg = document.getElementsByClassName("service__img");
+
+  new simpleParallax(aboutImg, {
+    delay: 0.6,
+    scale: 1.1,
+    transition: "cubic-bezier(0,0,0,1)",
+  });
+
+  new simpleParallax(serviceImg, {
+    delay: 0.6,
+    scale: 1.1,
+    orientation: "left",
+    transition: "cubic-bezier(0,0,0,1)",
+  });
+});
