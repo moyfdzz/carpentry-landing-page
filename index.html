@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Responsiveness default settings -->
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Favicon link -->
+    <link rel="icon" type="image/png" href="assets/favicon/carpentry.png" />
+
+    <!-- CSS file link -->
+    <link rel="stylesheet" href="css/index.css" />
+
+    <!-- Icons link created with a SRI Hash Generator -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+      crossorigin="anonymous"
+    />
+
+    <!-- Font link -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Parallax effect link -->
+    <script src="https://cdn.jsdelivr.net/npm/simple-parallax-js@5.1.0/dist/simpleParallax.min.js"></script>
+
+    <!-- Swipper Library link -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+
+    <!-- Swiper JS link -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <!-- Scroll Reveal Library link -->
+    <script src="https://unpkg.com/scrollreveal"></script>
+
+    <title>Carpintería Lagos del Bosque</title>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <header class="header">
+      <div class="header__container">
+        <a href="index.html" class="logo">Carpintería Lagos del Bosque</a>
+        <nav class="nav">
+          <ul class="nav__links">
+            <li>
+              <a
+                href="index.html"
+                class="nav__link nav__link--active"
+                id="home-link"
+                >Inicio</a
+              >
+            </li>
+            <li>
+              <a href="index.html#about" class="nav__link" id="about-link"
+                >Nosotros</a
+              >
+            </li>
+            <li>
+              <a href="index.html#services" class="nav__link" id="services-link"
+                >Servicios</a
+              >
+            </li>
+            <li>
+              <a href="index.html#FAQ" class="nav__link" id="faq-link"
+                >Preguntas</a
+              >
+            </li>
+            <li>
+              <a href="contact.html" class="nav__link" id="contact-link"
+                >Contacto</a
+              >
+            </li>
+            <div class="button header__button--close-menu">
+              <i class="fas fa-times close-menu"></i>
+            </div>
+          </ul>
+        </nav>
+        <button
+          type="button"
+          class="button header__button"
+          onclick="window.location.href='contact.html'"
+        >
+          Contáctanos
+        </button>
+        <div class="button header__button--show-menu">
+          <i class="fas fa-bars show-menu"></i>
+        </div>
+      </div>
+    </header>
+    <!-- Navbar End -->
+
+    <main>
+      <!-- Hero Section -->
+      <section class="hero" id="home">
+        <div class="hero__container">
+          <div class="hero__content">
+            <h6 class="hero__slogan">
+              Transforma tu espacio, y dale vida a tus ideas
+            </h6>
+
+            <h1 class="hero__title">
+              Creaciones Artesanales en Madera para Hogares y Negocios
+            </h1>
+
+            <p class="hero__description">
+              Cada pieza que fabricamos combina precisión, calidad y diseño para
+              ofrecerte muebles y estructuras que reflejan tu estilo y
+              necesidades. Descubre la calidez y durabilidad de la carpintería
+              artesanal.
+            </p>
+
+            <div class="hero__button">
+              <button
+                type="button"
+                class="button hero__button--primary"
+                onclick="window.location.href='index.html#services'"
+              >
+                Ver servicios
+              </button>
+              <button
+                type="button"
+                class="button hero__button--secondary"
+                onclick="window.location.href='contact.html'"
+              >
+                Más información
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section Divider -->
+      <div class="divider"></div>
+
+      <!-- About Section -->
+      <section class="about" id="about">
+        <h1 class="about__title">¿Por qué elegirnos?</h1>
+        <div class="about__container">
+          <div class="about__imgs">
+            <img
+              src="assets/images/why-choose-us-image.webp"
+              alt="Imagen de elementos relacionados a una carpintería"
+              class="about__img"
+            />
+          </div>
+
+          <div class="about__content">
+            <h2>Transformamos tu hogar con calidad y diseño único.</h2>
+            <p>
+              Nos enorgullece la satisfacción de nuestros clientes, quienes
+              experimentan una transformación en sus espacios gracias a nuestras
+              soluciones personalizadas de carpintería.
+            </p>
+
+            <!-- Years of Experience -->
+            <div class="about__years-of-experience">
+              <div>
+                <h4><b>Años de Experiencia</b></h4>
+                <hr />
+              </div>
+              <h5>20+</h5>
+              <p>
+                Con años de experiencia en la carpintería, nos hemos
+                especializado en crear muebles y soluciones a medida que elevan
+                la funcionalidad y estética de cada hogar.
+              </p>
+            </div>
+
+            <!-- Services Diversity -->
+            <div class="about__services-diversity">
+              <div>
+                <h4><b>Nuestros Servicios</b></h4>
+                <hr />
+              </div>
+              <h5>10+</h5>
+              <p>
+                Descubre nuestros servicios de carpintería personalizados, desde
+                muebles a medida hasta remodelaciones completas. Cada proyecto
+                está diseñado para adaptarse a tus necesidades, brindándote
+                resultados duraderos y de alta calidad.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              class="button about__button btn--transparent"
+              onclick="window.location.href='contact.html'"
+            >
+              Obtener más información
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section Divider -->
+      <div class="divider"></div>
+
+      <!-- Services Section -->
+      <section class="services" id="services">
+        <div class="services__container">
+          <h1 class="services__title">Nuestros Servicios</h1>
+          <p class="services__description">
+            Aquí te presentamos los servicios que ofrecemos para transformar y
+            mejorar tus espacios, adaptándonos a tus necesidades y estilo.
+          </p>
+
+          <!-- Swiper -->
+          <div class="swiper">
+            <!-- Navigations Buttons -->
+            <div class="swiper__custom-nav">
+              <div class="swiper__custom-nav--prev">
+                <i class="fa-solid fa-arrow-left"></i>
+              </div>
+              <div class="swiper__custom-nav--next">
+                <i class="fa-solid fa-arrow-right"></i>
+              </div>
+            </div>
+            <!-- Slides -->
+            <div class="swiper-wrapper">
+              <!-- Service 1 -->
+              <div class="swiper-slide">
+                <div class="service__content">
+                  <div class="service__info">
+                    <h6 class="service__name">Muebles a Medida</h6>
+                  </div>
+                </div>
+                <img
+                  src="assets/images/personalized-furniture-image.jpg"
+                  alt="Imagen de toma de medidas"
+                  class="service__img"
+                />
+              </div>
+
+              <!-- Service 2 -->
+              <div class="swiper-slide">
+                <div class="service__content">
+                  <div class="service__info">
+                    <h6 class="service__name">Mobiliario para Oficina</h6>
+                  </div>
+                </div>
+                <img
+                  src="assets/images/office-furniture.jpg"
+                  alt="Imagen de mobiliario en oficina"
+                  class="service__img"
+                />
+              </div>
+
+              <!-- Service 3 -->
+              <div class="swiper-slide">
+                <div class="service__content">
+                  <div class="service__info">
+                    <h6 class="service__name">Mobiliario para Hogar</h6>
+                  </div>
+                </div>
+                <img
+                  src="assets/images/home-furniture.jpg"
+                  alt="Imagen de mobiliario para el hogar"
+                  class="service__img"
+                />
+              </div>
+
+              <!-- Service 4 -->
+              <div class="swiper-slide">
+                <div class="service__content">
+                  <div class="service__info">
+                    <h6 class="service__name">Fábrica de muebles</h6>
+                  </div>
+                </div>
+                <img
+                  src="assets/images/furniture-fabric.jpg"
+                  alt="Imagen de fábrica de muebles"
+                  class="service__img"
+                />
+              </div>
+
+              <!-- Service 5 -->
+              <div class="swiper-slide">
+                <div class="service__content">
+                  <div class="service__info">
+                    <h6 class="service__name">Restauración de Muebles</h6>
+                  </div>
+                </div>
+                <img
+                  src="assets/images/furniture-restoration.jpg"
+                  alt="Imagen de restauración de muebles"
+                  class="service__img"
+                />
+              </div>
+
+              <!-- Service 6 -->
+              <div class="swiper-slide">
+                <div class="service__content">
+                  <div class="service__info">
+                    <h6 class="service__name">Pintura y Acabados</h6>
+                  </div>
+                </div>
+                <img
+                  src="assets/images/painting-image.jpg"
+                  alt="Imagen de brocha pintando"
+                  class="service__img"
+                />
+              </div>
+
+              <!-- Service 7 -->
+              <div class="swiper-slide">
+                <div class="service__content">
+                  <div class="service__info">
+                    <h6 class="service__name">Reparación de Muebles</h6>
+                  </div>
+                </div>
+                <img
+                  src="assets/images/furniture-repair.jpg"
+                  alt="Imagen de reparación de muebles"
+                  class="service__img"
+                />
+              </div>
+
+              <!-- Service 8 -->
+              <div class="swiper-slide">
+                <div class="service__content">
+                  <div class="service__info">
+                    <h6 class="service__name">Instalación de Muebles</h6>
+                  </div>
+                </div>
+                <img
+                  src="assets/images/furniture-installation.jpg"
+                  alt="Imagen de instalación de muebles"
+                  class="service__img"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section Divider -->
+      <div class="divider"></div>
+
+      <!-- FAQ Section -->
+      <section class="FAQ" id="FAQ">
+        <div class="FAQ__container">
+          <div class="FAQ__header">
+            <h1 class="FAQ__title">PREGUNTAS FRECUENTES</h1>
+            <a href="contact.html" class="FAQ__button">
+              SOLICITA MAS INFORMACION
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+
+          <div class="accordion">
+            <div class="accordion__item" id="question1">
+              <a
+                href="javascript:void(0)"
+                class="accordion__link"
+                onclick="toggleAccordion('question1')"
+              >
+                <h3 class="accordion__title">
+                  ¿Cuánto cuesta un mueble personalizado?
+                </h3>
+                <i class="fa-solid fa-arrow-up" id="accordion-arrow"></i>
+              </a>
+              <div class="answer">
+                <p class="answer__text">
+                  El costo varía según el tamaño, materiales y diseño.
+                  Contáctanos para una cotización gratuita y sin compromiso.
+                </p>
+              </div>
+              <hr />
+            </div>
+
+            <div class="accordion__item" id="question2">
+              <a
+                href="javascript:void(0)"
+                class="accordion__link"
+                onclick="toggleAccordion('question2')"
+              >
+                <h3 class="accordion__title">
+                  ¿Cuánto tiempo tarda la fabricación de un mueble?
+                </h3>
+                <i class="fa-solid fa-arrow-up" id="accordion-arrow"></i>
+              </a>
+              <div class="answer">
+                <p class="answer__text">
+                  El tiempo de fabricación depende de la complejidad del diseño,
+                  los materiales seleccionados y la carga de trabajo en ese
+                  momento. Te daremos un estimado preciso al solicitar tu
+                  cotización.
+                </p>
+              </div>
+              <hr />
+            </div>
+
+            <div class="accordion__item" id="question3">
+              <a
+                href="javascript:void(0)"
+                class="accordion__link"
+                onclick="toggleAccordion('question3')"
+              >
+                <h3 class="accordion__title">¿Ofrecen envío e instalación?</h3>
+                <i class="fa-solid fa-arrow-up" id="accordion-arrow"></i>
+              </a>
+              <div class="answer">
+                <p class="answer__text">
+                  Sí, contamos con servicio de entrega e instalación para
+                  asegurar que tu mueble quede perfectamente colocado en su
+                  espacio.
+                </p>
+              </div>
+              <hr />
+            </div>
+
+            <div class="accordion__item" id="question4">
+              <a
+                href="javascript:void(0)"
+                class="accordion__link"
+                onclick="toggleAccordion('question4')"
+              >
+                <h3 class="accordion__title">
+                  ¿Pueden restaurar cualquier tipo de mueble?
+                </h3>
+                <i class="fa-solid fa-arrow-up" id="accordion-arrow"></i>
+              </a>
+              <div class="answer">
+                <p class="answer__text">
+                  Sí, restauramos muebles de madera, incluyendo reparación de
+                  daños, repintado y acabados personalizados.
+                </p>
+              </div>
+              <hr />
+            </div>
+
+            <div class="accordion__item" id="question5">
+              <a
+                href="javascript:void(0)"
+                class="accordion__link"
+                onclick="toggleAccordion('question5')"
+              >
+                <h3 class="accordion__title">
+                  ¿Qué materiales utilizan en la fabricación de muebles?
+                </h3>
+                <i class="fa-solid fa-arrow-up" id="accordion-arrow"></i>
+              </a>
+              <div class="answer">
+                <p class="answer__text">
+                  Trabajamos con una variedad de materiales de alta calidad,
+                  como madera maciza, triplay y otros según tus necesidades y
+                  preferencias.
+                </p>
+              </div>
+              <hr />
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Contact Callout -->
+    <section class="callout">
+      <div class="callout__container">
+        <h4 class="callout__title">
+          Transforma tus Espacios con Carpintería Lagos del Bosque
+        </h4>
+        <p class="callout__description">
+          Dale vida a tu hogar u oficina con muebles personalizados,
+          restauraciones de calidad y diseños únicos.
+          <br />
+          ¡Contáctanos hoy y hagamos realidad tu proyecto!
+        </p>
+        <button
+          type="button"
+          class="button callout__button"
+          onclick="window.location.href='contact.html'"
+        >
+          Contáctanos
+        </button>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer__container">
+        <div class="footer__contacts">
+          <a href="/"><h4>Carpintería Lagos del Bosque</h4></a>
+          <div>
+            <p>Monterrey</p>
+            <p>Nuevo León, México</p>
+            <p>+52 81 8162 1059</p>
+          </div>
+        </div>
+
+        <div class="footer__links">
+          <h4>Compañía</h4>
+          <div class="footer__link">
+            <a href="index.html">Inicio</a>
+            <a href="index.html#about">Nosotros</a>
+            <a href="index.html#services">Servicios</a>
+            <a href="contact.html">Contacto</a>
+          </div>
+        </div>
+
+        <div class="footer__links">
+          <h4>Nuestro Trabajo</h4>
+          <div class="footer__link">
+            <a
+              href="https://www.facebook.com/share/p/1Ap7uWaYVv/"
+              target="_blank"
+              >Pintura y Acabados</a
+            >
+            <a
+              href="https://www.facebook.com/share/p/19bKsxZjxq/"
+              target="_blank"
+              >Diseños Personalizados</a
+            >
+            <a
+              href="https://www.facebook.com/share/p/1CpVT6pewt/"
+              target="_blank"
+              >Creación e Instalación de Muebles</a
+            >
+          </div>
+        </div>
+
+        <div class="footer__links">
+          <h4>Soporte</h4>
+          <div class="footer__link">
+            <a href="index.html#FAQ">Preguntas Frecuentes</a>
+            <a href="index.html#services">Servicios</a>
+            <a href="contact.html">Contacto</a>
+          </div>
+        </div>
+        <div class="socials__section">
+          <h4>Redes sociales</h4>
+          <div class="socials">
+            <a
+              href="https://www.facebook.com/profile.php?id=61571669231540"
+              target="_blank"
+            >
+              <i class="fa-brands fa-square-facebook"></i>
+            </a>
+            <a href="https://www.instagram.com/carpinterialdb/" target="_blank">
+              <i class="fa-brands fa-square-instagram"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="copyright">
+        <div>
+          Icons made by
+          <a
+            href="https://www.flaticon.com/free-icons/toolbox"
+            title="toolbox icons"
+            >Toolbox icons created by Freepik - Flaticon</a
+          >
+        </div>
+        <p>
+          <span>&copy; 2025 Carpintería Lagos del Bosque</span>
+        </p>
+      </div>
+    </footer>
+
+    <script type="text/javascript" src="js/index.js"></script>
+  </body>
+</html>
