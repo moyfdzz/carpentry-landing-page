@@ -31,3 +31,64 @@ navLinks.forEach((link) => {
     e.target.classList.add("nav__link--active");
   });
 });
+
+// Swiper
+const swiper = new Swiper(".swiper", {
+  slidesPerView: 3,
+  direction: "horizontal",
+  lazyLoading: true,
+  spaceBetween: 7,
+  grabCursor: false,
+  centeredSlides: true,
+  loop: true,
+  keyboard: {
+    enabled: true,
+  },
+
+  // Responsive Breakpoints
+  breakpoints: {
+    320: {
+      slidesPerView: 1,
+      spaceBetween: 30,
+    },
+    768: {
+      slidesPerView: 1.5,
+      spaceBetween: 10,
+    },
+    1024: {
+      slidesPerView: 3,
+      spaceBetween: 10,
+    },
+    1440: {
+      slidesPerView: 3,
+      spaceBetween: 10,
+    },
+  },
+
+  // Navigation Arrows
+  navigation: {
+    nextEl: ".swiper__custom-nav--next",
+    prevEl: ".swiper__custom-nav--prev",
+  },
+});
+
+// FAQ Section
+function toggleAccordion(accordionId) {
+  const accordionItem = document.getElementById(accordionId);
+  const answer = accordionItem.querySelector(".answer");
+  const arrow = accordionItem.querySelector(".fa-arrow-up");
+
+  const accordionLink = accordionItem.querySelector(".accordion__link");
+
+  if (accordionItem.classList.contains("active")) {
+    accordionItem.classList.remove("active");
+    answer.style.maxHeight = "0";
+    arrow.style.transform = "rotate(0deg)";
+    accordionLink.setAttribute("aria-expanded", "false");
+  } else {
+    accordionItem.classList.add("active");
+    answer.style.maxHeight = answer.scrollHeight + "px";
+    arrow.style.transform = "rotate(180deg)";
+    accordionLink.setAttribute("aria-expanded", "true");
+  }
+}
