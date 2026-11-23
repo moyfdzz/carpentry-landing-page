@@ -21,6 +21,17 @@ updates:
       # TypeScript 6 and 7 are not supported yet by @astrojs/check and @typescript-eslint/parser.
       - dependency-name: typescript
         update-types: ["version-update:semver-major"]
+      # eslint-plugin-astro 3 needs ESLint 10 (same reason as above).
+      - dependency-name: eslint-plugin-astro
+        update-types: ["version-update:semver-major"]
+      # Font Awesome and Swiper are removed in CLB-13 and CLB-14; delete these two entries then.
+      - dependency-name: "@fortawesome/fontawesome-free"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: swiper
+        update-types: ["version-update:semver-major"]
+      # jsdom 31 has no benefit today; revisit with the next test-tooling update.
+      - dependency-name: jsdom
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: /
