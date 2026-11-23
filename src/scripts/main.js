@@ -1,3 +1,10 @@
+// Legacy script ported 1:1 from js/index.js (CLB-2). Later tickets replace it piece by piece
+// (CLB-8/15/17), so it is excluded from type checking until then.
+// @ts-nocheck
+import Swiper from "swiper/bundle";
+import ScrollReveal from "scrollreveal";
+import simpleParallax from "simple-parallax-js";
+
 // JavaScript for sticky navbar
 window.addEventListener("scroll", function () {
   const headerTag = this.document.querySelector("header");
@@ -93,6 +100,9 @@ function toggleAccordion(accordionId) {
   }
 }
 
+// The accordion links use inline onclick handlers, which need a global function
+window.toggleAccordion = toggleAccordion;
+
 // Index Page Parallax
 document.addEventListener("DOMContentLoaded", function () {
   let aboutImg = document.getElementsByClassName("about__img");
@@ -160,6 +170,9 @@ document.addEventListener("DOMContentLoaded", function () {
   const phoneInput = document.getElementById("phone");
   const emailInput = document.getElementById("email");
   const form = document.getElementById("contact-form");
+
+  // The home page has no contact form (fixes the TypeError that blocked the home page script)
+  if (!form) return;
 
   // Disable default HTML5 validation
   form.setAttribute("novalidate", "true");

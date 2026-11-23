@@ -1,0 +1,88 @@
+---
+// Ported 1:1. CLB-14 moves this list into src/data/services.js.
+const services = [
+  {
+    name: "Muebles a Medida",
+    image: "personalized-furniture-image.jpg",
+    alt: "Imagen de toma de medidas",
+  },
+  {
+    name: "Mobiliario para Oficina",
+    image: "office-furniture.jpg",
+    alt: "Imagen de mobiliario en oficina",
+  },
+  {
+    name: "Mobiliario para Hogar",
+    image: "home-furniture.jpg",
+    alt: "Imagen de mobiliario para el hogar",
+  },
+  {
+    name: "Fábrica de muebles",
+    image: "furniture-fabric.jpg",
+    alt: "Imagen de fábrica de muebles",
+  },
+  {
+    name: "Restauración de Muebles",
+    image: "furniture-restoration.jpg",
+    alt: "Imagen de restauración de muebles",
+  },
+  {
+    name: "Pintura y Acabados",
+    image: "painting-image.jpg",
+    alt: "Imagen de brocha pintando",
+  },
+  {
+    name: "Reparación de Muebles",
+    image: "furniture-repair.jpg",
+    alt: "Imagen de reparación de muebles",
+  },
+  {
+    name: "Instalación de Muebles",
+    image: "furniture-installation.jpg",
+    alt: "Imagen de instalación de muebles",
+  },
+];
+---
+
+<!-- Services Section -->
+<section class="services" id="services">
+  <div class="services__container">
+    <h1 class="services__title">Nuestros Servicios</h1>
+    <p class="services__description">
+      Aquí te presentamos los servicios que ofrecemos para transformar y mejorar
+      tus espacios, adaptándonos a tus necesidades y estilo.
+    </p>
+
+    <!-- Swiper -->
+    <div class="swiper">
+      <!-- Navigations Buttons -->
+      <div class="swiper__custom-nav">
+        <div class="swiper__custom-nav--prev">
+          <i class="fa-solid fa-arrow-left"></i>
+        </div>
+        <div class="swiper__custom-nav--next">
+          <i class="fa-solid fa-arrow-right"></i>
+        </div>
+      </div>
+      <!-- Slides -->
+      <div class="swiper-wrapper">
+        {
+          services.map((service) => (
+            <div class="swiper-slide">
+              <div class="service__content">
+                <div class="service__info">
+                  <h6 class="service__name">{service.name}</h6>
+                </div>
+              </div>
+              <img
+                src={`/assets/images/${service.image}`}
+                alt={service.alt}
+                class="service__img"
+              />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
