@@ -1,0 +1,43 @@
+---
+import "@fortawesome/fontawesome-free/css/all.min.css";
+import Header from "@components/Header.astro";
+import Callout from "@components/Callout.astro";
+import Footer from "@components/Footer.astro";
+
+const { title = "Carpintería Lagos del Bosque" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Responsiveness default settings -->
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Favicon link -->
+    <link rel="icon" type="image/png" href="/assets/favicon/carpentry.png" />
+
+    <!-- Font link -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>{title}</title>
+  </head>
+  <body>
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Callout />
+    <Footer />
+
+    <script>
+      import "../scripts/main.js";
+    </script>
+  </body>
+</html>

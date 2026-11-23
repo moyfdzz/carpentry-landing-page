@@ -1,2 +1,26 @@
 # carpentry-landing-page
-Landing page for carpentry
+
+Landing page for Carpintería Lagos del Bosque (Monterrey, Nuevo León). Built with Astro and deployed as a static site on Cloudflare.
+
+The refactor plan and ticket index are in [`docs/refactor-plan.md`](docs/refactor-plan.md).
+
+## Development
+
+Requires Node 22 (see `.nvmrc`).
+
+```sh
+npm install
+npm run dev       # dev server on http://localhost:4321
+npm run build     # static build to dist/
+npm run preview   # serve the build locally
+npm run check     # type check (JSDoc / checkJs)
+```
+
+## Routes
+
+| Path        | Page          |
+| ----------- | ------------- |
+| `/`         | Home          |
+| `/contacto` | Contact form  |
+
+`/index.html` and `/contact.html` redirect to `/` and `/contacto` with a 301.
