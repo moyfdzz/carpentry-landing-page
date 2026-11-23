@@ -72,7 +72,7 @@ Status as of 2026-11-23. Keep this table up to date in each PR.
 | CLB-3  | Quality tooling: ESLint, Prettier, Husky, commitlint     | M1 · Foundation       | Done      |
 | CLB-4  | Testing setup: Vitest, Playwright and axe                | M1 · Foundation       | Done      |
 | CLB-5  | CI, security workflow, Dependabot and CONTRIBUTING       | M1 · Foundation       | Done      |
-| CLB-6  | Agent docs: CLAUDE.md, agent notes, slash commands, ADRs | M1 · Foundation       | In review |
+| CLB-6  | Agent docs: CLAUDE.md, agent notes, slash commands, ADRs | M1 · Foundation       | Done      |
 | CLB-7  | Deploy on Cloudflare Workers Builds                      | M1 · Foundation       | Todo      |
 | CLB-8  | Design system: tokens and base components                | M2 · Design & Content | Todo      |
 | CLB-9  | Central site config                                      | M2 · Design & Content | Todo      |
@@ -97,6 +97,7 @@ Status as of 2026-11-23. Keep this table up to date in each PR.
 | CLB-25 | Launch on the custom domain                              | M4 · QA & Launch      | Todo      |
 | CLB-26 | CHANGELOG 2.0.0                                          | M4 · QA & Launch      | Todo      |
 | CLB-30 | Owner checks in production (pinned)                      | M4 · QA & Launch      | Todo      |
+| CLB-31 | Dependabot ignore rules for plan majors                  | M1 · Foundation       | In review |
 
 ## Order and dependencies
 
