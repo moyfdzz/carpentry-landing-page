@@ -44,7 +44,7 @@ Git hooks (Husky) run lint-staged on commit and commitlint on the message. Commi
 | `.github/`                      | Workflows, Dependabot and the PR template                          |
 | `.claude/`                      | Claude Code settings, slash commands and the format hook           |
 
-More detail: [`docs/architecture.md`](docs/architecture.md) for how it fits together, [`CONTRIBUTING.md`](CONTRIBUTING.md) for the flow (tickets, branches, commits, PRs, checks), and [`CLAUDE.md`](CLAUDE.md) and [`docs/agent-notes.md`](docs/agent-notes.md) for working with Claude Code.
+More detail: [`docs/architecture.md`](docs/architecture.md) for how it fits together, [`docs/deploy.md`](docs/deploy.md) for the Cloudflare deploy, [`CONTRIBUTING.md`](CONTRIBUTING.md) for the flow (tickets, branches, commits, PRs, checks), and [`CLAUDE.md`](CLAUDE.md) and [`docs/agent-notes.md`](docs/agent-notes.md) for working with Claude Code.
 
 ## Routes
 
