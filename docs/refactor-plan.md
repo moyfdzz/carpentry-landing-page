@@ -67,8 +67,8 @@ Status as of 2026-11-23. Keep this table up to date in each PR.
 
 | Ticket | Title | Milestone | Status |
 | --- | --- | --- | --- |
-| CLB-1 | Ticket infrastructure, refactor plan and PR template | M1 · Foundation | In progress |
-| CLB-2 | Scaffold Astro and port the site 1:1 | M1 · Foundation | Todo |
+| CLB-1 | Ticket infrastructure, refactor plan and PR template | M1 · Foundation | Done |
+| CLB-2 | Scaffold Astro and port the site 1:1 | M1 · Foundation | In review |
 | CLB-3 | Quality tooling: ESLint, Prettier, Husky, commitlint | M1 · Foundation | Todo |
 | CLB-4 | Testing setup: Vitest, Playwright and axe | M1 · Foundation | Todo |
 | CLB-5 | CI, security workflow, Dependabot and CONTRIBUTING | M1 · Foundation | Todo |
