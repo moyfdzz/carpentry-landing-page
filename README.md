@@ -16,7 +16,11 @@ npm run preview   # serve the build locally
 npm run check     # type check (JSDoc / checkJs)
 npm run lint      # ESLint (lint:fix to autofix)
 npm run format    # Prettier (format:check to only verify)
+npm test          # unit tests (Vitest, jsdom, Testing Library)
+npm run test:e2e  # end-to-end and accessibility tests (Playwright + axe) against a fresh build
 ```
+
+The first time, install the Playwright browser with `npx playwright install chromium`. To use a Chrome or Chromium you already have, set `PLAYWRIGHT_CHROMIUM_PATH` to its executable instead. The e2e tests run on a desktop and a Pixel 7 profile.
 
 Git hooks (Husky) run lint-staged on commit and commitlint on the message. Commits use Conventional Commits with the ticket as scope, for example `feat(CLB-14): add services catalog`; a commit without a `CLB-N` scope is rejected. Copy `.env.example` to `.env` for local variables (never commit `.env`).
 
