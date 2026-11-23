@@ -1,0 +1,45 @@
+# Architecture
+
+How the site is built and how a change reaches production. Decisions and their reasons are in [adr/](adr/README.md). Status: the site is built and tested with the flow below; the Cloudflare deployment (CLB-7) and the launch on the custom domain (CLB-25) are still pending, and production is the old Vercel project until then.
+
+## The site
+
+A static site: Astro renders every page to HTML at build time, so there is no server code and no database. The only code that runs in the browser is a small script (menu, carousel, accordion, scroll effects) and, from CLB-15, one React island for the contact form, which sends the message directly to Web3Forms from the visitor's browser.
+
+```mermaid
+flowchart LR
+  V[Visitor's browser] -->|HTML, CSS, JS, images| CF[Cloudflare Workers static assets]
+  CF -->|301 redirects from _redirects| V
+  V -->|contact form POST| W3F[Web3Forms]
+  W3F -->|email| O[Owner's inbox]
+```
+
+- Pages: `/` (home) and `/contacto`. `/index.html` and `/contact.html` redirect with a 301.
+- `build.format: "file"` emits `contacto.html`, which Cloudflare serves at `/contacto` without a trailing-slash redirect.
+- `@astrojs/cloudflare` turns the Astro `redirects` into a `_redirects` file and adds immutable cache headers for `/_astro/*`.
+- Images and the favicon are served from `public/assets` until CLB-12 and CLB-13 replace them.
+
+## How a change reaches production
+
+```mermaid
+flowchart LR
+  T[Ticket CLB-N in carpentry-tickets] --> B[Branch type/CLB-N-slug in a worktree]
+  B --> C[Commit with CLB-N scope: Husky, lint-staged, commitlint]
+  C --> R[Review with code-review, then PR]
+  R --> CI[GitHub Actions: checks, e2e, PR title, security]
+  CI --> M[Owner squash-merges into main]
+  M --> D[Cloudflare Workers Builds deploys main]
+```
+
+- Every PR is checked by GitHub Actions: Quality checks (lint, format, types, unit tests, build), End-to-end tests (Playwright on a desktop and a Pixel 7 profile, with axe), the PR title, and Security (gitleaks, CodeQL, dependency review).
+- Only the owner merges, and only with squash. Production deploys from `main` through Cloudflare Workers Builds; other branches get a preview URL (CLB-7).
+
+## Tests
+
+- Unit tests (Vitest, jsdom, Testing Library) sit next to the code.
+- End-to-end tests (`tests/e2e`) run against a fresh production build served by `astro preview`. Known problems of the ported site are marked with `test.fail()` and the ticket that fixes them.
+- Visual changes are compared against `main` at 390, 768, 1024, 1440 and 1920 px.
+
+## Tracking
+
+Tickets are issues in the private repository `moyfdzz/carpentry-tickets` (CLB-N = issue N), tracked in the Project "Carpentry tickets". The index of tickets and the owner's decisions are in [refactor-plan.md](refactor-plan.md). The pinned ticket CLB-30 lists what the owner must check in production.
