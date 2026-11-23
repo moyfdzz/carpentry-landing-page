@@ -1,0 +1,72 @@
+# Notes for coding agents
+
+What does not change from one session to the next. Read this before writing code.
+
+- **The state of the day** is not here: it is in `CLAUDE.local.md` (ignored by git, rewritten by `/handoff`), in the ticket In Progress or In Review, and in the memory folder of Claude Code.
+- **What the owner still has to check in production** is the pinned ticket CLB-30 of `moyfdzz/carpentry-tickets`.
+- The plan, the owner's decisions and the index of tickets are in [refactor-plan.md](refactor-plan.md). How to contribute is in [../CONTRIBUTING.md](../CONTRIBUTING.md). Public project facts and commands are in [../CLAUDE.md](../CLAUDE.md).
+
+Personal rules (attribution, secrets, confirmations) are in the owner's user-level `CLAUDE.md` and apply here too.
+
+## The owner
+
+The owner speaks Spanish: reply in Spanish, in simple language, and keep code, commits, PRs, technical docs and tickets in English. The site copy and `docs/ai-images.md` are in Spanish. The owner is not a shell expert: give exact copy-paste steps for **Windows PowerShell**, say what the result should look like, and give **one step at a time**. The owner is in Mexico (check `date` before writing a date).
+
+## Decided with the owner (do not reopen)
+
+- Hosting on **Cloudflare Workers** (Workers Builds); Vercel stays live until launch (CLB-25).
+- The site is in **Spanish only**, with the copy centralized so English can be added later.
+- Photorealistic AI images made with Gemini; the prompts and licence notes live in `docs/ai-images.md`.
+- Palette **Nogal + salvia** (tokens in the plan), fonts **Fraunces** (headings, logo) and **Inter** (body), a new logo and a social media kit.
+- **Squash merge only**, done by the owner; the PR title becomes the commit message; branches are deleted after the merge (repository settings, 2026-11-23).
+- The code repository is **public**. Anything committed is public: no secrets, no private notes.
+- Every visual change is checked at **390, 768, 1024, 1440 and 1920 px** (phone, tablet, laptop, desktop).
+- The Web3Forms key is public by design but in the history; CLB-15 moves it to `PUBLIC_WEB3FORMS_ACCESS_KEY` and the owner rotates it then.
+
+## The flow of a ticket
+
+1. **Branch.** One ticket per branch, cut from an up-to-date `main` in a worktree (`/start-ticket CLB-N`), named `type/CLB-N-slug` as the ticket says. Tickets are issues of the private `moyfdzz/carpentry-tickets`, titled `CLB-N: ...`, with the issue number equal to N. The Project "Carpentry tickets" is number 2 of the owner; its field **Status** has Todo, In Progress, In Review and Done.
+2. **Plan.** Say the plan and the decisions you need, with a recommendation for each. **A plan first for a big change even when the owner says "empieza"**: more than about 8 files, or a decision that changes what is built; wait for "sí". If the plan changes the scope of the ticket, say so, get the owner's OK and leave a comment on the ticket.
+3. **Build and check** (next section). Report faithfully what was verified and what was not.
+4. **Review before the push.** For a change to code, run `/code-review` yourself on the local branch before the first push (medium unless the owner asks for another level; `max` and `ultra` only when asked), check each finding against the code, fix the valid ones, run the checks again, and say in the PR which findings were left and why. So the PR opens once, already reviewed, and a finding is never public before it is fixed. Docs only: no review. **Exception:** a change to CI or a workflow only shows its result in a PR, so open the PR first and review while the checks run. Do not open follow-up tickets for findings of the same PR.
+5. **Lessons.** If the work taught something that will still be true in a month, add it to this file **before** `gh pr create`. No filler.
+6. **Commit, push and open the PR without asking** (standing order, 2026-11-23) when the checks are green. Use `.github/pull_request_template.md` (Summary with `Ticket: CLB-N`, Changes, Verification, "Not run, and why", README, Notes for the reviewer). Keep the README and `docs/refactor-plan.md` (the index) current in the same PR. The title is Conventional Commits with the scope `CLB-N`. **Merge, deploys, Cloudflare and DNS, CI and secrets, and permissions or hooks still need the owner**, except when the ticket itself is that change.
+7. **Watch the CI.** The workflows only run on a PR. After `gh pr create` use a `Monitor` with an `until` loop on `gh pr checks <n>`; there are no checks for a few seconds, so wait for the first job name before waiting for the rest. Do not re-run a job to hide a failure: read its log.
+8. **Merge** is the owner's ("ya hice merge"). Then: close the ticket by hand (`gh issue close <N> --repo moyfdzz/carpentry-tickets --reason completed`), move its card to Done, remove the worktree (`ExitWorktree`), and `git pull --ff-only` in the main checkout. **Add the checks of the feature to CLB-30** (what the owner should try in production) instead of only writing them in the chat.
+9. **One session per PR.** After the merge run `/handoff`, and start the next one in a new session ("continúa"). A long session carries the noise of old work and costs much more.
+
+Never write "close", "closes" or "fixes" next to a ticket number: the issue is closed by hand. Create a ticket only when the owner asks or agrees, after `gh issue list --repo moyfdzz/carpentry-tickets --state all --search "<words>"` for a duplicate. Never copy a ticket's text into this repository, a PR or a commit: it is private because it can hold findings that are not fixed yet.
+
+## Checks before each commit
+
+- `/run-checks`: `npm run lint`, `format:check`, `check`, `test`, `build` and `test:e2e`. A hook of `.claude/settings.json` formats each file that Write or Edit touches; a file changed by a script or a shell command still needs `npx prettier --write`.
+- Run the e2e suite with the installed Chrome: `PLAYWRIGHT_CHROMIUM_PATH="C:/Program Files/Google/Chrome/Application/chrome.exe" npm run test:e2e`. It always builds and serves a fresh build on port 4321 and never reuses a server: stop a leftover one first.
+- A change to how a page looks: compare it with `main` at the five widths. A pixel diff of full-page screenshots (Playwright with the installed Chrome, reduced motion) catches what the eye misses: the port of CLB-2 lost a space between "by" and a link, and the order of two stylesheets changed the height of a section.
+- Stage named files (`git add -A -- <named paths>`, never `git add .`), read `git diff --staged` for secrets, commit, then check `git status --short` and `git log --oneline -1`. Husky runs lint-staged and commitlint: never `--no-verify`. The scope must be `CLB-N` and the header at most 100 characters; if the hook rejects the message, nothing was committed: fix it with a new commit, never a force-push.
+- Check `git branch --show-current` before each commit.
+
+## Reporting
+
+Say what was verified, what was not and why, and never claim something works that was not tried. Do not write a number you did not count. Mocked tests only prove the code against the fixtures you wrote: say so. Do not state a cause you did not verify (a comment about "known contrast failures" was written before axe was ever asked). GitHub Actions stay pinned to a full commit SHA, ESLint stays on v9, and the stack is not replaced. Code reads like the code around it, and comments say why in plain English.
+
+## Traps of the tools on this machine
+
+- **Worktrees.** This project works in worktrees (`EnterWorktree`, one per ticket). The Bash tool there refuses compound commands that mention `git` (even `git` inside an API path such as `repos/x/git/ref`): one plain command per call, a script file for anything longer, and Write or Edit for files. A new worktree has no `node_modules`: `npm install` (it also installs Husky). A worktree is removed with `ExitWorktree`.
+- **Long commands.** A command with several heredocs, quotes or accents can fail and run nothing: write scripts and long texts with the Write tool into the job's temporary folder and run them with `node`; use `--body-file` with a literal path for PR bodies. Never chain `sleep`: use `Monitor` with an `until` loop to wait.
+- Git Bash turns an argument that starts with `/` into a Windows path (`/index.html` became `C:/Program Files/Git/index.html`): pass paths without the leading slash or set `MSYS_NO_PATHCONV=1`.
+- **A Python `http.server` locks its working folder on Windows**, so a rebuild of `dist/` fails with `EPERM`: serve a copy of the folder, and stop only the processes you started (find them by port with `Get-NetTCPConnection -LocalPort <port>`), never every `python`.
+- **`wrangler dev` works offline** and is the way to check `_redirects` and headers as Cloudflare serves them; `astro preview` also applies them.
+- **Windows PowerShell 5.1** corrupts accents when it reads a file with `Get-Content -Raw` and writes it back, and corrupts binary data piped to a native command: edit files with the Edit tool. The owner's PowerShell may block `npm.ps1`: use `npm.cmd`.
+- **Never undo an experiment with `git checkout -- <file>` or `git restore` on a file with uncommitted work**: it throws the work away. The project settings ask the owner before either runs; copy the file aside before the experiment.
+- **The permission classifier** blocks broad destructive commands (for example stopping every `python`); stop exactly what you started. History rewrites and force-pushes are never done without the owner: tell them what to type with the `!` prefix.
+- Do not edit a file by line number after another edit added lines to it: match on text. Prettier realigns Markdown tables, so a `sed` on a table row must match the new spacing.
+- The Bash tool has no `jq`: filter JSON with `gh ... --jq`.
+- **Memory of Claude Code** lives under `~/.claude/projects/<the project folder with dashes>/memory/`; copy the folder name from an existing path, a wrong dash creates a stray folder.
+
+## CI and deploys
+
+- The workflows run on pull requests and on `main`: Quality checks, End-to-end tests, PR title (its own workflow so it re-runs when the title is edited), and Security (gitleaks, CodeQL, dependency review, weekly). Dependency review needs the **Dependency graph** enabled in the repository settings.
+- The required checks of the ruleset for `main` are **Quality checks**, **End-to-end tests** and **PR title**.
+- **The e2e run installs its own Chromium** in CI (`npx playwright install --with-deps chromium`); the local `PLAYWRIGHT_CHROMIUM_PATH` is never set there.
+- Dependabot PR titles use the scope `chore(CLB-5)` so they pass commitlint; confirm the first one stays under 100 characters.
+- Deploys are Cloudflare Workers Builds from `main` (from CLB-7). Changing the Worker connection, DNS, variables or secrets is the owner's.
