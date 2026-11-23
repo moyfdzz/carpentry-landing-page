@@ -2,7 +2,7 @@
 
 Landing page for Carpintería Lagos del Bosque (Monterrey, Nuevo León). Built with Astro and deployed as a static site on Cloudflare.
 
-The refactor plan and ticket index are in [`docs/refactor-plan.md`](docs/refactor-plan.md).
+The refactor plan and ticket index are in [`docs/refactor-plan.md`](docs/refactor-plan.md). How to contribute (tickets, branches, commits, PRs, checks) is in [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## Development
 
