@@ -4,7 +4,7 @@ description: Write the state of the day into CLAUDE.local.md so the next session
 
 Rewrite `CLAUDE.local.md` (ignored by git) with the state of the project right now, so a new session can start from it. Keep the whole file **under 40 lines**: it is loaded in every session.
 
-**Where to write it:** in the root of the main checkout (the folder that holds the `.git` directory: `git rev-parse --git-common-dir` without the trailing `.git`), never inside a worktree, because a worktree is deleted when its PR is done and the file would go with it. Only one session runs `/handoff` at a time: it rewrites the whole file.
+**Where to write it:** in the root of the main checkout (the folder that holds the `.git` directory: `git rev-parse --git-common-dir` without the trailing `.git`), never inside a worktree, because a worktree is deleted when its PR is done and the file would go with it. A session isolated in a worktree cannot write there, so first leave it with `ExitWorktree` (action `keep`: the branch and its PR stay, and the worktree is removed after the merge) and then write the file. Only one session runs `/handoff` at a time: it rewrites the whole file.
 
 1. Look first: `git status --short`, `git branch --show-current`, `git log --oneline -5`, `gh pr list --repo moyfdzz/carpentry-landing-page`, and the ticket that is In Progress or In Review (`gh project item-list 2 --owner moyfdzz --limit 100 --format json`, the items whose status is In Progress or In Review; the issues are in `moyfdzz/carpentry-tickets`).
 2. Write these sections, in English, short:
