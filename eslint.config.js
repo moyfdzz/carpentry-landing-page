@@ -1,0 +1,112 @@
+import js from "@eslint/js";
+import globals from "globals";
+import astro from "eslint-plugin-astro";
+import tsParser from "@typescript-eslint/parser";
+import react from "eslint-plugin-react";
+import reactHooks from "eslint-plugin-react-hooks";
+import jsxA11y from "eslint-plugin-jsx-a11y";
+import jsdoc from "eslint-plugin-jsdoc";
+
+export default [
+  {
+    ignores: [
+      "dist/",
+      ".astro/",
+      ".wrangler/",
+      "node_modules/",
+      "public/",
+      "coverage/",
+      "playwright-report/",
+      "test-results/",
+      ".claude/worktrees/",
+    ],
+  },
+
+  js.configs.recommended,
+  ...astro.configs["flat/recommended"],
+  ...astro.configs["flat/jsx-a11y-recommended"],
+
+  {
+    languageOptions: {
+      globals: { ...globals.browser },
+    },
+  },
+
+  // Astro files use TypeScript syntax in the frontmatter (for example `interface Props`).
+  {
+    files: ["**/*.astro"],
+    languageOptions: {
+      parserOptions: { parser: tsParser },
+    },
+  },
+
+  // Config files, scripts and Claude hooks run in Node.
+  {
+    files: [
+      "*.config.{js,mjs,cjs}",
+      "scripts/**/*.mjs",
+      ".claude/hooks/**/*.mjs",
+    ],
+    languageOptions: {
+      globals: { ...globals.node },
+    },
+  },
+
+  // The FAQ still uses the original anchor-as-button markup so the look stays identical.
+  // CLB-17 rebuilds it with <details>; remove this override then.
+  {
+    files: ["src/components/Faq.astro"],
+    rules: { "astro/jsx-a11y/anchor-is-valid": "off" },
+  },
+
+  // React islands.
+  {
+    files: ["**/*.{jsx,tsx}"],
+    ...react.configs.flat.recommended,
+    settings: { react: { version: "detect" } },
+  },
+  {
+    files: ["**/*.{jsx,tsx}"],
+    ...react.configs.flat["jsx-runtime"],
+  },
+  {
+    // Props are described with JSDoc types, which the project type-checks with `astro check`.
+    files: ["**/*.{jsx,tsx}"],
+    rules: { "react/prop-types": "off" },
+  },
+  {
+    files: ["**/*.{jsx,tsx}"],
+    ...reactHooks.configs.flat.recommended,
+  },
+  {
+    // The jsx-a11y plugin itself is already registered by the Astro config
+    // above, so only its rules are added here (registering it twice fails).
+    files: ["**/*.{jsx,tsx}"],
+    languageOptions: jsxA11y.flatConfigs.recommended.languageOptions,
+    rules: jsxA11y.flatConfigs.recommended.rules,
+  },
+
+  // JSDoc is required on exported functions and components.
+  {
+    files: ["**/*.{js,jsx,mjs}"],
+    ...jsdoc.configs["flat/recommended"],
+    rules: {
+      ...jsdoc.configs["flat/recommended"].rules,
+      "jsdoc/require-jsdoc": [
+        "error",
+        {
+          publicOnly: true,
+          require: {
+            FunctionDeclaration: true,
+            ArrowFunctionExpression: true,
+            FunctionExpression: true,
+          },
+        },
+      ],
+      // TypeScript already checks the types, including DOM types such as ParentNode.
+      "jsdoc/no-undefined-types": "off",
+      "jsdoc/require-param-description": "error",
+      "jsdoc/require-returns-description": "error",
+    },
+  },
+];
