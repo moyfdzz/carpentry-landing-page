@@ -54,7 +54,7 @@ npm run test:e2e   # first time: npx playwright install chromium
 
 ## Dependencies
 
-Dependabot opens weekly pull requests for npm packages and GitHub Actions, grouped into one PR per ecosystem. Their titles use the scope `chore(CLB-5)` so they pass the PR title check. Review them like any other PR. ESLint stays on major version 9 until the React and accessibility plugins support ESLint 10.
+Dependabot opens weekly pull requests for npm packages and GitHub Actions. Minor and patch updates are grouped into one PR per ecosystem; major updates come as individual PRs. Their titles use the scope `chore(CLB-5)` so they pass the PR title check. Review them like any other PR. ESLint stays on major version 9 until the React and accessibility plugins support ESLint 10.
 
 Every GitHub Action is pinned to a full commit SHA with its version in a comment. Dependabot keeps both up to date; never replace a SHA with a tag.
 
