@@ -2,7 +2,7 @@
 
 What does not change from one session to the next. Read this before writing code.
 
-- **The state of the day** is not here: it is in `CLAUDE.local.md` (ignored by git, rewritten by `/handoff`), in the ticket In Progress or In Review, and in the memory folder of Claude Code.
+- **The state of the day** is not here: it is in `CLAUDE.local.md` (ignored by git, rewritten by `/handoff`) or, for a background session, in the `refactor-state` memory note of Claude Code; and in the ticket In Progress or In Review.
 - **What the owner still has to check in production** is the pinned ticket CLB-30 of `moyfdzz/carpentry-tickets`.
 - The plan, the owner's decisions and the index of tickets are in [refactor-plan.md](refactor-plan.md). How to contribute is in [../CONTRIBUTING.md](../CONTRIBUTING.md). Public project facts and commands are in [../CLAUDE.md](../CLAUDE.md).
 
@@ -51,7 +51,7 @@ Say what was verified, what was not and why, and never claim something works tha
 
 ## Traps of the tools on this machine
 
-- **Worktrees.** This project works in worktrees (`EnterWorktree`, one per ticket). The Bash tool there refuses compound commands that mention `git` (even `git` inside an API path such as `repos/x/git/ref`): one plain command per call, a script file for anything longer, and Write or Edit for files. A new worktree has no `node_modules`: `npm install` (it also installs Husky). A worktree is removed with `ExitWorktree`. While a session is inside a worktree it cannot edit files of the main checkout (the guard refuses), so `CLAUDE.local.md` is written after `ExitWorktree` with `keep`.
+- **Worktrees.** This project works in worktrees (`EnterWorktree`, one per ticket). The Bash tool there refuses compound commands that mention `git` (even `git` inside an API path such as `repos/x/git/ref`): one plain command per call, a script file for anything longer, and Write or Edit for files. A new worktree has no `node_modules`: `npm install` (it also installs Husky). A worktree is removed with `ExitWorktree`. A background session cannot edit any file of the main checkout (the guard refuses, ignored files too), so its handoff goes to the `refactor-state` memory note instead of `CLAUDE.local.md` (see `/handoff`).
 - **Long commands.** A command with several heredocs, quotes or accents can fail and run nothing: write scripts and long texts with the Write tool into the job's temporary folder and run them with `node`; use `--body-file` with a literal path for PR bodies. Never chain `sleep`: use `Monitor` with an `until` loop to wait.
 - Git Bash turns an argument that starts with `/` into a Windows path (`/index.html` became `C:/Program Files/Git/index.html`): pass paths without the leading slash or set `MSYS_NO_PATHCONV=1`.
 - **A Python `http.server` locks its working folder on Windows**, so a rebuild of `dist/` fails with `EPERM`: serve a copy of the folder, and stop only the processes you started (find them by port with `Get-NetTCPConnection -LocalPort <port>`), never every `python`.
