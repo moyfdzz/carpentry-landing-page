@@ -1,0 +1,50 @@
+# Carpintería Lagos del Bosque
+
+Landing page of a carpentry workshop in Monterrey, Nuevo León (Mexico): custom furniture, restoration, repairs and installation. This file holds only public project facts. Personal rules (attribution, secrets, git confirmations) live in each developer's user-level settings; private notes go in `CLAUDE.local.md` (gitignored).
+
+## Stack
+
+Astro 7 (static, prerendered) with one React 19 island (the contact form, from CLB-15), JavaScript with JSDoc and `checkJs`, plain CSS with design tokens (no Tailwind), deployed on Cloudflare Workers through `@astrojs/cloudflare`. Vitest, Playwright with axe, ESLint 9, Prettier, Husky, commitlint, GitHub Actions. Do not propose replacing these.
+
+- The site is Spanish only. Visible text lives in the components until CLB-9 and CLB-10 centralize it.
+- Node 22.23.4 or newer (`engines`, `.nvmrc`).
+
+## Commands
+
+| Command                           | What it does                                                       |
+| --------------------------------- | ------------------------------------------------------------------ |
+| `npm run dev`                     | Dev server at http://localhost:4321                                |
+| `npm run build`                   | Static build to `dist/` (client files in `dist/client`)            |
+| `npm run preview`                 | Serves the build with the Workers runtime                          |
+| `npm run lint` / `lint:fix`       | ESLint                                                             |
+| `npm run format` / `format:check` | Prettier (write / check)                                           |
+| `npm run check`                   | `astro check`: types of `.astro` files and JSDoc                   |
+| `npm test`                        | Vitest unit tests (jsdom)                                          |
+| `npm run test:e2e`                | Playwright on desktop and Pixel 7, with axe, against a fresh build |
+| `/run-checks`                     | Slash command that runs all of the above and reports               |
+
+## Folder map
+
+- `src/pages`: one file per route (`index.astro`, `contacto.astro`)
+- `src/layouts`, `src/components`: `BaseLayout`, header, footer, section components
+- `src/scripts/main.js`: the legacy browser script, ported 1:1 and replaced piece by piece (excluded from type checks until then)
+- `src/styles`: CSS (tokens and global styles arrive with CLB-8)
+- `public/`: static files served as they are (`assets/images`, favicon)
+- `tests/e2e`: Playwright tests. Unit tests sit next to the code as `*.test.js` or `*.test.jsx`
+- `astro.config.mjs`: redirects (`/index.html`, `/contact.html`), `build.format: "file"`, the Cloudflare adapter (off under Vitest)
+- `docs/`: [refactor-plan.md](docs/refactor-plan.md) (plan, owner decisions, ticket index), [agent-notes.md](docs/agent-notes.md), [architecture.md](docs/architecture.md) and `docs/adr/` (one record per major decision)
+- `.claude/`: `settings.json` (no attribution, the format hook, `ask` for `git restore`), `commands/` (`/start-ticket`, `/run-checks`, `/handoff`), `hooks/format.mjs`
+- `.github/`: workflows (CI, PR title, Security), Dependabot, the PR template
+
+## Conventions
+
+- One ticket (`CLB-N`) per branch, cut from an up-to-date `main`, e.g. `feature/CLB-14-services-catalog`. Tickets are issues of the **private** repository `moyfdzz/carpentry-tickets`, titled `CLB-N: <title>`, with the issue number equal to N, and a GitHub Project "Carpentry tickets" (Todo, In Progress, In Review, Done). They are private because they can hold findings that are not fixed yet: never copy their text into this public repository, a PR or a commit message. Use `gh issue ... --repo moyfdzz/carpentry-tickets`.
+- Conventional Commits with the ticket as scope: `feat(CLB-12): add services catalog`. commitlint enforces the `CLB-N` scope and a header of at most 100 characters. Never write close, closes or fixes next to a ticket number.
+- Git hooks (Husky): lint-staged runs ESLint and Prettier on staged files, and commitlint checks the message. Never bypass them with `--no-verify`.
+- PR with squash merge (the only type allowed), merged by the owner. The PR description says what changed, why, and how it was checked, using the template.
+- Code, commits, PRs, tickets and technical docs are in English; the site copy is in Spanish.
+- JSDoc on every exported function and component; ESLint enforces it. Keep pages accessible and usable on a phone; check a visual change at 390, 768, 1024, 1440 and 1920 px.
+- GitHub Actions are pinned to a full commit hash with the version in a comment. Dependabot proposes updates weekly; never switch a pin to a floating tag. ESLint stays on v9.
+- Secrets never go in the repo (it is public): names only in `.env.example`; real values in `.env` (ignored) or as Cloudflare variables and secrets.
+- Before each commit: `/run-checks`, then review `git diff --staged`. Stage named files, never `git add .`.
+- A change to the stack or to a major decision adds a new ADR (and marks the old one as superseded) instead of rewriting history.

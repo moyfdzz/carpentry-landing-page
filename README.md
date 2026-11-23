@@ -1,8 +1,15 @@
 # carpentry-landing-page
 
-Landing page for Carpintería Lagos del Bosque (Monterrey, Nuevo León). Built with Astro and deployed as a static site on Cloudflare.
+Landing page for Carpintería Lagos del Bosque, a carpentry workshop in Monterrey, Nuevo León (Mexico). The site is in Spanish.
 
-The refactor plan and ticket index are in [`docs/refactor-plan.md`](docs/refactor-plan.md). How to contribute (tickets, branches, commits, PRs, checks) is in [`CONTRIBUTING.md`](CONTRIBUTING.md).
+The site is being rebuilt in small tickets: the plan, the owner's decisions and the ticket index are in [`docs/refactor-plan.md`](docs/refactor-plan.md).
+
+## Stack
+
+- [Astro](https://astro.build) 7, static output, with one React 19 island for the contact form (from CLB-15)
+- JavaScript with JSDoc and type checking (`checkJs`), plain CSS with design tokens
+- Deployed on Cloudflare Workers through `@astrojs/cloudflare` (the migration from Vercel is CLB-7 and CLB-25)
+- Vitest, Playwright with axe, ESLint 9, Prettier, Husky, commitlint, GitHub Actions
 
 ## Development
 
@@ -23,6 +30,21 @@ npm run test:e2e  # end-to-end and accessibility tests (Playwright + axe) agains
 The first time, install the Playwright browser with `npx playwright install chromium`. To use a Chrome or Chromium you already have, set `PLAYWRIGHT_CHROMIUM_PATH` to its executable instead. The e2e tests run on a desktop and a Pixel 7 profile.
 
 Git hooks (Husky) run lint-staged on commit and commitlint on the message. Commits use Conventional Commits with the ticket as scope, for example `feat(CLB-14): add services catalog`; a commit without a `CLB-N` scope is rejected. Copy `.env.example` to `.env` for local variables (never commit `.env`).
+
+## Folder map
+
+| Path                            | What is in it                                                      |
+| ------------------------------- | ------------------------------------------------------------------ |
+| `src/pages`                     | One file per route                                                 |
+| `src/layouts`, `src/components` | The base layout, header, footer and the section components         |
+| `src/scripts`, `src/styles`     | The browser script and the CSS                                     |
+| `public/`                       | Files served as they are (images, favicon)                         |
+| `tests/e2e`                     | Playwright tests (unit tests sit next to the code)                 |
+| `docs/`                         | Plan, architecture, decision records (`adr/`) and notes for agents |
+| `.github/`                      | Workflows, Dependabot and the PR template                          |
+| `.claude/`                      | Claude Code settings, slash commands and the format hook           |
+
+More detail: [`docs/architecture.md`](docs/architecture.md) for how it fits together, [`CONTRIBUTING.md`](CONTRIBUTING.md) for the flow (tickets, branches, commits, PRs, checks), and [`CLAUDE.md`](CLAUDE.md) and [`docs/agent-notes.md`](docs/agent-notes.md) for working with Claude Code.
 
 ## Routes
 
