@@ -14,13 +14,17 @@ npm run dev       # dev server on http://localhost:4321
 npm run build     # static build to dist/
 npm run preview   # serve the build locally
 npm run check     # type check (JSDoc / checkJs)
+npm run lint      # ESLint (lint:fix to autofix)
+npm run format    # Prettier (format:check to only verify)
 ```
+
+Git hooks (Husky) run lint-staged on commit and commitlint on the message. Commits use Conventional Commits with the ticket as scope, for example `feat(CLB-14): add services catalog`; a commit without a `CLB-N` scope is rejected. Copy `.env.example` to `.env` for local variables (never commit `.env`).
 
 ## Routes
 
-| Path        | Page          |
-| ----------- | ------------- |
-| `/`         | Home          |
-| `/contacto` | Contact form  |
+| Path        | Page         |
+| ----------- | ------------ |
+| `/`         | Home         |
+| `/contacto` | Contact form |
 
 `/index.html` and `/contact.html` redirect to `/` and `/contacto` with a 301.

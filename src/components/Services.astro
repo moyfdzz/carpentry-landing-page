@@ -66,22 +66,20 @@ const services = [
       </div>
       <!-- Slides -->
       <div class="swiper-wrapper">
-        {
-          services.map((service) => (
-            <div class="swiper-slide">
-              <div class="service__content">
-                <div class="service__info">
-                  <h6 class="service__name">{service.name}</h6>
-                </div>
+        {services.map((service) => (
+          <div class="swiper-slide">
+            <div class="service__content">
+              <div class="service__info">
+                <h6 class="service__name">{service.name}</h6>
               </div>
-              <img
-                src={`/assets/images/${service.image}`}
-                alt={service.alt}
-                class="service__img"
-              />
             </div>
-          ))
-        }
+            <img
+              src={`/assets/images/${service.image}`}
+              alt={service.alt}
+              class="service__img"
+            />
+          </div>
+        ))}
       </div>
     </div>
   </div>

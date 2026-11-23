@@ -40,7 +40,7 @@ navLinks.forEach((link) => {
 });
 
 // Swiper
-const swiper = new Swiper(".swiper", {
+new Swiper(".swiper", {
   slidesPerView: 3,
   direction: "horizontal",
   lazyLoading: true,
@@ -228,7 +228,7 @@ document.addEventListener("DOMContentLoaded", function () {
       phoneInput.value.trim() === ""
     ) {
       errors.push(
-        "Por favor, ingresa tu número de teléfono para WhatsApp o Llamada."
+        "Por favor, ingresa tu número de teléfono para WhatsApp o Llamada.",
       );
       phoneInput.classList.add("error");
     } else if (

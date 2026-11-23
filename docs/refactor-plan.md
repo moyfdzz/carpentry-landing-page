@@ -65,38 +65,38 @@ Structure: `public/`, `src/{assets, pages, views, layouts, components, islands, 
 
 Status as of 2026-11-23. Keep this table up to date in each PR.
 
-| Ticket | Title | Milestone | Status |
-| --- | --- | --- | --- |
-| CLB-1 | Ticket infrastructure, refactor plan and PR template | M1 · Foundation | Done |
-| CLB-2 | Scaffold Astro and port the site 1:1 | M1 · Foundation | In review |
-| CLB-3 | Quality tooling: ESLint, Prettier, Husky, commitlint | M1 · Foundation | Todo |
-| CLB-4 | Testing setup: Vitest, Playwright and axe | M1 · Foundation | Todo |
-| CLB-5 | CI, security workflow, Dependabot and CONTRIBUTING | M1 · Foundation | Todo |
-| CLB-6 | Agent docs: CLAUDE.md, agent notes, slash commands, ADRs | M1 · Foundation | Todo |
-| CLB-7 | Deploy on Cloudflare Workers Builds | M1 · Foundation | Todo |
-| CLB-8 | Design system: tokens and base components | M2 · Design & Content | Todo |
-| CLB-9 | Central site config | M2 · Design & Content | Todo |
-| CLB-10 | Rewrite site copy | M2 · Design & Content | Todo |
-| CLB-11 | AI images guide | M2 · Design & Content | Todo |
-| CLB-12 | Generate and integrate AI images | M2 · Design & Content | Todo |
-| CLB-13 | Icons, favicon and web manifest | M2 · Design & Content | Todo |
-| CLB-27 | New logo | M2 · Design & Content | Todo |
-| CLB-28 | New typography: Fraunces and Inter | M2 · Design & Content | Todo |
-| CLB-29 | Social media kit | M2 · Design & Content | Todo |
-| CLB-14 | Services catalog with descriptions | M3 · Features | Todo |
-| CLB-15 | Contact form island | M3 · Features | Todo |
-| CLB-16 | WhatsApp button and contact links | M3 · Features | Todo |
-| CLB-17 | Accessible FAQ | M3 · Features | Todo |
-| CLB-18 | SEO: meta, structured data, sitemap and robots | M3 · Features | Todo |
-| CLB-19 | Service pages (optional) | M3 · Features | Todo |
-| CLB-20 | Real work gallery and testimonials (optional) | M3 · Features | Todo |
-| CLB-21 | Privacy notice | M3 · Features | Todo |
-| CLB-22 | Security headers | M3 · Features | Todo |
-| CLB-23 | Accessibility and responsive QA | M4 · QA & Launch | Todo |
-| CLB-24 | Lighthouse CI with budgets | M4 · QA & Launch | Todo |
-| CLB-25 | Launch on the custom domain | M4 · QA & Launch | Todo |
-| CLB-26 | CHANGELOG 2.0.0 | M4 · QA & Launch | Todo |
-| CLB-30 | Owner checks in production (pinned) | M4 · QA & Launch | Todo |
+| Ticket | Title                                                    | Milestone             | Status    |
+| ------ | -------------------------------------------------------- | --------------------- | --------- |
+| CLB-1  | Ticket infrastructure, refactor plan and PR template     | M1 · Foundation       | Done      |
+| CLB-2  | Scaffold Astro and port the site 1:1                     | M1 · Foundation       | Done      |
+| CLB-3  | Quality tooling: ESLint, Prettier, Husky, commitlint     | M1 · Foundation       | In review |
+| CLB-4  | Testing setup: Vitest, Playwright and axe                | M1 · Foundation       | Todo      |
+| CLB-5  | CI, security workflow, Dependabot and CONTRIBUTING       | M1 · Foundation       | Todo      |
+| CLB-6  | Agent docs: CLAUDE.md, agent notes, slash commands, ADRs | M1 · Foundation       | Todo      |
+| CLB-7  | Deploy on Cloudflare Workers Builds                      | M1 · Foundation       | Todo      |
+| CLB-8  | Design system: tokens and base components                | M2 · Design & Content | Todo      |
+| CLB-9  | Central site config                                      | M2 · Design & Content | Todo      |
+| CLB-10 | Rewrite site copy                                        | M2 · Design & Content | Todo      |
+| CLB-11 | AI images guide                                          | M2 · Design & Content | Todo      |
+| CLB-12 | Generate and integrate AI images                         | M2 · Design & Content | Todo      |
+| CLB-13 | Icons, favicon and web manifest                          | M2 · Design & Content | Todo      |
+| CLB-27 | New logo                                                 | M2 · Design & Content | Todo      |
+| CLB-28 | New typography: Fraunces and Inter                       | M2 · Design & Content | Todo      |
+| CLB-29 | Social media kit                                         | M2 · Design & Content | Todo      |
+| CLB-14 | Services catalog with descriptions                       | M3 · Features         | Todo      |
+| CLB-15 | Contact form island                                      | M3 · Features         | Todo      |
+| CLB-16 | WhatsApp button and contact links                        | M3 · Features         | Todo      |
+| CLB-17 | Accessible FAQ                                           | M3 · Features         | Todo      |
+| CLB-18 | SEO: meta, structured data, sitemap and robots           | M3 · Features         | Todo      |
+| CLB-19 | Service pages (optional)                                 | M3 · Features         | Todo      |
+| CLB-20 | Real work gallery and testimonials (optional)            | M3 · Features         | Todo      |
+| CLB-21 | Privacy notice                                           | M3 · Features         | Todo      |
+| CLB-22 | Security headers                                         | M3 · Features         | Todo      |
+| CLB-23 | Accessibility and responsive QA                          | M4 · QA & Launch      | Todo      |
+| CLB-24 | Lighthouse CI with budgets                               | M4 · QA & Launch      | Todo      |
+| CLB-25 | Launch on the custom domain                              | M4 · QA & Launch      | Todo      |
+| CLB-26 | CHANGELOG 2.0.0                                          | M4 · QA & Launch      | Todo      |
+| CLB-30 | Owner checks in production (pinned)                      | M4 · QA & Launch      | Todo      |
 
 ## Order and dependencies
 
