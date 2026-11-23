@@ -1,0 +1,32 @@
+---
+// A raised box for a piece of content (a service, a testimonial). Use `as="li"` inside a list.
+interface Props {
+  as?: "article" | "div" | "li";
+  class?: string;
+}
+
+const { as: Tag = "article", class: className = "" } = Astro.props;
+---
+
+<Tag class:list={["card", className]}>
+  <slot />
+</Tag>
+
+<style>
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    background-color: var(--color-surface-raised);
+    color: var(--color-text);
+    border: 0.1rem solid var(--color-surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow var(--duration-base) var(--ease);
+  }
+
+  .card:hover {
+    box-shadow: var(--shadow-md);
+  }
+</style>

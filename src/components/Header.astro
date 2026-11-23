@@ -1,3 +1,7 @@
+---
+import Button from "@components/Button.astro";
+---
+
 <!-- Navbar -->
 <header class="header">
   <div class="header__container">
@@ -36,13 +40,9 @@
         </div>
       </ul>
     </nav>
-    <button
-      type="button"
-      class="button header__button"
-      onclick="window.location.href='/contacto'"
-    >
+    <Button href="/contacto" class="header__button">
       Contáctanos
-    </button>
+    </Button>
     <div class="button header__button--show-menu">
       <i class="fas fa-bars show-menu"></i>
     </div>

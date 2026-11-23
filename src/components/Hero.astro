@@ -1,3 +1,7 @@
+---
+import Button from "@components/Button.astro";
+---
+
 <!-- Hero Section -->
 <section class="hero" id="home">
   <div class="hero__container">
@@ -17,20 +21,10 @@
       </p>
 
       <div class="hero__button">
-        <button
-          type="button"
-          class="button hero__button--primary"
-          onclick="window.location.href='/#services'"
-        >
-          Ver servicios
-        </button>
-        <button
-          type="button"
-          class="button hero__button--secondary"
-          onclick="window.location.href='/contacto'"
-        >
+        <Button href="/#services">Ver servicios</Button>
+        <Button href="/contacto" variant="secondary">
           Más información
-        </button>
+        </Button>
       </div>
     </div>
   </div>

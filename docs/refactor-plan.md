@@ -74,7 +74,7 @@ Status as of 2026-11-23. Keep this table up to date in each PR.
 | CLB-5  | CI, security workflow, Dependabot and CONTRIBUTING       | M1 · Foundation       | Done      |
 | CLB-6  | Agent docs: CLAUDE.md, agent notes, slash commands, ADRs | M1 · Foundation       | Done      |
 | CLB-7  | Deploy on Cloudflare Workers Builds                      | M1 · Foundation       | In review |
-| CLB-8  | Design system: tokens and base components                | M2 · Design & Content | Todo      |
+| CLB-8  | Design system: tokens and base components                | M2 · Design & Content | In review |
 | CLB-9  | Central site config                                      | M2 · Design & Content | Todo      |
 | CLB-10 | Rewrite site copy                                        | M2 · Design & Content | Todo      |
 | CLB-11 | AI images guide                                          | M2 · Design & Content | Todo      |

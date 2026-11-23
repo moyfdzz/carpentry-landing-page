@@ -1,0 +1,41 @@
+---
+// A small label such as a category or a status. Tones keep their text contrast: neutral and
+// accent on the soft surface, primary with light text.
+interface Props {
+  tone?: "neutral" | "primary" | "accent";
+  class?: string;
+}
+
+const { tone = "neutral", class: className = "" } = Astro.props;
+---
+
+<span class:list={["badge", `badge--${tone}`, className]}>
+  <slot />
+</span>
+
+<style>
+  .badge {
+    display: inline-block;
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-pill);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.04em;
+  }
+
+  .badge--neutral {
+    background-color: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  .badge--primary {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .badge--accent {
+    background-color: var(--color-surface);
+    color: var(--color-accent-strong);
+  }
+</style>

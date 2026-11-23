@@ -1,3 +1,7 @@
+---
+import Button from "@components/Button.astro";
+---
+
 <!-- Contact Callout -->
 <section class="callout">
   <div class="callout__container">
@@ -10,12 +14,8 @@
       <br />
       ¡Contáctanos hoy y hagamos realidad tu proyecto!
     </p>
-    <button
-      type="button"
-      class="button callout__button"
-      onclick="window.location.href='/contacto'"
-    >
+    <Button href="/contacto" variant="light">
       Contáctanos
-    </button>
+    </Button>
   </div>
 </section>

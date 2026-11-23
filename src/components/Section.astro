@@ -1,0 +1,49 @@
+---
+// A page section with consistent vertical spacing and a centered container. `tone` picks the
+// background: the page color, the soft surface, or the green primary.
+interface Props {
+  id?: string;
+  tone?: "default" | "surface" | "primary";
+  class?: string;
+}
+
+const { id, tone = "default", class: className = "" } = Astro.props;
+---
+
+<section id={id} class:list={["section", `section--${tone}`, className]}>
+  <div class="section__inner">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .section {
+    padding-block: var(--space-8);
+  }
+
+  @media screen and (min-width: 768px) {
+    .section {
+      padding-block: var(--space-10);
+    }
+  }
+
+  .section__inner {
+    width: var(--container-width);
+    margin: 0 auto;
+  }
+
+  .section--default {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+  }
+
+  .section--surface {
+    background-color: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  .section--primary {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+</style>

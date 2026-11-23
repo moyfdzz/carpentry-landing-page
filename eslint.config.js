@@ -52,6 +52,14 @@ export default [
     },
   },
 
+  // Unit tests may read project files (tokens, styles) with Node.
+  {
+    files: ["src/**/*.test.{js,jsx}"],
+    languageOptions: {
+      globals: { ...globals.node },
+    },
+  },
+
   // The FAQ still uses the original anchor-as-button markup so the look stays identical.
   // CLB-17 rebuilds it with <details>; remove this override then.
   {

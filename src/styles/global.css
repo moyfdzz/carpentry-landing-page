@@ -1,0 +1,73 @@
+/* Base styles shared by every page (CLB-8). Values come from tokens.css. */
+html {
+  box-sizing: border-box;
+  font-size: 62.5%;
+  scroll-behavior: smooth;
+}
+
+*,
+*:before,
+*:after {
+  box-sizing: inherit;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-decoration: none;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  line-height: 1.2;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  color: var(--color-text);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+
+a {
+  color: unset;
+  text-decoration: none;
+}
+
+/* A visible focus ring for keyboard users. The outline is never removed anywhere else. */
+:focus-visible {
+  outline: 0.3rem solid var(--color-focus);
+  outline-offset: 0.3rem;
+}
+
+/* Dark surfaces use the light accent so the ring keeps its contrast. */
+.header,
+.footer,
+.callout {
+  --color-focus: var(--color-accent-light);
+}
+
+/* Respect the "reduce motion" setting of the device. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *:before,
+  *:after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
