@@ -30,7 +30,7 @@ for (const { name, path } of pages) {
         "Horizontal overflow of the home page on phones, fixed in CLB-23",
       );
       await page.goto(path);
-      await page.waitForLoadState("load");
+      await page.waitForLoadState("networkidle");
       const { scrollWidth, clientWidth } = await page.evaluate(() => ({
         scrollWidth: document.documentElement.scrollWidth,
         clientWidth: document.documentElement.clientWidth,

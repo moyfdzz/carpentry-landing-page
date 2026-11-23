@@ -6,8 +6,9 @@ const pages = [
   { name: "contact", path: "/contacto" },
 ];
 
-// Fails on critical violations. The full WCAG 2.2 AA sweep (serious ones included, in every
-// state) is CLB-23; see the note in the report below.
+// Fails on critical violations only, on purpose: serious ones are not gated yet on the ported
+// pages. CLB-23 widens this to every page and state and turns the gate into "no serious or
+// critical".
 for (const { name, path } of pages) {
   test(`axe finds no critical violations on the ${name} page`, async ({
     page,

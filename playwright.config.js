@@ -26,7 +26,9 @@ export default defineConfig({
   webServer: {
     command: `npm run build && npx astro preview --port ${PORT}`,
     url: `http://localhost:${PORT}`,
-    reuseExistingServer: !process.env.CI,
+    // Always build and serve fresh output, so a leftover dev or preview server on the port is
+    // never tested by mistake (stop it first if the port is busy).
+    reuseExistingServer: false,
     timeout: 120_000,
   },
 });
