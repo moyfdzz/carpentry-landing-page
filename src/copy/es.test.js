@@ -98,12 +98,36 @@ describe("components take their text from the copy", () => {
     expect(files.length).toBeGreaterThan(8);
   });
 
+  /**
+   * Drops every part of a source file that starts with `open` and ends with `close`. This reads
+   * our own components in a test; it is not an HTML sanitizer.
+   * @param {string} text Source to cut.
+   * @param {string} open Start of a part to drop.
+   * @param {string} close End of a part to drop.
+   * @returns {string} The source without those parts.
+   */
+  function cut(text, open, close) {
+    let rest = text;
+    let start = rest.indexOf(open);
+    while (start !== -1) {
+      const end = rest.indexOf(close, start + open.length);
+      rest =
+        end === -1
+          ? rest.slice(0, start)
+          : rest.slice(0, start) + rest.slice(end + close.length);
+      start = rest.indexOf(open);
+    }
+    return rest;
+  }
+
   it.each(files)("%s has no text written in its markup", (file) => {
-    const template = readFileSync(join(dir, file), "utf8")
-      .replace(/^---[\s\S]*?---/, "")
-      .replace(/<!--[\s\S]*?-->/g, "")
-      .replace(/<style[\s\S]*?<\/style>/g, "")
-      .replace(/<script[\s\S]*?<\/script>/g, "");
+    const source = readFileSync(join(dir, file), "utf8");
+    const template = [
+      ["---", "---"],
+      ["<!--", "-->"],
+      ["<style", "</style>"],
+      ["<script", "</script>"],
+    ].reduce((text, [open, close]) => cut(text, open, close), source);
     const hasWords = (/** @type {string} */ text) => /\p{L}{2}/u.test(text);
     // Text between tags, once the {expressions} are gone.
     const texts = [
