@@ -84,5 +84,7 @@
   --container-width: min(85%, 1300px);
   --container-wide: min(95%, 150rem);
   --target-size: 4.4rem; /* minimum height of a tap target */
+  --float-size: 5.6rem; /* the floating WhatsApp button */
+  --z-float: 900; /* under the header, so the open menu covers it */
   --z-header: 1000;
 }

@@ -14,7 +14,12 @@ const copy = es.callout;
       <Button href="/contacto" variant="light">
         {copy.primaryCta}
       </Button>
-      <Button href={whatsappUrl()} target="_blank" variant="outline-light">
+      <!-- Same first message as the floating button: both links have the same name. -->
+      <Button
+        href={whatsappUrl(es.whatsappButton.message)}
+        target="_blank"
+        variant="outline-light"
+      >
         {copy.whatsappCta}
       </Button>
     </div>

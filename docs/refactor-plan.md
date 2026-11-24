@@ -85,9 +85,9 @@ Status as of 2026-11-24. Keep this table up to date in each PR.
 | CLB-29 | Social media kit                                         | M2 · Design & Content | Todo      |
 | CLB-14 | Services catalog with descriptions                       | M3 · Features         | Done      |
 | CLB-15 | Contact form island                                      | M3 · Features         | Todo      |
-| CLB-16 | WhatsApp button and contact links                        | M3 · Features         | Todo      |
+| CLB-16 | WhatsApp button and contact links                        | M3 · Features         | In review |
 | CLB-17 | Accessible FAQ                                           | M3 · Features         | Done      |
-| CLB-18 | SEO: meta, structured data, sitemap and robots           | M3 · Features         | In review |
+| CLB-18 | SEO: meta, structured data, sitemap and robots           | M3 · Features         | Done      |
 | CLB-19 | Service pages (optional)                                 | M3 · Features         | Todo      |
 | CLB-20 | Real work gallery and testimonials (optional)            | M3 · Features         | Todo      |
 | CLB-21 | Privacy notice                                           | M3 · Features         | Todo      |

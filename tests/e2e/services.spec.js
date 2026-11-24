@@ -6,6 +6,27 @@ test.describe("services catalog", () => {
     await page.waitForLoadState("networkidle");
   });
 
+  test("every service has a WhatsApp quote link whose message names the service", async ({
+    page,
+  }) => {
+    const cards = page.locator("#services .service-card");
+    for (const card of await cards.all()) {
+      const name = (await card.locator("h2").innerText()).toLowerCase();
+      const link = card.getByRole("link", {
+        name: `Cotizar por WhatsApp: ${name}`,
+        exact: true,
+      });
+      await expect(link).toHaveText("Cotizar por WhatsApp");
+      await expect(link).toHaveAttribute("target", "_blank");
+      await expect(link).toHaveAttribute("rel", /noopener/);
+      const url = new URL((await link.getAttribute("href")) ?? "");
+      expect(url.origin + url.pathname).toBe("https://wa.me/528181621059");
+      expect(url.searchParams.get("text")).toBe(
+        `Hola, me interesa cotizar un trabajo de ${name}.`,
+      );
+    }
+  });
+
   test("every service shows its name, summary, what it includes and a quote link", async ({
     page,
   }) => {
@@ -78,7 +99,7 @@ test.describe("services catalog", () => {
   }) => {
     const track = page.locator("[data-carousel-track]");
     const last = page.locator("#services .service-card").last();
-    await last.getByRole("link").focus();
+    await last.getByRole("link").first().focus();
     await expect
       .poll(() => track.evaluate((element) => element.scrollLeft))
       .toBeGreaterThan(0);

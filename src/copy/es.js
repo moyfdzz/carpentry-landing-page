@@ -86,6 +86,12 @@ export const es = {
     cta: "Contáctanos",
   },
 
+  // The floating WhatsApp button of every page.
+  whatsappButton: {
+    label: "Escríbenos por WhatsApp",
+    message: "Hola, vi su página y me gustaría cotizar un proyecto.",
+  },
+
   hero: {
     eyebrow: `Carpintería en ${site.city}`,
     title: `Muebles de madera a medida, hechos a mano en ${site.city}`,
@@ -148,6 +154,20 @@ export const es = {
      * @returns {string} The link name.
      */
     quoteLabel: (name) => `Cotizar ${name.toLowerCase()}`,
+    whatsappCta: "Cotizar por WhatsApp",
+    /**
+     * Accessible name of a card's WhatsApp link: the visible text plus the service.
+     * @param {string} name Name of the service.
+     * @returns {string} The link name.
+     */
+    whatsappLabel: (name) => `Cotizar por WhatsApp: ${name.toLowerCase()}`,
+    /**
+     * Message the WhatsApp chat starts with, so the workshop knows which service it is about.
+     * @param {string} name Name of the service.
+     * @returns {string} The message.
+     */
+    whatsappMessage: (name) =>
+      `Hola, me interesa cotizar un trabajo de ${name.toLowerCase()}.`,
     // One entry per service of src/data/services.js, by id.
     items: {
       custom: {
@@ -353,10 +373,22 @@ export const es = {
 
 /**
  * Link that opens a WhatsApp chat with the workshop.
+ * @param {string} [message] Text to write in the chat for the visitor, who can still edit it.
  * @returns {string} The `wa.me` address.
  */
-export function whatsappUrl() {
-  return `https://wa.me/${site.whatsapp}`;
+export function whatsappUrl(message) {
+  const url = `https://wa.me/${site.whatsapp}`;
+  return message ? `${url}?text=${encodeURIComponent(message)}` : url;
+}
+
+/**
+ * `mailto:` link of the workshop email.
+ * @param {string | null} [email] Address to link to; the one of the site config by default.
+ * @returns {string | null} The `mailto:` address, or null while there is no email, so the
+ *   site hides the link.
+ */
+export function emailUrl(email = site.email) {
+  return email ? `mailto:${email}` : null;
 }
 
 /**
