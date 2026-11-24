@@ -31,7 +31,8 @@ Astro 7 (static, prerendered) with one React 19 island (the contact form, from C
 - `src/layouts`, `src/components`: `BaseLayout`, header, footer, section components
 - `src/scripts/main.js`: the legacy browser script, ported 1:1 and replaced piece by piece (excluded from type checks until then)
 - `src/styles`: `tokens.css` (the only place with color, size and timing values), `global.css` (base styles, focus ring, reduced motion) and the page stylesheets
-- `public/`: static files served as they are (`assets/images`, favicon)
+- `src/assets/images/ai/`: the site images (WebP, under 200 KB each), used with `<Image>` of `astro:assets` through the `@assets` alias; `docs/ai-images.md` says how they are made
+- `public/`: static files served as they are (favicon, `og-image.jpg`)
 - `tests/e2e`: Playwright tests. Unit tests sit next to the code as `*.test.js` or `*.test.jsx`
 - `astro.config.mjs`: redirects (`/index.html`, `/contact.html`), `build.format: "file"`, the Cloudflare adapter (off under Vitest)
 - `docs/`: [refactor-plan.md](docs/refactor-plan.md) (plan, owner decisions, ticket index), [agent-notes.md](docs/agent-notes.md), [architecture.md](docs/architecture.md) and `docs/adr/` (one record per major decision)

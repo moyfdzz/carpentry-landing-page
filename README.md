@@ -38,7 +38,8 @@ Git hooks (Husky) run lint-staged on commit and commitlint on the message. Commi
 | `src/pages`                     | One file per route                                                 |
 | `src/layouts`, `src/components` | The base layout, header, footer and the section components         |
 | `src/scripts`, `src/styles`     | The browser script and the CSS                                     |
-| `public/`                       | Files served as they are (images, favicon)                         |
+| `src/assets/images/ai/`         | Site images, optimized at build time by `astro:assets`             |
+| `public/`                       | Files served as they are (favicon, sharing image)                  |
 | `tests/e2e`                     | Playwright tests (unit tests sit next to the code)                 |
 | `docs/`                         | Plan, architecture, decision records (`adr/`) and notes for agents |
 | `.github/`                      | Workflows, Dependabot and the PR template                          |

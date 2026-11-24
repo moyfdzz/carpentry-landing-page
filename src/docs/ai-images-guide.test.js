@@ -42,7 +42,7 @@ describe("AI images guide", () => {
     "## Lista de revisión de cada imagen",
   );
   const alts = section(
-    "### Borradores de texto alternativo",
+    "### Texto alternativo final",
     "## Tabla de licencias y origen",
   );
   const licences = section(

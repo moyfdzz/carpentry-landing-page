@@ -1,6 +1,8 @@
 ---
 import { es, whatsappUrl } from "@copy/es.js";
 import Button from "@components/Button.astro";
+import { Image } from "astro:assets";
+import contactImage from "@assets/images/ai/contacto.webp";
 
 const copy = es.contact;
 ---
@@ -65,10 +67,13 @@ const copy = es.contact;
           {copy.submit}
         </Button>
       </form>
-      <img
-        src="/assets/images/contact-page-image.webp"
-        class="contact__img"
+      <Image
+        src={contactImage}
         alt={copy.imageAlt}
+        widths={[652, 960]}
+        sizes="652px"
+        format="webp"
+        class="contact__img"
       />
     </div>
   </div>

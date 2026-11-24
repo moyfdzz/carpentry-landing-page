@@ -3,6 +3,8 @@ import { site } from "@config/site.js";
 import { es } from "@copy/es.js";
 import { experienceYears } from "@utils/experience.js";
 import Button from "@components/Button.astro";
+import { Image } from "astro:assets";
+import aboutImage from "@assets/images/ai/about.webp";
 
 const copy = es.about;
 const reasons = [
@@ -19,9 +21,12 @@ const reasons = [
   <h1 class="about__title">{copy.title}</h1>
   <div class="about__container">
     <div class="about__imgs">
-      <img
-        src="/assets/images/why-choose-us-image.webp"
+      <Image
+        src={aboutImage}
         alt={copy.imageAlt}
+        widths={[480, 960]}
+        sizes="(min-width: 1024px) 45vw, 100vw"
+        format="webp"
         class="about__img"
       />
     </div>

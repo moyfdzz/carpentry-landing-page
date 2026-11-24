@@ -159,7 +159,7 @@ a wide shot of the carpentry workshop with a finished walnut sideboard, with
 generous empty space on the left third
 ```
 
-Para `og-image.jpg` se puede recortar del `hero.webp` (16:9) a 1200×630 dejando espacio a la izquierda. El nombre del negocio se agrega después en una herramienta de diseño, nunca dentro de Gemini.
+El `og-image.jpg` se puede generar aparte (así se hizo) o recortar del `hero.webp` (16:9), siempre a 1200×630 y dejando espacio a la izquierda. Si algún día se le agrega el nombre del negocio, se hace en una herramienta de diseño, nunca dentro de Gemini; la versión actual no lleva texto.
 
 Las imágenes del `hero` y del `og-image` dependen de que el diseño del inicio las use (CLB-10 y CLB-12 deciden dónde van); si el inicio no lleva imagen grande, solo se generan las demás.
 
@@ -183,28 +183,30 @@ Antes de aceptar una imagen, revisa cada punto. Si falla alguno, genera otra opc
 Esto lo hace Claude en CLB-12, y queda aquí como regla:
 
 1. **Recorte** a la proporción de la tabla y **exportación a WebP, calidad 80**, con menos de **200 KB** por archivo (JPG calidad 80 para `og-image.jpg`). Se puede hacer con Squoosh (squoosh.app), que trabaja en el navegador sin subir la imagen a ningún servidor.
-2. **Texto alternativo (`alt`) en español**, descriptivo y distinto en cada imagen (ver los borradores abajo). Describe lo que se ve, no dice "imagen de" ni promete un trabajo real.
+2. **Texto alternativo (`alt`) en español**, descriptivo y distinto en cada imagen (ver la tabla abajo). Describe lo que se ve, no dice "imagen de" ni promete un trabajo real.
 3. En el sitio se usan con `<Image>` de `astro:assets`, con varios anchos (`widths`) y `sizes`; el hero lleva `<picture>` con la versión de escritorio y la de celular, y se carga primero (`eager`, `fetchpriority="high"`). Las demás se cargan al acercarse (`lazy`).
 4. Se borran las imágenes anteriores (`public/assets/images/*.jpg`). Peso total de las imágenes del inicio: **menos de 1 MB**.
 
-### Borradores de texto alternativo
+### Texto alternativo final
 
-| Archivo                          | `alt` propuesto                                                                         |
-| -------------------------------- | --------------------------------------------------------------------------------------- |
-| `hero.webp`                      | Taller de carpintería luminoso con un trinchador de nogal y herramientas ordenadas      |
-| `hero-mobile.webp`               | Manos de un carpintero lijando el borde de una mesa de nogal                            |
-| `about.webp`                     | Mesa de trabajo con flexómetro, lápiz, formones y cepillo sobre el dibujo de un mueble  |
-| `servicio-muebles-a-medida.webp` | Carpintero tomando medidas de un hueco en la pared junto a un librero a medio construir |
-| `servicio-oficina.webp`          | Oficina moderna con recepción de roble y repisas a la medida                            |
-| `servicio-hogar.webp`            | Sala con un centro de entretenimiento de nogal y libreros empotrados                    |
-| `servicio-fabricacion.webp`      | Taller con una serie de gabinetes de roble idénticos sobre mesas de armado              |
-| `servicio-restauracion.webp`     | Cómoda antigua a medio restaurar: un lado desgastado y el otro renovado                 |
-| `servicio-pintura.webp`          | Brocha aplicando barniz transparente a una silla de madera                              |
-| `servicio-reparacion.webp`       | Manos reparando la guía de un cajón de madera con un desarmador                         |
-| `servicio-instalacion.webp`      | Carpintero nivelando un gabinete de cocina de madera en la pared                        |
-| `contacto.webp`                  | Comedor soleado con una mesa de madera hecha a mano y sillas                            |
+Los textos viven en `src/copy/es.js`; esta tabla los repite para revisarlos junto a la imagen. El hero usa un solo `alt` para sus dos versiones (escritorio y celular), así que describe lo que tienen en común.
 
-Estos son borradores: el texto final se ajusta a lo que realmente salga en cada imagen.
+| Archivo                          | `alt` final                                                                               |
+| -------------------------------- | ----------------------------------------------------------------------------------------- |
+| `hero.webp`                      | Trabajo artesanal en madera de nogal dentro de un taller luminoso                         |
+| `hero-mobile.webp`               | (el mismo del `hero.webp`)                                                                |
+| `about.webp`                     | Mesa de trabajo con flexómetro, lápiz, formones y cepillo sobre el dibujo de un mueble    |
+| `servicio-muebles-a-medida.webp` | Carpintero tomando medidas de un hueco en la pared junto a un librero empotrado de madera |
+| `servicio-oficina.webp`          | Oficina con un escritorio de roble y libreros de madera a la medida                       |
+| `servicio-hogar.webp`            | Sala con un centro de entretenimiento de nogal y libreros empotrados                      |
+| `servicio-fabricacion.webp`      | Taller con varios gabinetes de roble iguales sobre mesas de armado                        |
+| `servicio-restauracion.webp`     | Cómoda antigua a medio restaurar: un lado desgastado y el otro renovado                   |
+| `servicio-pintura.webp`          | Brocha aplicando barniz transparente a una silla de madera                                |
+| `servicio-reparacion.webp`       | Manos reparando la guía de un cajón de madera con un desarmador                           |
+| `servicio-instalacion.webp`      | Carpintero nivelando un gabinete de madera en la pared                                    |
+| `contacto.webp`                  | Comedor soleado con una mesa de nogal y sillas de madera                                  |
+
+Si una imagen se cambia, su `alt` se ajusta a lo que realmente se ve en la nueva.
 
 ## Tabla de licencias y origen
 
@@ -214,21 +216,23 @@ Antes de generar la primera imagen, revisa las condiciones de uso de tu plan de 
 
 **Plan de Gemini usado:** _(pendiente: anotar el plan y la fecha de revisión de sus condiciones)_
 
-| Archivo                          | Herramienta | Plan | Fecha | ¿Revisada con la lista? |
-| -------------------------------- | ----------- | ---- | ----- | ----------------------- |
-| `hero.webp`                      | Gemini      |      |       | No                      |
-| `hero-mobile.webp`               | Gemini      |      |       | No                      |
-| `about.webp`                     | Gemini      |      |       | No                      |
-| `servicio-muebles-a-medida.webp` | Gemini      |      |       | No                      |
-| `servicio-oficina.webp`          | Gemini      |      |       | No                      |
-| `servicio-hogar.webp`            | Gemini      |      |       | No                      |
-| `servicio-fabricacion.webp`      | Gemini      |      |       | No                      |
-| `servicio-restauracion.webp`     | Gemini      |      |       | No                      |
-| `servicio-pintura.webp`          | Gemini      |      |       | No                      |
-| `servicio-reparacion.webp`       | Gemini      |      |       | No                      |
-| `servicio-instalacion.webp`      | Gemini      |      |       | No                      |
-| `contacto.webp`                  | Gemini      |      |       | No                      |
-| `og-image.jpg`                   | Gemini      |      |       | No                      |
+| Archivo                          | Herramienta | Plan | Fecha      | ¿Revisada con la lista? |
+| -------------------------------- | ----------- | ---- | ---------- | ----------------------- |
+| `hero.webp`                      | Gemini      |      | 2026-11-23 | Sí                      |
+| `hero-mobile.webp`               | Gemini      |      | 2026-11-23 | Sí                      |
+| `about.webp`                     | Gemini      |      | 2026-11-23 | Sí                      |
+| `servicio-muebles-a-medida.webp` | Gemini      |      | 2026-11-23 | Sí                      |
+| `servicio-oficina.webp`          | Gemini      |      | 2026-11-23 | Sí                      |
+| `servicio-hogar.webp`            | Gemini      |      | 2026-11-23 | Sí                      |
+| `servicio-fabricacion.webp`      | Gemini      |      | 2026-11-23 | Sí                      |
+| `servicio-restauracion.webp`     | Gemini      |      | 2026-11-23 | Sí                      |
+| `servicio-pintura.webp`          | Gemini      |      | 2026-11-24 | Sí                      |
+| `servicio-reparacion.webp`       | Gemini      |      | 2026-11-24 | Sí                      |
+| `servicio-instalacion.webp`      | Gemini      |      | 2026-11-24 | Sí                      |
+| `contacto.webp`                  | Gemini      |      | 2026-11-24 | Sí                      |
+| `og-image.jpg`                   | Gemini      |      | 2026-11-24 | Sí                      |
+
+El `og-image.jpg` se generó aparte (no se recortó del hero) y se recortó a 1200×630 sin texto; la etiqueta `og:image` la agrega CLB-18.
 
 ## Si algo sale mal
 

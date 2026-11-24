@@ -17,7 +17,8 @@ flowchart LR
 - Pages: `/` (home) and `/contacto`. `/index.html` and `/contact.html` redirect with a 301.
 - `build.format: "file"` emits `contacto.html`, which Cloudflare serves at `/contacto` without a trailing-slash redirect.
 - `@astrojs/cloudflare` turns the Astro `redirects` into a `_redirects` file and adds immutable cache headers for `/_astro/*`.
-- Images and the favicon are served from `public/assets` until CLB-12 and CLB-13 replace them.
+- Images live in `src/assets/images/ai` and go through `<Image>` of `astro:assets`: at build time sharp makes WebP copies at several widths in `/_astro/`, so they get the immutable cache headers. The home hero is a `<picture>` (16:9 from 768 px, 4:5 below) loaded eagerly with `fetchpriority="high"`; the rest load lazily.
+- `public/` keeps only what needs a fixed URL: the favicon (until CLB-13) and `og-image.jpg` (for the `og:image` tag of CLB-18).
 
 ## How a change reaches production
 
