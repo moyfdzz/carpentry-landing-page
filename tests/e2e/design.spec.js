@@ -38,11 +38,11 @@ test.describe("keyboard focus", () => {
     await page.goto("/");
     const services = page.getByRole("link", { name: "Ver servicios" });
     await expect(services).toHaveAttribute("href", "/#services");
-    const more = page.getByRole("link", {
-      name: "Más información",
+    const quote = page.locator(".hero").getByRole("link", {
+      name: "Cotizar mi proyecto",
       exact: true,
     });
-    await expect(more).toHaveAttribute("href", "/contacto");
+    await expect(quote).toHaveAttribute("href", "/contacto");
     expect(await page.locator("[onclick*='location']").count()).toBe(0);
   });
 
@@ -50,7 +50,9 @@ test.describe("keyboard focus", () => {
     await page.goto("/");
     for (const link of [
       page.getByRole("link", { name: "Ver servicios" }),
-      page.getByRole("link", { name: "Más información", exact: true }),
+      page
+        .locator(".hero")
+        .getByRole("link", { name: "Cotizar mi proyecto", exact: true }),
     ]) {
       const box = await link.boundingBox();
       expect(box?.height).toBeGreaterThanOrEqual(44);

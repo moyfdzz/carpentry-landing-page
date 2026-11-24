@@ -1,29 +1,28 @@
 ---
+import { site } from "@config/site.js";
+import { es } from "@copy/es.js";
+import { experienceYears } from "@utils/experience.js";
 import Button from "@components/Button.astro";
+
+const copy = es.hero;
 ---
 
 <!-- Hero Section -->
 <section class="hero" id="home">
   <div class="hero__container">
     <div class="hero__content">
-      <h6 class="hero__slogan">
-        Transforma tu espacio, y dale vida a tus ideas
-      </h6>
+      <p class="hero__slogan">{copy.eyebrow}</p>
 
-      <h1 class="hero__title">
-        Creaciones Artesanales en Madera para Hogares y Negocios
-      </h1>
+      <h1 class="hero__title">{copy.title}</h1>
 
       <p class="hero__description">
-        Cada pieza que fabricamos combina precisión, calidad y diseño para
-        ofrecerte muebles y estructuras que reflejan tu estilo y necesidades.
-        Descubre la calidez y durabilidad de la carpintería artesanal.
+        {copy.subtitle(experienceYears(site.foundedYear))}
       </p>
 
       <div class="hero__button">
-        <Button href="/#services">Ver servicios</Button>
-        <Button href="/contacto" variant="secondary">
-          Más información
+        <Button href="/contacto">{copy.primaryCta}</Button>
+        <Button href="/#services" variant="secondary">
+          {copy.secondaryCta}
         </Button>
       </div>
     </div>

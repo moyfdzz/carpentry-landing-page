@@ -79,30 +79,6 @@ new Swiper(".swiper", {
   },
 });
 
-// FAQ Section
-function toggleAccordion(accordionId) {
-  const accordionItem = document.getElementById(accordionId);
-  const answer = accordionItem.querySelector(".answer");
-  const arrow = accordionItem.querySelector(".fa-arrow-up");
-
-  const accordionLink = accordionItem.querySelector(".accordion__link");
-
-  if (accordionItem.classList.contains("active")) {
-    accordionItem.classList.remove("active");
-    answer.style.maxHeight = "0";
-    arrow.style.transform = "rotate(0deg)";
-    accordionLink.setAttribute("aria-expanded", "false");
-  } else {
-    accordionItem.classList.add("active");
-    answer.style.maxHeight = answer.scrollHeight + "px";
-    arrow.style.transform = "rotate(180deg)";
-    accordionLink.setAttribute("aria-expanded", "true");
-  }
-}
-
-// The accordion links use inline onclick handlers, which need a global function
-window.toggleAccordion = toggleAccordion;
-
 // Index Page Parallax
 document.addEventListener("DOMContentLoaded", function () {
   let aboutImg = document.getElementsByClassName("about__img");
@@ -140,7 +116,7 @@ sr.reveal(".hero__button", { delay: 600 });
 // About Section
 sr.reveal(".about__imgs");
 sr.reveal(".about__content", { delay: 400 });
-sr.reveal(".about__years-of-experience", { delay: 500 });
+sr.reveal(".about__reasons", { delay: 500 });
 sr.reveal(".about__services-diversity", { delay: 500 });
 
 // Services Section
@@ -149,16 +125,12 @@ sr.reveal(".services");
 // FAQ Section
 sr.reveal(".FAQ__header");
 
-// FAQ Questions Reveal
+// FAQ Questions Reveal: one after another, however many questions there are
 const delayIncrement = 100;
-let totalQuestions = 5;
 
-for (let i = 1; i <= totalQuestions; i++) {
-  const selector = `#question${i}`;
-  const delay = 400 + i * delayIncrement;
-
-  sr.reveal(selector, { delay });
-}
+document.querySelectorAll(".accordion__item").forEach((question, index) => {
+  sr.reveal(question, { delay: 400 + (index + 1) * delayIncrement });
+});
 
 // Contact Page
 sr.reveal(".contact__headline");

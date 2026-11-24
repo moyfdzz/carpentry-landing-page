@@ -1,60 +1,36 @@
 ---
-// Ported 1:1 (including the copy typos). CLB-17 and CLB-10 rework this.
-const questions = [
-  {
-    question: "¿Cuánto cuesta un mueble personalizado?",
-    answer:
-      "El costo varía según el tamaño, materiales y diseño. Contáctanos para una cotización gratuita y sin compromiso.",
-  },
-  {
-    question: "¿Cuánto tiempo tarda la fabricación de un mueble?",
-    answer:
-      "El tiempo de fabricación depende de la complejidad del diseño, los materiales seleccionados y la carga de trabajo en ese momento. Te daremos un estimado preciso al solicitar tu cotización.",
-  },
-  {
-    question: "¿Ofrecen envío e instalación?",
-    answer:
-      "Sí, contamos con servicio de entrega e instalación para asegurar que tu mueble quede perfectamente colocado en su espacio.",
-  },
-  {
-    question: "¿Pueden restaurar cualquier tipo de mueble?",
-    answer:
-      "Sí, restauramos muebles de madera, incluyendo reparación de daños, repintado y acabados personalizados.",
-  },
-  {
-    question: "¿Qué materiales utilizan en la fabricación de muebles?",
-    answer:
-      "Trabajamos con una variedad de materiales de alta calidad, como madera maciza, triplay y otros según tus necesidades y preferencias.",
-  },
-];
+import { es } from "@copy/es.js";
+
+// Each question is a native <details>: the browser handles the keyboard, the open state and what a
+// screen reader announces, so the section needs no script and works before any JavaScript loads.
+const copy = es.faq;
+const questions = copy.questions;
 ---
 
 <!-- FAQ Section -->
 <section class="FAQ" id="FAQ">
   <div class="FAQ__container">
     <div class="FAQ__header">
-      <h1 class="FAQ__title">PREGUNTAS FRECUENTES</h1>
+      <h1 class="FAQ__title">{copy.title}</h1>
       <a href="/contacto" class="FAQ__button">
-        SOLICITA MAS INFORMACION
+        {copy.cta}
       </a>
     </div>
 
     <div class="accordion">
-      {questions.map((item, index) => (
-        <div class="accordion__item" id={`question${index + 1}`}>
-          <a
-            href="javascript:void(0)"
-            class="accordion__link"
-            onclick={`toggleAccordion('question${index + 1}')`}
-          >
+      {questions.map((item) => (
+        <details class="accordion__item">
+          <summary class="accordion__link">
             <h3 class="accordion__title">{item.question}</h3>
-            <i class="fa-solid fa-arrow-up" id="accordion-arrow" />
-          </a>
+            <i
+              class="fa-solid fa-arrow-up accordion__icon"
+              aria-hidden="true"
+            />
+          </summary>
           <div class="answer">
             <p class="answer__text">{item.answer}</p>
           </div>
-          <hr />
-        </div>
+        </details>
       ))}
     </div>
   </div>

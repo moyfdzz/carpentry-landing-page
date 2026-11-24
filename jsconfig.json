@@ -13,6 +13,7 @@
       "@layouts/*": ["src/layouts/*"],
       "@data/*": ["src/data/*"],
       "@config/*": ["src/config/*"],
+      "@copy/*": ["src/copy/*"],
       "@utils/*": ["src/utils/*"]
     }
   }

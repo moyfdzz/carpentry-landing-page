@@ -1,4 +1,6 @@
 ---
+import { site } from "@config/site.js";
+import { es } from "@copy/es.js";
 import Button from "@components/Button.astro";
 
 // The link of the page you are on is the highlighted one; on any other page none is.
@@ -12,7 +14,7 @@ const onContact = path === "/contacto";
 <header class="header">
   <div class="header__container">
     <a href="/" class="logo">
-      Carpintería Lagos del Bosque
+      {site.name}
     </a>
     <nav class="nav">
       <ul class="nav__links">
@@ -23,22 +25,22 @@ const onContact = path === "/contacto";
             id="home-link"
             aria-current={onHome ? "page" : undefined}
           >
-            Inicio
+            {es.nav.home}
           </a>
         </li>
         <li>
           <a href="/#about" class="nav__link" id="about-link">
-            Nosotros
+            {es.nav.about}
           </a>
         </li>
         <li>
           <a href="/#services" class="nav__link" id="services-link">
-            Servicios
+            {es.nav.services}
           </a>
         </li>
         <li>
           <a href="/#FAQ" class="nav__link" id="faq-link">
-            Preguntas
+            {es.nav.faq}
           </a>
         </li>
         <li>
@@ -48,7 +50,7 @@ const onContact = path === "/contacto";
             id="contact-link"
             aria-current={onContact ? "page" : undefined}
           >
-            Contacto
+            {es.nav.contact}
           </a>
         </li>
         <div class="button header__button--close-menu">
@@ -57,7 +59,7 @@ const onContact = path === "/contacto";
       </ul>
     </nav>
     <Button href="/contacto" class="header__button">
-      Contáctanos
+      {es.nav.cta}
     </Button>
     <div class="button header__button--show-menu">
       <i class="fas fa-bars show-menu"></i>
