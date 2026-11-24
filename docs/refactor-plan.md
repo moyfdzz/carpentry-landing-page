@@ -77,7 +77,7 @@ Status as of 2026-11-23. Keep this table up to date in each PR.
 | CLB-8  | Design system: tokens and base components                | M2 · Design & Content | Done      |
 | CLB-9  | Central site config                                      | M2 · Design & Content | Done      |
 | CLB-10 | Rewrite site copy                                        | M2 · Design & Content | In review |
-| CLB-11 | AI images guide                                          | M2 · Design & Content | Todo      |
+| CLB-11 | AI images guide                                          | M2 · Design & Content | Done      |
 | CLB-12 | Generate and integrate AI images                         | M2 · Design & Content | Todo      |
 | CLB-13 | Icons, favicon and web manifest                          | M2 · Design & Content | Todo      |
 | CLB-27 | New logo                                                 | M2 · Design & Content | Todo      |
