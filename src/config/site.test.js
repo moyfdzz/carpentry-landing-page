@@ -32,6 +32,7 @@ describe("site config", () => {
       "sábado",
     ]);
     expect(site.closedDays).toEqual(["domingo"]);
+    expect(site.paymentMethods).toEqual(["efectivo", "transferencia"]);
     expect(site.cities).toEqual(
       expect.arrayContaining(["Monterrey", "Santa Catarina", "García"]),
     );

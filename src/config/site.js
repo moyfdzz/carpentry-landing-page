@@ -34,6 +34,7 @@
  * @property {DayHours} hours Opening hours of the attention.
  * @property {string[]} closedDays Days with no attention.
  * @property {string} hoursNote What the attention hours are for.
+ * @property {string[]} paymentMethods Accepted ways to pay, in Spanish and lower case.
  * @property {number} foundedYear Year the workshop started.
  * @property {Social[]} socials Social network profiles.
  * @property {FeaturedPost[]} featuredPosts Posts that show the work.
@@ -73,6 +74,8 @@ export const site = {
   closedDays: ["domingo"],
   hoursNote:
     "Horario de atención para ver los muebles y platicar tu proyecto, cotizar o coordinar la instalación.",
+
+  paymentMethods: ["efectivo", "transferencia"],
 
   foundedYear: 1999,
 

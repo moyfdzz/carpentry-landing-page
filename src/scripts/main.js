@@ -140,7 +140,7 @@ sr.reveal(".hero__button", { delay: 600 });
 // About Section
 sr.reveal(".about__imgs");
 sr.reveal(".about__content", { delay: 400 });
-sr.reveal(".about__years-of-experience", { delay: 500 });
+sr.reveal(".about__reasons", { delay: 500 });
 sr.reveal(".about__services-diversity", { delay: 500 });
 
 // Services Section
@@ -151,7 +151,7 @@ sr.reveal(".FAQ__header");
 
 // FAQ Questions Reveal
 const delayIncrement = 100;
-let totalQuestions = 5;
+const totalQuestions = document.querySelectorAll(".accordion__item").length;
 
 for (let i = 1; i <= totalQuestions; i++) {
   const selector = `#question${i}`;
