@@ -530,14 +530,13 @@
   border: 0.1rem solid var(--color-primary);
 }
 
+/* No box behind a question: only a thin line between them, on the page color. */
 .accordion__item {
-  background-color: var(--color-surface-raised);
-  border-radius: var(--radius-sm);
   margin-top: 3rem;
 }
 
 .accordion__item hr {
-  border: 0.1rem solid var(--color-surface-raised);
+  display: none;
 }
 
 .accordion__link {
@@ -547,7 +546,7 @@
   align-items: center;
   color: var(--color-text);
   background-color: transparent;
-  border-bottom: 0.1rem solid var(--color-text);
+  border-bottom: 0.1rem solid var(--color-border);
   padding: 1rem 0;
 }
 
