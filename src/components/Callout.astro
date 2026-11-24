@@ -1,20 +1,22 @@
 ---
-import { site } from "@config/site.js";
+import { es, whatsappUrl } from "@copy/es.js";
 import Button from "@components/Button.astro";
+
+const copy = es.callout;
 ---
 
 <!-- Contact Callout -->
 <section class="callout">
   <div class="callout__container">
-    <h4 class="callout__title">Transforma tus Espacios con {site.name}</h4>
-    <p class="callout__description">
-      Dale vida a tu hogar u oficina con muebles personalizados, restauraciones
-      de calidad y diseños únicos.
-      <br />
-      ¡Contáctanos hoy y hagamos realidad tu proyecto!
-    </p>
-    <Button href="/contacto" variant="light">
-      Contáctanos
-    </Button>
+    <h4 class="callout__title">{copy.title}</h4>
+    <p class="callout__description">{copy.text}</p>
+    <div class="callout__buttons">
+      <Button href="/contacto" variant="light">
+        {copy.primaryCta}
+      </Button>
+      <Button href={whatsappUrl()} target="_blank" variant="outline-light">
+        {copy.whatsappCta}
+      </Button>
+    </div>
   </div>
 </section>

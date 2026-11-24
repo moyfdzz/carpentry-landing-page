@@ -1,12 +1,12 @@
 ---
 // A link when it has an `href`, a real button otherwise, so keyboard, screen readers and
-// "open in a new tab" always work. Variants: primary, secondary (outline) and light (for dark
-// or brown surfaces).
+// "open in a new tab" always work. Variants: primary, secondary (outline), and light and
+// outline-light (for dark or brown surfaces).
 import type { HTMLAttributes } from "astro/types";
 
 interface Props extends Omit<HTMLAttributes<"a">, "type"> {
   href?: string;
-  variant?: "primary" | "secondary" | "light";
+  variant?: "primary" | "secondary" | "light" | "outline-light";
   type?: "button" | "submit" | "reset";
   class?: string;
 }
@@ -98,5 +98,17 @@ const Tag = href ? "a" : "button";
   .btn--light:hover {
     background-color: var(--color-surface);
     border-color: var(--color-surface);
+  }
+
+  .btn--outline-light {
+    background-color: transparent;
+    border-color: var(--color-on-ink);
+    color: var(--color-on-ink);
+  }
+
+  .btn--outline-light:hover {
+    background-color: var(--color-bg);
+    border-color: var(--color-bg);
+    color: var(--color-primary-hover);
   }
 </style>

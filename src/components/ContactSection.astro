@@ -1,16 +1,19 @@
 ---
-import { site } from "@config/site.js";
+import { es, whatsappUrl } from "@copy/es.js";
 import Button from "@components/Button.astro";
+
+const copy = es.contact;
 ---
 
 <section class="contact">
   <div class="contact__container">
     <div class="contact__headline">
-      <h1>Da Vida a Tus Ideas: Contáctanos Hoy</h1>
+      <h1>{copy.title}</h1>
       <p>
-        Si tienes preguntas, deseas conocer más sobre nuestros servicios o
-        solicitar una cotización sin compromiso, estamos aquí para ayudarte a
-        crear muebles únicos y de calidad.
+        {copy.intro}{" "}
+        <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
+          {copy.whatsappLink}
+        </a>
       </p>
     </div>
 
@@ -28,7 +31,7 @@ import Button from "@components/Button.astro";
         />
         <div class="form-group">
           <input type="text" name="name" id="name" placeholder=" " required />
-          <label for="name">Nombre</label>
+          <label for="name">{copy.name}</label>
         </div>
         <div class="form-group">
           <input
@@ -38,11 +41,11 @@ import Button from "@components/Button.astro";
             placeholder=" "
             required
           />
-          <label for="email">Correo Electrónico</label>
+          <label for="email">{copy.email}</label>
         </div>
         <div class="form-group">
           <input type="tel" name="phone" id="phone" placeholder=" " />
-          <label for="phone">Teléfono (opcional)</label>
+          <label for="phone">{copy.phone}</label>
         </div>
         <div class="form-group">
           <textarea
@@ -50,22 +53,22 @@ import Button from "@components/Button.astro";
             id="description"
             placeholder=" "
           ></textarea>
-          <label for="description">¿Qué tienes en mente?</label>
+          <label for="description">{copy.message}</label>
         </div>
-        <label for="contact-method">¿Cómo prefieres que te contactemos?</label>
+        <label for="contact-method">{copy.method}</label>
         <select id="contact-method" name="contact-method">
-          <option value="email">Correo Electrónico</option>
-          <option value="whatsapp">WhatsApp</option>
-          <option value="phone">Llamada</option>
+          <option value="email">{copy.methods.email}</option>
+          <option value="whatsapp">{copy.methods.whatsapp}</option>
+          <option value="phone">{copy.methods.phone}</option>
         </select>
         <Button type="submit" class="contact__button">
-          Enviar
+          {copy.submit}
         </Button>
       </form>
       <img
         src="/assets/images/contact-page-image.webp"
         class="contact__img"
-        alt={`Mueble de madera hecho a mano por ${site.name}`}
+        alt={copy.imageAlt}
       />
     </div>
   </div>

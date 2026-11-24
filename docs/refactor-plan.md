@@ -75,8 +75,8 @@ Status as of 2026-11-23. Keep this table up to date in each PR.
 | CLB-6  | Agent docs: CLAUDE.md, agent notes, slash commands, ADRs | M1 · Foundation       | Done      |
 | CLB-7  | Deploy on Cloudflare Workers Builds                      | M1 · Foundation       | Done      |
 | CLB-8  | Design system: tokens and base components                | M2 · Design & Content | Done      |
-| CLB-9  | Central site config                                      | M2 · Design & Content | In review |
-| CLB-10 | Rewrite site copy                                        | M2 · Design & Content | Todo      |
+| CLB-9  | Central site config                                      | M2 · Design & Content | Done      |
+| CLB-10 | Rewrite site copy                                        | M2 · Design & Content | In review |
 | CLB-11 | AI images guide                                          | M2 · Design & Content | Todo      |
 | CLB-12 | Generate and integrate AI images                         | M2 · Design & Content | Todo      |
 | CLB-13 | Icons, favicon and web manifest                          | M2 · Design & Content | Todo      |

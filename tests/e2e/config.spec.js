@@ -6,8 +6,11 @@ test.describe("business facts from the site config", () => {
   }) => {
     await page.goto("/");
     const years = Math.floor((new Date().getFullYear() - 1999) / 5) * 5;
-    await expect(page.locator(".about__years-of-experience h5")).toHaveText(
-      `${years}+`,
+    await expect(page.locator(".about__reason h2").first()).toHaveText(
+      `${years}+ años de oficio`,
+    );
+    await expect(page.locator(".hero__description")).toContainText(
+      `Más de ${years} años`,
     );
   });
 
@@ -20,7 +23,7 @@ test.describe("business facts from the site config", () => {
     );
   });
 
-  test("the footer shows the contact facts and safe social links", async ({
+  test("the footer shows the contact facts, links to call and chat, and safe social links", async ({
     page,
   }) => {
     await page.goto("/contacto");
@@ -37,6 +40,13 @@ test.describe("business facts from the site config", () => {
     await expect(footer.locator(".footer__link a[target=_blank]")).toHaveCount(
       3,
     );
+    await expect(
+      footer.getByRole("link", { name: "+52 81 8162 1059" }),
+    ).toHaveAttribute("href", "tel:+528181621059");
+    await expect(
+      footer.getByRole("link", { name: "WhatsApp" }),
+    ).toHaveAttribute("href", "https://wa.me/528181621059");
+    await expect(footer).toContainText("De lunes a sábado, de 10:00 a 15:00");
   });
 
   test("the page title and the logo use the business name", async ({

@@ -1,6 +1,9 @@
 ---
 import { site } from "@config/site.js";
+import { es, hoursSentence, phoneUrl, whatsappUrl } from "@copy/es.js";
 import { currentYear } from "@utils/experience.js";
+
+const copy = es.footer;
 ---
 
 <!-- Footer -->
@@ -15,22 +18,30 @@ import { currentYear } from "@utils/experience.js";
         <p>
           {site.region}, {site.country}
         </p>
-        <p>{site.phone}</p>
+        <p>
+          <a href={phoneUrl()}>{site.phone}</a>
+        </p>
+        <p>
+          <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
+            {copy.whatsapp}
+          </a>
+        </p>
+        <p>{hoursSentence()}</p>
       </div>
     </div>
 
     <div class="footer__links">
-      <h4>Compañía</h4>
+      <h4>{copy.companyTitle}</h4>
       <div class="footer__link">
-        <a href="/">Inicio</a>
-        <a href="/#about">Nosotros</a>
-        <a href="/#services">Servicios</a>
-        <a href="/contacto">Contacto</a>
+        <a href="/">{es.nav.home}</a>
+        <a href="/#about">{es.nav.about}</a>
+        <a href="/#services">{es.nav.services}</a>
+        <a href="/contacto">{es.nav.contact}</a>
       </div>
     </div>
 
     <div class="footer__links">
-      <h4>Nuestro Trabajo</h4>
+      <h4>{copy.workTitle}</h4>
       <div class="footer__link">
         {site.featuredPosts.map((post) => (
           <a href={post.url} target="_blank" rel="noopener noreferrer">
@@ -41,22 +52,22 @@ import { currentYear } from "@utils/experience.js";
     </div>
 
     <div class="footer__links">
-      <h4>Soporte</h4>
+      <h4>{copy.supportTitle}</h4>
       <div class="footer__link">
-        <a href="/#FAQ">Preguntas Frecuentes</a>
-        <a href="/#services">Servicios</a>
-        <a href="/contacto">Contacto</a>
+        <a href="/#FAQ">{copy.faq}</a>
+        <a href="/#services">{es.nav.services}</a>
+        <a href="/contacto">{es.nav.contact}</a>
       </div>
     </div>
     <div class="socials__section">
-      <h4>Redes sociales</h4>
+      <h4>{copy.socialTitle}</h4>
       <div class="socials">
         {site.socials.map((social) => (
           <a
             href={social.url}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`${social.label} de ${site.name}`}
+            aria-label={copy.socialLabel(social.label)}
           >
             <i class={`fa-brands ${social.icon}`} />
           </a>
@@ -66,12 +77,12 @@ import { currentYear } from "@utils/experience.js";
   </div>
   <div class="copyright">
     <div>
-      Icons made by{" "}
       <a
         href="https://www.flaticon.com/free-icons/toolbox"
-        title="toolbox icons"
+        target="_blank"
+        rel="noopener noreferrer"
       >
-        Toolbox icons created by Freepik - Flaticon
+        {copy.iconsCredit}
       </a>
     </div>
     <p>

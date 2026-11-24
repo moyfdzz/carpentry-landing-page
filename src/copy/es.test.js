@@ -1,0 +1,152 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { site } from "@config/site.js";
+import { es, hoursSentence, listJoin, phoneUrl, whatsappUrl } from "./es.js";
+
+/**
+ * Every string of a nested object of copy, with the path where it is.
+ * @param {unknown} value The copy, or a part of it.
+ * @param {string} [path] Path of `value` inside the copy.
+ * @returns {[string, string][]} Pairs of path and text.
+ */
+function strings(value, path = "es") {
+  if (typeof value === "string") return [[path, value]];
+  if (Array.isArray(value)) {
+    return value.flatMap((item, index) => strings(item, `${path}[${index}]`));
+  }
+  if (value && typeof value === "object") {
+    return Object.entries(value).flatMap(([key, item]) =>
+      strings(item, `${path}.${key}`),
+    );
+  }
+  return [];
+}
+
+describe("listJoin", () => {
+  it("joins words the Spanish way", () => {
+    expect(listJoin([])).toBe("");
+    expect(listJoin(["efectivo"])).toBe("efectivo");
+    expect(listJoin(["efectivo", "transferencia"])).toBe(
+      "efectivo y transferencia",
+    );
+    expect(listJoin(["a", "b", "c"])).toBe("a, b y c");
+  });
+});
+
+describe("copy built from the site config", () => {
+  it("says the attention hours and the closed day", () => {
+    expect(hoursSentence()).toBe(
+      "De lunes a sábado, de 10:00 a 15:00. Domingo cerrado.",
+    );
+  });
+
+  it("lists days that are not in a row and agrees with several closed days", () => {
+    const hours = { opens: "09:00", closes: "13:00" };
+    expect(
+      hoursSentence({ ...hours, days: ["lunes", "miércoles", "viernes"] }, [
+        "sábado",
+        "domingo",
+      ]),
+    ).toBe(
+      "Lunes, miércoles y viernes, de 09:00 a 13:00. Sábado y domingo cerrados.",
+    );
+    expect(hoursSentence({ ...hours, days: ["sábado"] }, [])).toBe(
+      "Sábado, de 09:00 a 13:00.",
+    );
+    expect(hoursSentence({ ...hours, days: [] }, [])).toBe("");
+  });
+
+  it("answers the service area, hours and payment questions from the config", () => {
+    const answer = (/** @type {string} */ start) =>
+      es.faq.questions.find((item) => item.question.startsWith(start))
+        ?.answer ?? "";
+    for (const city of site.cities) {
+      expect(answer("¿En qué zonas")).toContain(city);
+    }
+    expect(answer("¿En qué zonas")).toContain(site.farAwayNote);
+    expect(answer("¿Cuál es su horario")).toContain(hoursSentence());
+    for (const method of site.paymentMethods) {
+      expect(answer("¿Qué formas de pago")).toContain(method);
+    }
+  });
+
+  it("never gives a number for the deposit or the warranty", () => {
+    const answer = es.faq.questions.find((item) =>
+      item.question.includes("anticipo"),
+    )?.answer;
+    expect(answer).toBeDefined();
+    expect(answer).not.toMatch(/\d/);
+  });
+
+  it("builds the WhatsApp and phone links from the same number", () => {
+    expect(whatsappUrl()).toBe(`https://wa.me/${site.whatsapp}`);
+    expect(phoneUrl()).toBe(`tel:+${site.whatsapp}`);
+  });
+
+  it("puts the experience in the hero and the first reason", () => {
+    expect(es.hero.subtitle(25)).toContain("Más de 25 años");
+    expect(es.about.experienceTitle(25)).toBe("25+ años de oficio");
+  });
+});
+
+describe("components take their text from the copy", () => {
+  const dir = join(process.cwd(), "src", "components");
+  const files = readdirSync(dir).filter((file) => file.endsWith(".astro"));
+
+  it("finds the components to check", () => {
+    expect(files.length).toBeGreaterThan(8);
+  });
+
+  it.each(files)("%s has no text written in its markup", (file) => {
+    const template = readFileSync(join(dir, file), "utf8")
+      .replace(/^---[\s\S]*?---/, "")
+      .replace(/<!--[\s\S]*?-->/g, "")
+      .replace(/<style[\s\S]*?<\/style>/g, "")
+      .replace(/<script[\s\S]*?<\/script>/g, "");
+    const hasWords = (/** @type {string} */ text) => /\p{L}{2}/u.test(text);
+    // Text between tags, once the {expressions} are gone.
+    const texts = [
+      ...template.replace(/\{[^{}]*\}/g, "").matchAll(/>([^<>]*)</g),
+    ].map((match) => match[1].replace(/&[a-z]+;/g, "").trim());
+    // A string written as an expression child, such as {"Hola"}.
+    const literals = [
+      ...template.matchAll(/(?<!=)\{\s*(["'`])([^"'`]*)\1\s*\}/g),
+    ].map((match) => match[2]);
+    // Attributes that people read or hear.
+    const attributes = [
+      ...template.matchAll(/\b(?:alt|aria-label|title|placeholder)="([^"]*)"/g),
+    ].map((match) => match[1]);
+    expect([...texts, ...literals, ...attributes].filter(hasWords)).toEqual([]);
+  });
+});
+
+describe("copy style", () => {
+  // The texts that take a value are checked with a sample one.
+  const texts = [
+    ...strings(es),
+    ["es.hero.subtitle(25)", es.hero.subtitle(25)],
+    ["es.about.experienceTitle(25)", es.about.experienceTitle(25)],
+    ["es.footer.socialLabel()", es.footer.socialLabel("Facebook")],
+  ];
+
+  it("finds the copy to check", () => {
+    expect(texts.length).toBeGreaterThan(40);
+  });
+
+  it.each(texts)("%s is not written in capitals", (_path, text) => {
+    const letters = text.replace(/[^\p{L}]/gu, "");
+    if (letters.length > 3) expect(text).not.toBe(text.toUpperCase());
+  });
+
+  it.each(texts)("%s has no double spaces or loose ends", (_path, text) => {
+    expect(text).not.toMatch(/ {2}/);
+    expect(text).toBe(text.trim());
+  });
+
+  it("asks every question with both question marks", () => {
+    for (const { question } of es.faq.questions) {
+      expect(question).toMatch(/^¿.*\?$/);
+    }
+  });
+});
