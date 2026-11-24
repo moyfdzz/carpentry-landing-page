@@ -23,7 +23,20 @@ for (const { name, path } of pages) {
       }
       window.scrollTo(0, 0);
     });
-    await page.waitForTimeout(2500);
+    // Wait until no fade or transition is still running, however slow the machine is.
+    // (Only finite ones count, so a future looping animation cannot block this check.)
+    await page
+      .waitForFunction(
+        () =>
+          document
+            .getAnimations()
+            .every(
+              (a) => a.effect?.getComputedTiming().iterations === Infinity,
+            ),
+        { timeout: 15_000 },
+      )
+      .catch(() => {});
+    await page.waitForTimeout(500);
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
       // The menu list holds a <div> (the close button) until CLB-23 rebuilds the menu.

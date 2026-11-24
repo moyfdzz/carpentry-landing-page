@@ -17,7 +17,7 @@ The owner speaks Spanish: reply in Spanish, in simple language, and keep code, c
 - Hosting on **Cloudflare Workers** (Workers Builds); Vercel stays live until launch (CLB-25).
 - The site is in **Spanish only**, with the copy centralized so English can be added later.
 - Photorealistic AI images made with Gemini; the prompts and licence notes live in `docs/ai-images.md`.
-- Palette **Nogal + salvia** (tokens in the plan), fonts **Fraunces** (headings, logo) and **Inter** (body), a new logo and a social media kit.
+- Palette: **one brand hue, walnut brown, plus cream and beige** (no green and no copper on screen; decided 2026-11-23 after trying five variants, in the style of masajesrelaxmty.com), fonts **Fraunces** (headings, logo) and **Inter** (body), a new logo and a social media kit.
 - **Squash merge only**, done by the owner; the PR title becomes the commit message; branches are deleted after the merge (repository settings, 2026-11-23).
 - The code repository is **public**. Anything committed is public: no secrets, no private notes.
 - Every visual change is checked at **390, 768, 1024, 1440 and 1920 px** (phone, tablet, laptop, desktop).

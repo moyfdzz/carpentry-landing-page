@@ -79,8 +79,8 @@ describe("Card", () => {
 
 describe("Badge", () => {
   it("renders its text with a tone", async () => {
-    const html = await render(Badge, { tone: "accent" });
-    expect(html).toContain("badge--accent");
+    const html = await render(Badge, { tone: "outline" });
+    expect(html).toContain("badge--outline");
     expect(html).toContain("Texto");
   });
 });

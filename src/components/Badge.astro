@@ -1,8 +1,8 @@
 ---
-// A small label such as a category or a status. Tones keep their text contrast: neutral and
-// accent on the soft surface, primary with light text.
+// A small label such as a category or a status. Tones keep their text contrast: neutral on the
+// soft surface, primary with light text, and outline with a border only.
 interface Props {
-  tone?: "neutral" | "primary" | "accent";
+  tone?: "neutral" | "primary" | "outline";
   class?: string;
 }
 
@@ -34,8 +34,9 @@ const { tone = "neutral", class: className = "" } = Astro.props;
     color: var(--color-on-primary);
   }
 
-  .badge--accent {
-    background-color: var(--color-surface);
-    color: var(--color-accent-strong);
+  .badge--outline {
+    background-color: transparent;
+    border: 0.1rem solid var(--color-border);
+    color: var(--color-text);
   }
 </style>

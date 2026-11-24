@@ -13,84 +13,87 @@ const tokens = readColorTokens(
  * @type {Array<[string, string, string, number]>}
  */
 const pairs = [
+  // Text on the light surfaces
   ["body text", "--color-text", "--color-bg", 4.5],
-  ["text on soft surface", "--color-text", "--color-surface", 4.5],
+  ["text on beige (menu pill, bands)", "--color-text", "--color-surface", 4.5],
   ["text on raised surface", "--color-text", "--color-surface-raised", 4.5],
+  ["dark text on the active menu pill", "--color-ink", "--color-surface", 4.5],
   ["muted text", "--color-text-muted", "--color-bg", 4.5],
-  ["muted text on soft surface", "--color-text-muted", "--color-surface", 4.5],
-  ["primary text and links", "--color-primary", "--color-bg", 4.5],
-  ["primary on soft surface", "--color-primary", "--color-surface", 4.5],
-  ["light text on primary", "--color-on-primary", "--color-primary", 4.5],
+  ["muted text on beige", "--color-text-muted", "--color-surface", 4.5],
   [
-    "light text on primary hover",
+    "muted text on raised surface",
+    "--color-text-muted",
+    "--color-surface-raised",
+    4.5,
+  ],
+  // Brand brown: links, outline buttons, filled buttons
+  ["brown text and links", "--color-primary", "--color-bg", 4.5],
+  ["brown text on beige", "--color-primary", "--color-surface", 4.5],
+  [
+    "light text on a brown button",
+    "--color-on-primary",
+    "--color-primary",
+    4.5,
+  ],
+  [
+    "light text on a brown button, hover",
     "--color-on-primary",
     "--color-primary-hover",
     4.5,
   ],
-  ["button text on a light button", "--color-primary-hover", "--color-bg", 4.5],
+  ["text of the light button", "--color-primary-hover", "--color-bg", 4.5],
   [
-    "button text on a light button hover",
+    "text of the light button, hover",
     "--color-primary-hover",
     "--color-surface",
     4.5,
   ],
-  ["small accent text on bg", "--color-accent-strong", "--color-bg", 4.5],
-  [
-    "small accent text on soft surface",
-    "--color-accent-strong",
-    "--color-surface",
-    4.5,
-  ],
+  // Dark surfaces: callout card and footer
   ["text on dark surface", "--color-on-ink", "--color-ink", 4.5],
   ["muted text on dark surface", "--color-on-ink-muted", "--color-ink", 4.5],
-  ["accent text on dark surface", "--color-accent-light", "--color-ink", 4.5],
-  [
-    "accent text on mobile menu",
-    "--color-accent-light",
-    "--color-primary-hover",
-    4.5,
-  ],
-  ["light text on mobile menu", "--color-on-ink", "--color-primary-hover", 4.5],
+  // Errors
   ["error text on its background", "--color-danger", "--color-danger-bg", 4.5],
   ["error text on bg", "--color-danger", "--color-bg", 4.5],
   ["text on error background", "--color-text", "--color-danger-bg", 4.5],
-  ["borders of fields", "--color-border", "--color-bg", 3],
-  ["borders on soft surface", "--color-border", "--color-surface", 3],
-  ["focus ring on bg", "--color-accent-strong", "--color-bg", 3],
-  ["focus ring on soft surface", "--color-accent-strong", "--color-surface", 3],
-  ["focus ring on dark surfaces", "--color-accent-light", "--color-ink", 3],
+  // Parts of the interface (3:1)
+  ["button edge on the page", "--color-primary", "--color-bg", 3],
+  ["field borders", "--color-border", "--color-bg", 3],
   [
-    "focus ring on green surfaces",
-    "--color-accent-light",
-    "--color-primary",
+    "field borders on raised fields",
+    "--color-border",
+    "--color-surface-raised",
     3,
   ],
-  ["large accent text on bg", "--color-accent", "--color-bg", 3],
+  ["borders on beige", "--color-border", "--color-surface", 3],
+  ["focus ring on the page", "--color-focus", "--color-bg", 3],
+  ["focus ring on beige", "--color-focus", "--color-surface", 3],
+  [
+    "focus ring on raised surface",
+    "--color-focus",
+    "--color-surface-raised",
+    3,
+  ],
+  ["focus ring on dark surfaces", "--color-on-ink", "--color-ink", 3],
+  ["focus ring on brown surfaces", "--color-on-ink", "--color-primary", 3],
 ];
 
 describe("design tokens", () => {
-  it("defines the palette of the plan", () => {
+  it("defines the walnut palette", () => {
     expect(tokens["--color-bg"]).toBe("#f7f3ec");
     expect(tokens["--color-surface"]).toBe("#efe6d8");
     expect(tokens["--color-text"]).toBe("#2b2118");
-    expect(tokens["--color-primary"]).toBe("#3f5a45");
-    expect(tokens["--color-primary-hover"]).toBe("#2f4535");
-    expect(tokens["--color-accent"]).toBe("#b7793a");
+    expect(tokens["--color-primary"]).toBe("#5b4230");
+    expect(tokens["--color-primary-hover"]).toBe("#3f2d20");
     expect(tokens["--color-border"]).toBe("#8a7a68");
+  });
+
+  it("keeps one brand hue: no green or accent color tokens", () => {
+    const names = Object.keys(tokens);
+    expect(names.filter((name) => /accent|green|sage/.test(name))).toEqual([]);
   });
 
   it.each(pairs)("%s passes WCAG AA", (_name, foreground, background, min) => {
     const ratio = contrastRatio(tokens[foreground], tokens[background]);
     expect(ratio, `${foreground} on ${background}`).toBeGreaterThanOrEqual(min);
-  });
-
-  it("keeps the base accent away from small text", () => {
-    // 3.27 on bg and 2.92 on the soft surface: fine for decoration and large text only.
-    expect(
-      contrastRatio(tokens["--color-accent"], tokens["--color-bg"]),
-    ).toBeLessThan(4.5);
-    expect(
-      contrastRatio(tokens["--color-accent"], tokens["--color-surface"]),
-    ).toBeLessThan(3);
   });
 });

@@ -42,7 +42,7 @@
 
 .header__button--close-menu,
 .header__button--show-menu {
-  color: var(--color-on-ink);
+  color: var(--color-ink);
   font-size: var(--text-lg);
   cursor: pointer;
 }
@@ -63,12 +63,12 @@
   padding: 2rem 0;
   z-index: var(--z-header);
   transition: padding 350ms linear;
-  background-color: var(--color-ink);
+  background-color: var(--color-bg);
+  border-bottom: 0.1rem solid var(--color-surface);
+  box-shadow: var(--shadow-header);
 }
 
 .sticky {
-  background-color: var(--color-ink);
-  border-bottom: 0.1rem solid var(--color-primary-hover);
   padding: 1.5rem 0;
 }
 
@@ -83,12 +83,12 @@
   font-size: var(--text-lg);
   font-weight: 700;
   letter-spacing: 0.2rem;
-  color: var(--color-on-ink);
+  color: var(--color-ink);
   transition: color var(--duration-slow) var(--ease);
 }
 
 .logo:hover {
-  color: var(--color-accent-light);
+  color: var(--color-primary);
 }
 
 /* -------------------- NAVBAR -------------------- */
@@ -106,7 +106,8 @@
   align-items: center;
   gap: 5rem;
   padding: 5rem 5rem;
-  background-color: var(--color-primary-hover);
+  background-color: var(--color-bg);
+  box-shadow: var(--shadow-card);
   transition: right var(--duration-slow) var(--ease);
 }
 
@@ -117,8 +118,9 @@
     height: auto;
     flex-direction: row;
     gap: unset;
-    color: var(--color-on-ink);
+    color: var(--color-text);
     background-color: unset;
+    box-shadow: none;
     padding: initial;
   }
 }
@@ -128,47 +130,33 @@
   right: 0;
 }
 
+/* A soft beige pill shows the page you are on and the link under the pointer. */
 .nav__link {
   display: block;
-  margin: 0 2rem;
-  padding: 0 1rem;
+  margin: 0 0.2rem;
+  padding: 1rem 1.6rem;
+  border-radius: var(--radius-pill);
   font-size: var(--text-lg);
   font-weight: 500;
-  color: var(--color-on-ink);
-  position: relative;
-  transition: color var(--duration-base) var(--ease);
+  color: var(--color-text);
+  transition:
+    background-color var(--duration-base) var(--ease),
+    color var(--duration-base) var(--ease);
 }
 
 @media screen and (min-width: 1024px) {
   .nav__link {
-    color: var(--color-on-ink);
     font-size: 1.8rem;
   }
 }
 
-.nav__link:hover {
-  color: var(--color-accent-light);
-}
-
-.nav__link::before {
-  content: "";
-  position: absolute;
-  top: 100%;
-  left: 0px;
-  width: 100%;
-  height: 0.4rem;
-  border-radius: 2.5rem;
-  background-color: var(--color-accent-light);
-  transform: scaleX(0);
-  transition: transform var(--duration-base) var(--ease);
-}
-
-.nav__link:hover::before {
-  transform: scaleX(1);
+.nav__link:hover,
+.nav__link--active {
+  background-color: var(--color-surface);
+  color: var(--color-ink);
 }
 
 .nav__link--active {
-  color: var(--color-accent-light);
   font-weight: 600;
 }
 
@@ -177,7 +165,7 @@
   top: 0;
   right: 0;
   margin: 2.5rem;
-  color: var(--color-on-ink);
+  color: var(--color-ink);
   z-index: 1;
 }
 
@@ -251,14 +239,14 @@
 /* -------------------- Section Divider -------------------- */
 .divider {
   width: 100%;
-  height: 18rem;
-  background-color: var(--color-primary);
+  height: 8rem;
+  background-color: var(--color-surface);
   margin: 10rem 0;
 }
 
 @media screen and (min-width: 768px) {
   .divider {
-    height: 20rem;
+    height: 10rem;
     margin: 15rem 0;
   }
 }
@@ -366,7 +354,7 @@
 .about__services-diversity h5 {
   font-size: var(--text-2xl);
   font-weight: 600;
-  color: var(--color-accent-strong);
+  color: var(--color-primary);
 }
 
 .about__years-of-experience p,
@@ -601,27 +589,29 @@
 }
 
 /* -------------------- Contact Callout Section -------------------- */
+/* A rounded dark card, as on the sister site. */
 .callout {
-  margin-top: 10rem;
+  width: var(--container-width);
+  margin: 10rem auto 8rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  color: var(--color-on-primary);
+  color: var(--color-on-ink);
   text-align: center;
-  background-color: var(--color-primary);
-  background-size: 400% 400%;
-  transition: all 650ms;
+  background-color: var(--color-ink);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
 }
 
 @media screen and (min-width: 768px) {
   .callout {
-    margin-top: 15rem;
+    margin: 15rem auto 10rem;
   }
 }
 
 .callout__container {
-  padding: 3rem 0;
+  padding: 5rem 0;
 }
 
 .callout__title {
@@ -671,7 +661,7 @@
 }
 
 .footer__contacts h4:hover {
-  color: var(--color-accent-light);
+  text-decoration: underline;
 }
 
 .footer__contacts div p {
@@ -703,7 +693,8 @@
 }
 
 .footer__link a:hover {
-  color: var(--color-accent-light);
+  color: var(--color-on-ink);
+  text-decoration: underline;
   transform: translateX(0.3rem);
 }
 
@@ -725,7 +716,7 @@
 }
 
 .socials a:hover {
-  color: var(--color-accent-light);
+  color: var(--color-on-ink-muted);
 }
 
 .copyright {

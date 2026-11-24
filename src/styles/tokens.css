@@ -1,20 +1,20 @@
 /*
  * Design tokens (CLB-8). The only place where colors, sizes and timings are written as values;
- * everything else uses var(--token). Palette: "Nogal + salvia" (walnut and sage).
+ * everything else uses var(--token).
  *
- * Contrast (WCAG 2.2, checked by src/styles/tokens.test.js):
- *   text on bg 14.24, text on surface 12.73, muted text on bg 6.94, bg on primary 6.88,
- *   primary on bg 6.88, accent-strong on bg 5.32, accent-light on ink 6.88.
- * The base accent (#B7793A) is only 3.27:1 on bg and 2.92:1 on surface, so it is for decoration
- * and large text. Use --color-accent-strong for small text on light surfaces and
- * --color-accent-light on dark ones.
+ * Palette: one brand hue, walnut brown, plus cream and beige neutrals (owner decision,
+ * 2026-11-23, same language as masajesrelaxmty.com but in brown). Cream (--color-bg) and beige
+ * (--color-surface) are the surfaces, the dark ink brown is for the footer and the callout card,
+ * and the medium walnut (--color-primary) is for buttons and anything clickable.
+ *
+ * Contrast (WCAG 2.2 AA) of every pair is checked by src/styles/tokens.test.js.
  */
 :root {
   /* ---- Color: surfaces ---- */
-  --color-bg: #f7f3ec;
-  --color-surface: #efe6d8;
-  --color-surface-raised: #fffdf9;
-  --color-ink: #2b2118; /* dark surfaces: header and footer */
+  --color-bg: #f7f3ec; /* cream: the page and the header */
+  --color-surface: #efe6d8; /* beige: bands, hover and active pills */
+  --color-surface-raised: #fffdf9; /* cards, fields and accordion items */
+  --color-ink: #2b2118; /* dark walnut: footer and callout card */
 
   /* ---- Color: text ---- */
   --color-text: #2b2118;
@@ -23,18 +23,15 @@
   --color-on-ink: #f7f3ec;
   --color-on-ink-muted: #d8cdbe;
 
-  /* ---- Color: brand ---- */
-  --color-primary: #3f5a45;
-  --color-primary-hover: #2f4535;
-  --color-accent: #b7793a; /* decoration and large text only */
-  --color-accent-strong: #8a5a22; /* small text on light surfaces */
-  --color-accent-light: #d9a066; /* text and lines on dark surfaces */
+  /* ---- Color: brand (walnut) ---- */
+  --color-primary: #5b4230; /* buttons and clickable things */
+  --color-primary-hover: #3f2d20;
   --color-border: #8a7a68;
 
   /* ---- Color: feedback ---- */
   --color-danger: #9b2c2c;
   --color-danger-bg: #f6e1dd;
-  --color-focus: var(--color-accent-strong);
+  --color-focus: var(--color-ink);
 
   /* ---- Typography ---- */
   --font-heading: "Merriweather", serif; /* Fraunces from CLB-28 */
@@ -74,6 +71,8 @@
   --shadow-sm: 0 4px 10px rgb(43 33 24 / 0.1);
   --shadow-md: 0 6px 12px rgb(43 33 24 / 0.15);
   --shadow-lg: 0 4px 20px rgb(43 33 24 / 0.35);
+  --shadow-header: 0 2px 12px rgb(43 33 24 / 0.06);
+  --shadow-card: 0 12px 30px rgb(43 33 24 / 0.2);
 
   /* ---- Motion ---- */
   --duration-fast: 0.2s;

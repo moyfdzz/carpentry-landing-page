@@ -49,11 +49,11 @@ a {
   outline-offset: 0.3rem;
 }
 
-/* Dark surfaces use the light accent so the ring keeps its contrast. */
-.header,
+/* Dark surfaces use a light ring so it keeps its contrast. */
 .footer,
-.callout {
-  --color-focus: var(--color-accent-light);
+.callout,
+.section--primary {
+  --color-focus: var(--color-on-ink);
 }
 
 /* Respect the "reduce motion" setting of the device. */

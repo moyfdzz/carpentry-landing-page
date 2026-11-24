@@ -1,5 +1,11 @@
 ---
 import Button from "@components/Button.astro";
+
+// The link of the page you are on is the highlighted one; on any other page none is.
+// The build writes contacto.html, so the path can end in .html or in a slash.
+const path = Astro.url.pathname.replace(/(\.html)?\/?$/, "");
+const onHome = path === "" || path === "/index";
+const onContact = path === "/contacto";
 ---
 
 <!-- Navbar -->
@@ -11,7 +17,12 @@ import Button from "@components/Button.astro";
     <nav class="nav">
       <ul class="nav__links">
         <li>
-          <a href="/" class="nav__link nav__link--active" id="home-link">
+          <a
+            href="/"
+            class:list={["nav__link", { "nav__link--active": onHome }]}
+            id="home-link"
+            aria-current={onHome ? "page" : undefined}
+          >
             Inicio
           </a>
         </li>
@@ -31,7 +42,12 @@ import Button from "@components/Button.astro";
           </a>
         </li>
         <li>
-          <a href="/contacto" class="nav__link" id="contact-link">
+          <a
+            href="/contacto"
+            class:list={["nav__link", { "nav__link--active": onContact }]}
+            id="contact-link"
+            aria-current={onContact ? "page" : undefined}
+          >
             Contacto
           </a>
         </li>

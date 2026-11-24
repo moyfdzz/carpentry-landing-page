@@ -58,6 +58,47 @@ test.describe("keyboard focus", () => {
   });
 });
 
+test.describe("menu", () => {
+  test("highlights the link of the page you are on", async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, "the menu is behind a button on a phone");
+    await page.goto("/");
+    await expect(page.locator("#home-link")).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    await expect(page.locator("#contact-link")).not.toHaveClass(
+      /nav__link--active/,
+    );
+
+    await page.goto("/contacto");
+    await expect(page.locator("#contact-link")).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    await expect(page.locator("#contact-link")).toHaveClass(
+      /nav__link--active/,
+    );
+    await expect(page.locator("#home-link")).not.toHaveClass(
+      /nav__link--active/,
+    );
+  });
+
+  test("the highlighted link has a soft pill behind it", async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, "the menu is behind a button on a phone");
+    await page.goto("/");
+    const background = await page
+      .locator("#home-link")
+      .evaluate((el) => getComputedStyle(el).backgroundColor);
+    expect(background).not.toBe("rgba(0, 0, 0, 0)");
+  });
+});
+
 test.describe("motion", () => {
   test("transitions are switched off when the device asks for reduced motion", async ({
     page,

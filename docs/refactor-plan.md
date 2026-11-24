@@ -23,7 +23,7 @@ The goal is to repeat the refactor of `holistic-spa-landing-page` (same stack, s
 - Hosting: **Cloudflare Workers** (Workers Builds). Vercel stays live until launch.
 - **Spanish only**, with copy centralized so English can be added later.
 - **Photorealistic** AI images made with Gemini.
-- Palette **Nogal + salvia**: background `#F7F3EC`, surface `#EFE6D8`, text `#2B2118`, primary `#3F5A45`, hover `#2F4535`, accent `#B7793A`, border `#8A7A68`.
+- Palette: **one brand hue, walnut brown, plus cream and beige** (changed on 2026-11-23 in CLB-8; it was Nogal + salvia with a green primary and a copper accent). Background `#F7F3EC`, surface `#EFE6D8`, text `#2B2118`, primary `#5B4230`, hover `#3F2D20`, border `#8A7A68`. Same visual language as masajesrelaxmty.com (light header with a beige pill on the active and hovered link, brand-colored buttons, a rounded dark callout card, a dark footer), in brown. The logo prompts of the plan (green `#3F5A45` on cream) must use the brown instead (CLB-27).
 - Fonts **Fraunces** (headings, logo) + **Inter** (body), self-hosted.
 - New logo and social media kit.
 - Language: code, commits, PRs, tickets and technical docs in English; site copy and `docs/ai-images.md` in Spanish.
@@ -114,7 +114,7 @@ Status as of 2026-11-23. Keep this table up to date in each PR.
 - **Services (draft, owner confirms):** custom furniture, office furniture, home furniture, volume manufacturing (formerly "furniture factory"), restoration, painting and finishes, repair, installation. Data shape: `{ id, slug, icon, image, name, summary, description, includes[], idealFor }`.
 - **Open questions for the owner:** does "Fábrica de muebles" mean serial production; are fitted kitchens or closets separate services (would make "10+" true); warranty, deposit, payment methods and coverage area for the FAQ.
 - **Hero draft:** H1 "Muebles de madera a medida, hechos a mano en Monterrey"; CTAs "Cotizar mi proyecto" and "Ver servicios". The "20+ years" figure is computed from the founding year in the central config.
-- **Images:** prompts, sizes and license table live in `docs/ai-images.md` (CLB-11). Style: warm editorial photography, walnut/oak/cream/forest green, no text, logos or recognizable faces. Export WebP at quality 80, under 200 KB each.
+- **Images:** prompts, sizes and license table live in `docs/ai-images.md` (CLB-11). Style: warm editorial photography, walnut, oak and cream tones (no green or colored accents), no text, logos or recognizable faces. Export WebP at quality 80, under 200 KB each.
 - **Logo and social kit:** concepts generated with Gemini, vectorized to SVG; the name is set in Fraunces, never generated. Social assets go in `docs/brand/social/` (outside the site).
 
 ## Data needed from the owner
