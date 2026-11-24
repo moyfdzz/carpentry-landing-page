@@ -78,7 +78,7 @@ Status as of 2026-11-24. Keep this table up to date in each PR.
 | CLB-9  | Central site config                                      | M2 · Design & Content | Done      |
 | CLB-10 | Rewrite site copy                                        | M2 · Design & Content | Done      |
 | CLB-11 | AI images guide                                          | M2 · Design & Content | Done      |
-| CLB-12 | Generate and integrate AI images                         | M2 · Design & Content | In review |
+| CLB-12 | Generate and integrate AI images                         | M2 · Design & Content | Done      |
 | CLB-13 | Icons, favicon and web manifest                          | M2 · Design & Content | Todo      |
 | CLB-27 | New logo                                                 | M2 · Design & Content | Todo      |
 | CLB-28 | New typography: Fraunces and Inter                       | M2 · Design & Content | Done      |
@@ -98,6 +98,7 @@ Status as of 2026-11-24. Keep this table up to date in each PR.
 | CLB-26 | CHANGELOG 2.0.0                                          | M4 · QA & Launch      | Todo      |
 | CLB-30 | Owner checks in production (pinned)                      | M4 · QA & Launch      | Todo      |
 | CLB-31 | Dependabot ignore rules for plan majors                  | M1 · Foundation       | Done      |
+| CLB-32 | Dependabot alerts: remove simple-parallax-js             | M3 · Features         | In review |
 
 ## Order and dependencies
 
