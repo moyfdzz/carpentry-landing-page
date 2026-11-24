@@ -34,8 +34,8 @@
   --color-focus: var(--color-ink);
 
   /* ---- Typography ---- */
-  --font-heading: "Merriweather", serif; /* Fraunces from CLB-28 */
-  --font-body: "Poppins", sans-serif; /* Inter from CLB-28 */
+  --font-heading: "Fraunces Variable", Georgia, serif;
+  --font-body: "Inter Variable", system-ui, sans-serif;
 
   /* Fluid scale: each step grows with the viewport between 320 and about 1440 px. */
   --text-xs: 1.4rem;
