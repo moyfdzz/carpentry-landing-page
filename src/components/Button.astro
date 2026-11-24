@@ -1,0 +1,102 @@
+---
+// A link when it has an `href`, a real button otherwise, so keyboard, screen readers and
+// "open in a new tab" always work. Variants: primary, secondary (outline) and light (for dark
+// or brown surfaces).
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends Omit<HTMLAttributes<"a">, "type"> {
+  href?: string;
+  variant?: "primary" | "secondary" | "light";
+  type?: "button" | "submit" | "reset";
+  class?: string;
+}
+
+const {
+  href,
+  variant = "primary",
+  type = "button",
+  class: className = "",
+  ...rest
+} = Astro.props;
+
+const Tag = href ? "a" : "button";
+---
+
+<Tag
+  {...rest}
+  class:list={["btn", `btn--${variant}`, className]}
+  href={href}
+  type={href ? undefined : type}
+  rel={rest.target === "_blank" ? "noopener noreferrer" : rest.rel}
+>
+  <slot />
+</Tag>
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--target-size);
+    padding: 1rem 2rem;
+    border: 0.1rem solid transparent;
+    border-radius: var(--radius-pill);
+    font-family: inherit;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    line-height: 1.2;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    transition:
+      background-color var(--duration-base) var(--ease),
+      color var(--duration-base) var(--ease),
+      border-color var(--duration-base) var(--ease),
+      box-shadow var(--duration-base) var(--ease);
+  }
+
+  @media screen and (min-width: 768px) {
+    .btn {
+      padding: 2rem 2.5rem;
+    }
+  }
+
+  .btn--primary {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-on-primary);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .btn--primary:hover {
+    background-color: var(--color-primary-hover);
+    border-color: var(--color-primary-hover);
+    box-shadow: var(--shadow-md);
+  }
+
+  .btn--secondary {
+    background-color: transparent;
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .btn--secondary:hover {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+    box-shadow: var(--shadow-md);
+  }
+
+  .btn--light {
+    background-color: var(--color-bg);
+    border-color: var(--color-bg);
+    color: var(--color-primary-hover);
+  }
+
+  .btn--light:hover {
+    background-color: var(--color-surface);
+    border-color: var(--color-surface);
+  }
+</style>

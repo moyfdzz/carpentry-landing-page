@@ -28,7 +28,7 @@ Astro 7 (static, prerendered) with one React 19 island (the contact form, from C
 - `src/pages`: one file per route (`index.astro`, `contacto.astro`)
 - `src/layouts`, `src/components`: `BaseLayout`, header, footer, section components
 - `src/scripts/main.js`: the legacy browser script, ported 1:1 and replaced piece by piece (excluded from type checks until then)
-- `src/styles`: CSS (tokens and global styles arrive with CLB-8)
+- `src/styles`: `tokens.css` (the only place with color, size and timing values), `global.css` (base styles, focus ring, reduced motion) and the page stylesheets
 - `public/`: static files served as they are (`assets/images`, favicon)
 - `tests/e2e`: Playwright tests. Unit tests sit next to the code as `*.test.js` or `*.test.jsx`
 - `astro.config.mjs`: redirects (`/index.html`, `/contact.html`), `build.format: "file"`, the Cloudflare adapter (off under Vitest)
@@ -43,6 +43,8 @@ Astro 7 (static, prerendered) with one React 19 island (the contact form, from C
 - Git hooks (Husky): lint-staged runs ESLint and Prettier on staged files, and commitlint checks the message. Never bypass them with `--no-verify`.
 - PR with squash merge (the only type allowed), merged by the owner. The PR description says what changed, why, and how it was checked, using the template.
 - Code, commits, PRs, tickets and technical docs are in English; the site copy is in Spanish.
+- Colors, type sizes, spacing, radii, shadows and timings come from `src/styles/tokens.css` as `var(--token)`; a test fails on any color written as a value elsewhere. Another test checks the contrast of every text and background pair of the palette (WCAG AA); a new color pair goes in `tokens.test.js`. The palette is one brand hue (walnut brown) plus cream and beige: do not add a second brand color, a green or an accent without the owner.
+- A call to action is a real link or button: use `Button` (`href` makes it a link). Never an `onclick` that changes `window.location`. The keyboard focus ring comes from `global.css`; never remove an outline.
 - JSDoc on every exported function and component; ESLint enforces it. Keep pages accessible and usable on a phone; check a visual change at 390, 768, 1024, 1440 and 1920 px.
 - GitHub Actions are pinned to a full commit hash with the version in a comment. Dependabot proposes updates weekly; never switch a pin to a floating tag. ESLint stays on v9.
 - Secrets never go in the repo (it is public): names only in `.env.example`; real values in `.env` (ignored) or as Cloudflare variables and secrets.

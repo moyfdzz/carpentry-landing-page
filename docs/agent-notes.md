@@ -17,7 +17,7 @@ The owner speaks Spanish: reply in Spanish, in simple language, and keep code, c
 - Hosting on **Cloudflare Workers** (Workers Builds); Vercel stays live until launch (CLB-25).
 - The site is in **Spanish only**, with the copy centralized so English can be added later.
 - Photorealistic AI images made with Gemini; the prompts and licence notes live in `docs/ai-images.md`.
-- Palette **Nogal + salvia** (tokens in the plan), fonts **Fraunces** (headings, logo) and **Inter** (body), a new logo and a social media kit.
+- Palette: **one brand hue, walnut brown, plus cream and beige** (no green and no copper on screen; decided 2026-11-23 after trying five variants, in the style of masajesrelaxmty.com), fonts **Fraunces** (headings, logo) and **Inter** (body), a new logo and a social media kit.
 - **Squash merge only**, done by the owner; the PR title becomes the commit message; branches are deleted after the merge (repository settings, 2026-11-23).
 - The code repository is **public**. Anything committed is public: no secrets, no private notes.
 - Every visual change is checked at **390, 768, 1024, 1440 and 1920 px** (phone, tablet, laptop, desktop).
@@ -53,6 +53,8 @@ Say what was verified, what was not and why, and never claim something works tha
 
 - **Worktrees.** This project works in worktrees (`EnterWorktree`, one per ticket). The Bash tool there refuses compound commands that mention `git` (even `git` inside an API path such as `repos/x/git/ref`): one plain command per call, a script file for anything longer, and Write or Edit for files. A new worktree has no `node_modules`: `npm install` (it also installs Husky). A worktree is removed with `ExitWorktree`. A background session cannot edit any file of the main checkout (the guard refuses, ignored files too), so its handoff goes to the `refactor-state` memory note instead of `CLAUDE.local.md` (see `/handoff`).
 - **Long commands.** A command with several heredocs, quotes or accents can fail and run nothing: write scripts and long texts with the Write tool into the job's temporary folder and run them with `node`; use `--body-file` with a literal path for PR bodies. Never chain `sleep`: use `Monitor` with an `until` loop to wait.
+- **Never write a regular expression inside `node -e` or a shell command**: the backslashes disappear (`\b`, `\(`, `\s`) and the code still runs, wrongly. Write the file with the Write tool.
+- **axe and ScrollReveal:** the legacy script fades sections in and keeps the ones below the fold hidden, so axe either skips them or measures colors halfway through the fade (false contrast failures such as `#bab5ad`). The accessibility test scrolls through the whole page and waits before it measures; do the same in any new check of colors.
 - Git Bash turns an argument that starts with `/` into a Windows path (`/index.html` became `C:/Program Files/Git/index.html`): pass paths without the leading slash or set `MSYS_NO_PATHCONV=1`.
 - **A Python `http.server` locks its working folder on Windows**, so a rebuild of `dist/` fails with `EPERM`: serve a copy of the folder, and stop only the processes you started (find them by port with `Get-NetTCPConnection -LocalPort <port>`), never every `python`.
 - **`wrangler dev` works offline** and is the way to check `_redirects` and headers as Cloudflare serves them; `astro preview` also applies them.

@@ -1,67 +1,14 @@
-/* -------------------- Custom Properties -------------------- */
-:root {
-  /* Colors */
-  --black: #1e1e1e;
-  --gray: #e0e0e0;
-  --deep-walnut: #5d4037;
-  --warm-oak: #8d6e63;
-  --soft-beige: #d7ccc8;
-  --charcoal-gray: #424242;
-  --golden-amber: #ffb300;
-  --warm-white: #faf7f2;
-  --deep-brown: #3e2f23;
-  --warm-caramel: #a67b5b;
-  --light-beige: #ede0d4;
-  --rich-wood: #704214;
-  --soft-wood: #c8b6a6;
-  --copper: #d77a2b;
+/* Page styles of the home page. Values come from tokens.css; base styles are in global.css. */
 
-  /* Font */
-  --primary-font-family: "Poppins", sans-serif;
-  --secondary-font-family: "Merriweather", serif;
-}
-
-/* -------------------- Global Styles -------------------- */
-html {
-  box-sizing: border-box;
-  font-size: 62.5%;
-}
-
-*,
-*:before,
-*:after {
-  box-sizing: inherit;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  text-decoration: none;
-  outline: none;
-  scroll-behavior: smooth;
-}
-
-body {
-  background-color: var(--warm-white);
-  color: var(--deep-walnut);
-  font-family: var(--primary-font-family);
-  font-size: 1.6rem;
-  line-height: 1.2;
-}
-
-h1,
-h2,
-h3 {
-  font-family: var(--secondary-font-family);
-  color: var(--deep-walnut);
-}
-
+/* -------------------- Legacy menu toggles -------------------- */
+/* The two menu toggles are still <div class="button"> until CLB-23 makes them real buttons. */
 .button {
   padding: 1rem 2rem;
-  border-radius: 3.2rem;
+  border-radius: var(--radius-pill);
   border: none;
   cursor: pointer;
-  font-size: 1.6rem;
+  font-size: var(--text-sm);
   font-weight: 500;
-  transition: background 0.3s ease-in-out;
   user-select: none;
   -webkit-user-select: none;
   touch-action: manipulation;
@@ -73,35 +20,9 @@ h3 {
   }
 }
 
-img {
-  max-width: 100%;
-  height: auto;
-  display: block;
-  object-fit: cover;
-  object-position: center;
-}
-
-a {
-  color: unset;
-  text-decoration: none;
-}
-
-.section {
-  background-color: var(--soft-beige);
-  padding: 40px;
-  border-radius: 12px;
-}
-
-.footer {
-  background-color: var(--charcoal-gray);
-  color: var(--warm-white);
-  padding: 20px;
-  text-align: center;
-}
-
 /* -------------------- Utilities -------------------- */
 [class$="container"] {
-  width: min(85%, 1300px);
+  width: var(--container-width);
   margin: 0 auto;
 }
 
@@ -121,8 +42,8 @@ a {
 
 .header__button--close-menu,
 .header__button--show-menu {
-  color: var(--warm-white);
-  font-size: 2.5rem;
+  color: var(--color-ink);
+  font-size: var(--text-lg);
   cursor: pointer;
 }
 
@@ -133,18 +54,6 @@ a {
   }
 }
 
-.btn--transparent {
-  background-color: transparent;
-  color: var(--black);
-  border: 0.1rem solid var(--black);
-}
-
-.btn--transparent:hover {
-  background-color: var(--black);
-  color: #fff;
-  border: 0.1rem solid #fff;
-}
-
 /* -------------------- Header Section -------------------- */
 .header {
   width: 100%;
@@ -152,14 +61,14 @@ a {
   top: 0;
   right: 0;
   padding: 2rem 0;
-  z-index: 1000;
+  z-index: var(--z-header);
   transition: padding 350ms linear;
-  background-color: var(--deep-brown);
+  background-color: var(--color-bg);
+  border-bottom: 0.1rem solid var(--color-surface);
+  box-shadow: var(--shadow-header);
 }
 
 .sticky {
-  background-color: var(--deep-brown);
-  border-bottom: 0.1rem rgba(0, 0, 0, 0.548) solid;
   padding: 1.5rem 0;
 }
 
@@ -171,15 +80,15 @@ a {
 }
 
 .logo {
-  font-size: 2.5rem;
+  font-size: var(--text-lg);
   font-weight: 700;
   letter-spacing: 0.2rem;
-  color: var(--light-beige);
-  transition: color 0.5s ease-in-out;
+  color: var(--color-ink);
+  transition: color var(--duration-slow) var(--ease);
 }
 
 .logo:hover {
-  color: var(--warm-caramel);
+  color: var(--color-primary);
 }
 
 /* -------------------- NAVBAR -------------------- */
@@ -197,8 +106,9 @@ a {
   align-items: center;
   gap: 5rem;
   padding: 5rem 5rem;
-  background-color: var(--rich-wood);
-  transition: right 0.5s ease-in-out;
+  background-color: var(--color-bg);
+  box-shadow: var(--shadow-card);
+  transition: right var(--duration-slow) var(--ease);
 }
 
 @media screen and (min-width: 1024px) {
@@ -208,8 +118,9 @@ a {
     height: auto;
     flex-direction: row;
     gap: unset;
-    color: var(--light-beige);
+    color: var(--color-text);
     background-color: unset;
+    box-shadow: none;
     padding: initial;
   }
 }
@@ -219,47 +130,33 @@ a {
   right: 0;
 }
 
+/* A soft beige pill shows the page you are on and the link under the pointer. */
 .nav__link {
   display: block;
-  margin: 0 2rem;
-  padding: 0 1rem;
-  font-size: 2.5rem;
+  margin: 0 0.2rem;
+  padding: 1rem 1.6rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-lg);
   font-weight: 500;
-  color: var(--light-beige);
-  position: relative;
-  transition: color 0.3s ease-in-out;
+  color: var(--color-text);
+  transition:
+    background-color var(--duration-base) var(--ease),
+    color var(--duration-base) var(--ease);
 }
 
 @media screen and (min-width: 1024px) {
   .nav__link {
-    color: var(--light-beige);
     font-size: 1.8rem;
   }
 }
 
-.nav__link:hover {
-  color: var(--golden-amber);
-}
-
-.nav__link::before {
-  content: "";
-  position: absolute;
-  top: 100%;
-  left: 0px;
-  width: 100%;
-  height: 0.4rem;
-  border-radius: 2.5rem;
-  background-color: var(--golden-amber);
-  transform: scaleX(0);
-  transition: transform 0.3s ease-in-out;
-}
-
-.nav__link:hover::before {
-  transform: scaleX(1);
+.nav__link:hover,
+.nav__link--active {
+  background-color: var(--color-surface);
+  color: var(--color-ink);
 }
 
 .nav__link--active {
-  color: var(--golden-amber);
   font-weight: 600;
 }
 
@@ -268,36 +165,30 @@ a {
   top: 0;
   right: 0;
   margin: 2.5rem;
-  color: #fff;
+  color: var(--color-ink);
   z-index: 1;
 }
 
-.header__button {
-  background-color: var(--rich-wood);
-  color: var(--light-beige);
+/* The header button is a Button component; it only shows on large screens. */
+.header__container .header__button.btn {
   display: none;
 }
 
-.header__button:hover {
-  background-color: var(--warm-caramel);
-  fill: var(--black);
-}
-
 @media screen and (min-width: 1024px) {
-  .header__button {
-    display: initial;
+  .header__container .header__button.btn {
+    display: inline-flex;
   }
 }
 
 /* -------------------- Hero Page -------------------- */
 .hero__slogan {
   max-width: 50rem;
-  font-size: 1.6rem;
+  font-size: var(--text-sm);
   font-weight: 300;
   padding: 1.6rem 1.8rem;
-  border: 0.1rem solid var(--gray);
-  border-radius: 3.2rem;
-  box-shadow: 0px 2px 5px -4px #000000;
+  border: 0.1rem solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
   margin: 12rem auto 3rem;
 }
 
@@ -308,27 +199,15 @@ a {
 }
 
 .hero__title {
-  font-size: 3.5rem;
+  font-size: var(--text-4xl);
   max-width: 134.4rem;
   transform: translateZ(0);
   margin-bottom: 3rem;
 }
 
-@media screen and (min-width: 768px) {
-  .hero__title {
-    font-size: 4.8rem;
-  }
-}
-
-@media screen and (min-width: 1024px) {
-  .hero__title {
-    font-size: 6.4rem;
-  }
-}
-
 .hero__description {
   max-width: 125rem;
-  font-size: 2rem;
+  font-size: var(--text-base);
   font-weight: 300;
   text-align: justify;
 }
@@ -337,40 +216,6 @@ a {
   .hero__description {
     text-align: center;
   }
-}
-
-.hero__button--primary {
-  background-color: var(--deep-walnut);
-  color: var(--warm-white);
-  border: 0.1rem solid var(--deep-walnut);
-}
-
-.hero__button--primary:hover {
-  background-color: var(--copper);
-  color: #ffffff;
-  border-color: var(--copper);
-}
-
-.hero__button--secondary {
-  background-color: transparent;
-  color: var(--deep-walnut);
-  border: 0.1rem solid var(--deep-walnut);
-}
-
-.hero__button--secondary:hover {
-  background-color: var(--copper);
-  color: #fff;
-  border: 0.1rem solid var(--copper);
-}
-
-.hero__button--primary,
-.hero__button--secondary {
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-}
-
-.hero__button--primary:hover,
-.hero__button--secondary:hover {
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
 }
 
 .hero__slogan,
@@ -394,14 +239,14 @@ a {
 /* -------------------- Section Divider -------------------- */
 .divider {
   width: 100%;
-  height: 18rem;
-  background-color: var(--deep-brown);
+  height: 8rem;
+  background-color: var(--color-surface);
   margin: 10rem 0;
 }
 
 @media screen and (min-width: 768px) {
   .divider {
-    height: 20rem;
+    height: 10rem;
     margin: 15rem 0;
   }
 }
@@ -410,7 +255,7 @@ a {
 .about__title {
   width: min(90%, 1300px);
   margin: 0 auto 5rem;
-  font-size: 4.8rem;
+  font-size: var(--text-3xl);
   text-align: center;
 }
 
@@ -461,13 +306,13 @@ a {
 }
 
 .about__content h2 {
-  font-size: 4.8rem;
+  font-size: var(--text-3xl);
   margin-bottom: 2.8rem;
 }
 
 .about__content p {
-  font-size: 2.8rem;
-  opacity: 0.5;
+  font-size: var(--text-xl);
+  color: var(--color-text-muted);
   margin-bottom: 4.8rem;
 }
 
@@ -494,7 +339,7 @@ a {
 
 .about__years-of-experience div h4,
 .about__services-diversity div h4 {
-  font-size: 3.6rem;
+  font-size: var(--text-2xl);
   font-weight: 400;
   white-space: nowrap;
 }
@@ -502,62 +347,49 @@ a {
 .about__years-of-experience div hr,
 .about__services-diversity div hr {
   flex-grow: 1;
-  border: 0.1rem solid var(--deep-olive-green);
+  border: 0.1rem solid var(--color-border);
 }
 
 .about__years-of-experience h5,
 .about__services-diversity h5 {
-  font-size: 4rem;
+  font-size: var(--text-2xl);
   font-weight: 600;
-  color: var(--golden-tone);
+  color: var(--color-primary);
 }
 
 .about__years-of-experience p,
 .about__services-diversity p {
-  font-size: 2.4rem;
-  opacity: 0.5;
+  font-size: var(--text-md);
+  color: var(--color-text-muted);
 }
 
-.about__button {
-  background-color: transparent;
-  color: var(--deep-walnut);
+/* The about button is a Button component. */
+.about__content .about__button {
   align-self: center;
-  border: 0.1rem solid var(--deep-walnut);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
 
 @media screen and (min-width: 1024px) {
-  .about__button {
+  .about__content .about__button {
     align-self: flex-start;
   }
 }
 
-.about__button:hover {
-  background-color: var(--copper);
-  color: #fff;
-  border: 0.1rem solid var(--copper);
-}
-
-.about__button:hover {
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
-}
-
 /* -------------------- Services Section -------------------- */
 .services__title {
-  font-size: 4.8rem;
+  font-size: var(--text-3xl);
   text-align: center;
 }
 
 .services__description {
   margin-top: 0.8rem;
-  font-size: 2.4rem;
+  font-size: var(--text-md);
   text-align: center;
-  opacity: 0.7;
+  color: var(--color-text-muted);
 }
 
 /* Swiper Carousel */
 .swiper {
-  width: min(95%, 150rem);
+  width: var(--container-wide);
   display: flex;
   flex-direction: column-reverse;
   align-items: center;
@@ -578,9 +410,9 @@ a {
 
 .swiper-slide {
   position: relative;
-  border-radius: 3.2rem;
+  border-radius: var(--radius-xl);
   overflow: hidden;
-  transition: box-shadow 0.3s ease-in-out;
+  transition: box-shadow var(--duration-base) var(--ease);
 }
 
 .swiper-slide:before {
@@ -590,14 +422,14 @@ a {
   left: 0;
   width: 100%;
   height: 50%;
-  background: linear-gradient(to bottom, transparent, #000);
+  background: linear-gradient(to bottom, transparent, var(--color-ink));
   box-sizing: border-box;
-  border-radius: 2.2rem;
+  border-radius: var(--radius-lg);
   z-index: 5;
 }
 
 .swiper-slide:hover {
-  box-shadow: 0 0.6rem 1rem rgba(0, 0, 0, 0.602);
+  box-shadow: var(--shadow-lg);
 }
 
 .swiper-slide:hover .service__img {
@@ -616,16 +448,16 @@ a {
 }
 
 .service__info {
-  color: #fff;
+  color: var(--color-on-ink);
 }
 
 .service__name {
-  font-size: 2.4rem;
+  font-size: var(--text-lg);
   font-weight: 400;
 }
 
 .service__img {
-  transition: all 0.5s ease-in-out;
+  transition: all var(--duration-slow) var(--ease);
 }
 
 .swiper__custom-nav {
@@ -645,17 +477,17 @@ a {
 .swiper__custom-nav--prev,
 .swiper__custom-nav--next {
   padding: 1rem 3rem;
-  border: 0.1rem solid var(--black);
+  border: 0.1rem solid var(--color-text);
   border-radius: 2rem;
   cursor: pointer;
-  transition: all 0.3s ease-in-out;
+  transition: all var(--duration-base) var(--ease);
 }
 
 .swiper__custom-nav--prev:hover,
 .swiper__custom-nav--next:hover {
-  background-color: var(--copper);
-  color: #fff;
-  border: 0.1rem solid var(--copper);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  border: 0.1rem solid var(--color-primary);
 }
 
 /* -------------------- FAQ Section -------------------- */
@@ -674,7 +506,7 @@ a {
 }
 
 .FAQ__title {
-  font-size: 4.8rem;
+  font-size: var(--text-3xl);
   font-weight: 500;
   max-width: 45rem;
 }
@@ -684,28 +516,27 @@ a {
   gap: 1rem;
   max-width: 16rem;
   padding: 1rem 1.6rem;
-  color: var(--black);
-  background-color: #fff;
-  border: 0.1rem solid var(--black);
-  border-radius: 3.2rem;
+  color: var(--color-text);
+  background-color: var(--color-surface-raised);
+  border: 0.1rem solid var(--color-text);
+  border-radius: var(--radius-xl);
   cursor: pointer;
-  transition: all 0.5s ease-in-out;
+  transition: all var(--duration-slow) var(--ease);
 }
 
 .FAQ__button:hover {
-  color: #fff;
-  background-color: var(--copper);
-  border: 0.1rem solid var(--copper);
+  color: var(--color-on-primary);
+  background-color: var(--color-primary);
+  border: 0.1rem solid var(--color-primary);
 }
 
+/* No box behind a question: only a thin line between them, on the page color. */
 .accordion__item {
-  background-color: #fff;
-  border-radius: 0.64rem;
   margin-top: 3rem;
 }
 
 .accordion__item hr {
-  border: 0.1rem solid rgba(255, 255, 255, 0.5);
+  display: none;
 }
 
 .accordion__link {
@@ -713,42 +544,42 @@ a {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  color: var(--black);
-  background-color: var(--darker-white);
-  border-bottom: 0.1rem solid var(--black);
+  color: var(--color-text);
+  background-color: transparent;
+  border-bottom: 0.1rem solid var(--color-border);
   padding: 1rem 0;
 }
 
 .accordion__title {
-  font-size: 2.4rem;
+  font-size: var(--text-lg);
   font-weight: 500;
-  color: var(--black);
-  transition: all 0.2s ease-in-out;
+  color: var(--color-text);
+  transition: all var(--duration-fast) var(--ease);
 }
 
 .accordion__item:hover .accordion__title {
-  color: var(--deep-olive-green);
+  color: var(--color-primary);
   transform: translateX(0.4rem);
 }
 
 .accordion__link i {
-  color: var(--black);
+  color: var(--color-text);
   padding: 0.8rem;
-  transition: all 0.5s ease-in-out;
+  transition: all var(--duration-slow) var(--ease);
 }
 
 .answer {
   max-height: 0;
   overflow: hidden;
   position: relative;
-  background: var(--soft-wood);
+  background: var(--color-primary);
   background-size: 400% 400%;
   transition: max-height 650ms;
 }
 
 .answer__text {
-  color: #fff;
-  font-size: 2rem;
+  color: var(--color-on-primary);
+  font-size: var(--text-base);
   padding: 2rem 1rem;
 }
 
@@ -757,64 +588,51 @@ a {
 }
 
 /* -------------------- Contact Callout Section -------------------- */
+/* A rounded dark card, as on the sister site. */
 .callout {
-  margin-top: 10rem;
+  width: var(--container-width);
+  margin: 10rem auto 8rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  color: #fff;
+  color: var(--color-on-ink);
   text-align: center;
-  background-color: var(--deep-walnut);
-  background-size: 400% 400%;
-  transition: all 650ms;
+  background-color: var(--color-ink);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
 }
 
 @media screen and (min-width: 768px) {
   .callout {
-    margin-top: 15rem;
+    margin: 15rem auto 10rem;
   }
 }
 
 .callout__container {
-  padding: 3rem 0;
+  padding: 5rem 0;
 }
 
 .callout__title {
-  font-size: 2.8rem;
+  font-size: var(--text-xl);
   text-align: center;
   margin-bottom: 1rem;
 }
 
 .callout__description {
-  font-size: 1.8rem;
+  font-size: var(--text-base);
   text-align: center;
-  opacity: 0.9;
   margin-bottom: 3.2rem;
 }
 
-@media screen and (min-width: 768px) {
-  .callout__title {
-    font-size: 3.2rem;
-  }
-
-  .callout__description {
-    font-size: 2rem;
-  }
-}
-
-.callout__button {
-  color: var(--light-beige);
-  background-color: var(--black);
-  transition: all 0.4s ease-in;
-}
-
-.callout__button:hover {
-  color: #fff;
-  background-color: var(--warm-caramel);
-}
-
 /* -------------------- Footer Section -------------------- */
+.footer {
+  background-color: var(--color-ink);
+  color: var(--color-on-ink);
+  padding: 20px;
+  text-align: center;
+}
+
 .footer__container {
   display: grid;
   gap: 3rem;
@@ -835,22 +653,22 @@ a {
 }
 
 .footer__contacts h4 {
-  font-size: 3rem;
-  color: var(--black);
+  font-size: var(--text-xl);
+  color: var(--color-on-ink);
   margin-bottom: 3rem;
-  transition: all 0.3s ease-in-out;
+  transition: all var(--duration-base) var(--ease);
 }
 
 .footer__contacts h4:hover {
-  color: var(--warm-caramel);
+  text-decoration: underline;
 }
 
 .footer__contacts div p {
-  font-size: 2rem;
+  font-size: var(--text-base);
 }
 
 .footer__links h4 {
-  font-size: 2.4rem;
+  font-size: var(--text-lg);
   font-weight: 400;
   margin-bottom: 2.2rem;
 }
@@ -868,20 +686,19 @@ a {
 }
 
 .footer__link a {
-  font-size: 2rem;
-  color: var(--light-beige);
-  opacity: 0.7;
-  transition: all 0.3s ease-in-out;
+  font-size: var(--text-base);
+  color: var(--color-on-ink-muted);
+  transition: all var(--duration-base) var(--ease);
 }
 
 .footer__link a:hover {
-  color: var(--warm-oak);
-  opacity: 1;
+  color: var(--color-on-ink);
+  text-decoration: underline;
   transform: translateX(0.3rem);
 }
 
 .socials__section h4 {
-  font-size: 2.4rem;
+  font-size: var(--text-lg);
   margin-bottom: 1.6rem;
 }
 
@@ -889,29 +706,29 @@ a {
   display: flex;
   gap: 2.4rem;
   margin-top: 2.4rem;
-  font-size: 3.2rem;
+  font-size: var(--text-2xl);
 }
 
 .socials a {
-  color: var(--black);
-  transition: all 0.2s ease-in-out;
+  color: var(--color-on-ink);
+  transition: all var(--duration-fast) var(--ease);
 }
 
 .socials a:hover {
-  color: var(--soft-wood);
+  color: var(--color-on-ink-muted);
 }
 
 .copyright {
-  width: min(85%, 1300px);
+  width: var(--container-width);
   margin: 0 auto;
   padding: 4rem 0 3rem;
   text-align: center;
-  font-size: 1.4rem;
-  opacity: 0.7;
+  font-size: var(--text-xs);
+  color: var(--color-on-ink-muted);
   line-height: 1.2;
 }
 
 .copyright span {
-  color: var(--black);
+  color: var(--color-on-ink);
   font-weight: 600;
 }
