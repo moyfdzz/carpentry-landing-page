@@ -60,13 +60,6 @@ export default [
     },
   },
 
-  // The FAQ still uses the original anchor-as-button markup so the look stays identical.
-  // CLB-17 rebuilds it with <details>; remove this override then.
-  {
-    files: ["src/components/Faq.astro"],
-    rules: { "astro/jsx-a11y/anchor-is-valid": "off" },
-  },
-
   // React islands.
   {
     files: ["**/*.{jsx,tsx}"],
