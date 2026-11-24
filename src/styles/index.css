@@ -514,11 +514,12 @@
 
 .FAQ__button {
   display: inline-flex;
-  gap: 1rem;
-  max-width: 16rem;
-  padding: 1rem 1.6rem;
+  align-items: center;
+  width: fit-content;
+  min-height: var(--target-size);
+  padding: 1rem 2rem;
   color: var(--color-text);
-  background-color: var(--color-surface-raised);
+  background-color: transparent;
   border: 0.1rem solid var(--color-text);
   border-radius: var(--radius-xl);
   cursor: pointer;
