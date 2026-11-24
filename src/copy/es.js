@@ -82,12 +82,14 @@ export const es = {
       `Más de ${years} años diseñando, fabricando y restaurando muebles para hogares y negocios. Cotización gratuita y sin compromiso.`,
     primaryCta: "Cotizar mi proyecto",
     secondaryCta: "Ver servicios",
+    imageAlt:
+      "Trabajo artesanal en madera de nogal dentro de un taller luminoso",
   },
 
   about: {
     title: "¿Por qué elegirnos?",
     imageAlt:
-      "Taller de carpintería con roperos, cómodas y una mesa de trabajo de madera",
+      "Mesa de trabajo con flexómetro, lápiz, formones y cepillo sobre el dibujo de un mueble",
     /**
      * @param {number} years Years of experience to show.
      * @returns {string} Title of the first reason.
@@ -123,43 +125,43 @@ export const es = {
     items: [
       {
         name: "Muebles a medida",
-        image: "personalized-furniture-image.jpg",
-        alt: "Toma de medidas para un mueble a medida",
+        image: "servicio-muebles-a-medida",
+        alt: "Carpintero tomando medidas de un hueco en la pared junto a un librero empotrado de madera",
       },
       {
         name: "Mobiliario para oficina",
-        image: "office-furniture.jpg",
-        alt: "Mobiliario de madera en una oficina",
+        image: "servicio-oficina",
+        alt: "Oficina con un escritorio de roble y libreros de madera a la medida",
       },
       {
         name: "Mobiliario para hogar",
-        image: "home-furniture.jpg",
-        alt: "Mobiliario de madera para el hogar",
+        image: "servicio-hogar",
+        alt: "Sala con un centro de entretenimiento de nogal y libreros empotrados",
       },
       {
         name: "Muebles listos para venta",
-        image: "furniture-fabric.jpg",
-        alt: "Muebles de madera terminados",
+        image: "servicio-fabricacion",
+        alt: "Taller con varios gabinetes de roble iguales sobre mesas de armado",
       },
       {
         name: "Restauración de muebles",
-        image: "furniture-restoration.jpg",
-        alt: "Restauración de un mueble de madera",
+        image: "servicio-restauracion",
+        alt: "Cómoda antigua a medio restaurar: un lado desgastado y el otro renovado",
       },
       {
         name: "Pintura y acabados",
-        image: "painting-image.jpg",
-        alt: "Brocha pintando madera",
+        image: "servicio-pintura",
+        alt: "Brocha aplicando barniz transparente a una silla de madera",
       },
       {
         name: "Reparación de muebles",
-        image: "furniture-repair.jpg",
-        alt: "Reparación de un mueble de madera",
+        image: "servicio-reparacion",
+        alt: "Manos reparando la guía de un cajón de madera con un desarmador",
       },
       {
         name: "Instalación de muebles",
-        image: "furniture-installation.jpg",
-        alt: "Instalación de un mueble de madera",
+        image: "servicio-instalacion",
+        alt: "Carpintero nivelando un gabinete de madera en la pared",
       },
     ],
   },
@@ -256,7 +258,7 @@ export const es = {
       phone: "Llamada",
     },
     submit: "Enviar",
-    imageAlt: `Mueble de madera hecho a mano por ${site.name}`,
+    imageAlt: "Comedor soleado con una mesa de nogal y sillas de madera",
   },
 };
 

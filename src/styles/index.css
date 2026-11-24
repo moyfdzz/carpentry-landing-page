@@ -237,6 +237,23 @@
   }
 }
 
+.hero__picture {
+  display: block;
+}
+
+.hero__img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+}
+
+@media screen and (min-width: 768px) {
+  .hero__img {
+    aspect-ratio: 16 / 9;
+  }
+}
+
 /* -------------------- Section Divider -------------------- */
 .divider {
   width: 100%;

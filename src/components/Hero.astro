@@ -3,8 +3,20 @@ import { site } from "@config/site.js";
 import { es } from "@copy/es.js";
 import { experienceYears } from "@utils/experience.js";
 import Button from "@components/Button.astro";
+import { Image, getImage } from "astro:assets";
+import heroDesktop from "@assets/images/ai/hero.webp";
+import heroMobile from "@assets/images/ai/hero-mobile.webp";
 
 const copy = es.hero;
+// Art direction: a wide 16:9 photo from 768 px up, a 4:5 crop on phones.
+// Matches --container-width: min(85%, 1300px).
+const sizes = "(min-width: 1530px) 1300px, 85vw";
+const desktop = await getImage({
+  src: heroDesktop,
+  widths: [768, 1280, 1920],
+  sizes,
+  format: "webp",
+});
 ---
 
 <!-- Hero Section -->
@@ -25,6 +37,25 @@ const copy = es.hero;
           {copy.secondaryCta}
         </Button>
       </div>
+
+      <picture class="hero__picture">
+        <source
+          media="(min-width: 768px)"
+          srcset={desktop.srcSet.attribute}
+          sizes={sizes}
+          type="image/webp"
+        />
+        <Image
+          src={heroMobile}
+          alt={copy.imageAlt}
+          widths={[390, 720, 1080]}
+          sizes={sizes}
+          format="webp"
+          loading="eager"
+          fetchpriority="high"
+          class="hero__img"
+        />
+      </picture>
     </div>
   </div>
 </section>
