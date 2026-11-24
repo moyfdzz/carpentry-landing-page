@@ -1,9 +1,26 @@
 ---
 import BaseLayout from "@layouts/BaseLayout.astro";
 import ContactSection from "@components/ContactSection.astro";
+import { site } from "@config/site.js";
+import { es } from "@copy/es.js";
+import { buildBreadcrumbs } from "@utils/seo.js";
 import "../styles/contact.css";
+
+const jsonLd = [
+  buildBreadcrumbs(
+    [
+      { name: es.nav.home, path: "/" },
+      { name: es.nav.contact, path: "/contacto" },
+    ],
+    site.url,
+  ),
+];
 ---
 
-<BaseLayout>
+<BaseLayout
+  title={es.seo.contact.title}
+  description={es.seo.contact.description}
+  jsonLd={jsonLd}
+>
   <ContactSection />
 </BaseLayout>

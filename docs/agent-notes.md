@@ -71,6 +71,7 @@ Say what was verified, what was not and why, and never claim something works tha
 
 - The workflows run on pull requests and on `main`: Quality checks, End-to-end tests, PR title (its own workflow so it re-runs when the title is edited), and Security (gitleaks, CodeQL, dependency review, weekly). Dependency review needs the **Dependency graph** enabled in the repository settings.
 - The required checks of the ruleset for `main` are **Quality checks**, **End-to-end tests** and **PR title**.
+- `robots.txt` blocks the crawlers that train AI models (list in `src/utils/robots.js`) and never search engines or AI answer crawlers (CLB-18). `/.well-known/security.txt` expires 360 days after the build that wrote it: if nothing is deployed for about eleven months, redeploy `main` so it does not go stale.
 - **The e2e run installs its own Chromium** in CI (`npx playwright install --with-deps chromium`); the local `PLAYWRIGHT_CHROMIUM_PATH` is never set there.
 - Dependabot PR titles use the scope `chore(CLB-5)` so they pass commitlint; confirm the first one stays under 100 characters.
 - Deploys are Cloudflare Workers Builds from `main` (from CLB-7). Changing the Worker connection, DNS, variables or secrets is the owner's.

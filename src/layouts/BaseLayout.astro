@@ -10,12 +10,22 @@ import { site } from "@config/site.js";
 import Header from "@components/Header.astro";
 import Callout from "@components/Callout.astro";
 import Footer from "@components/Footer.astro";
+import Seo from "@components/Seo.astro";
 
-const { title = site.name } = Astro.props;
+interface Props {
+  /** Title of the page, for the tab, search results and shared links. */
+  title: string;
+  /** Short description of the page, for search results and shared links. */
+  description: string;
+  /** Structured data (JSON-LD) objects of the page. */
+  jsonLd?: Record<string, unknown>[];
+}
+
+const { title, description, jsonLd } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="es-MX">
   <head>
     <!-- Responsiveness default settings -->
     <meta charset="UTF-8" />
@@ -34,7 +44,13 @@ const { title = site.name } = Astro.props;
       crossorigin
     />
 
-    <title>{title}</title>
+    <Seo title={title} description={description} jsonLd={jsonLd} />
+    {site.googleSiteVerification && (
+      <meta
+        name="google-site-verification"
+        content={site.googleSiteVerification}
+      />
+    )}
   </head>
   <body>
     <Header />

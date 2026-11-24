@@ -2,10 +2,23 @@
 import { defineConfig } from "astro/config";
 import react from "@astrojs/react";
 import cloudflare from "@astrojs/cloudflare";
+import sitemap from "@astrojs/sitemap";
+import { site } from "./src/config/site.js";
 
 // https://astro.build/config
 export default defineConfig({
-  integrations: [react()],
+  // Public address, used by the sitemap and robots.txt (canonical links read the site config).
+  site: site.url,
+  integrations: [
+    react(),
+    sitemap({
+      // Same addresses as the canonical links: /contacto, not /contacto.html.
+      serialize(item) {
+        item.url = item.url.replace(/\.html$/, "");
+        return item;
+      },
+    }),
+  ],
   // Emit contacto.html so /contacto is served directly, with no trailing-slash redirect
   build: { format: "file" },
   // No sessions are needed (static site); this avoids provisioning a KV namespace.
