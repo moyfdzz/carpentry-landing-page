@@ -437,107 +437,115 @@
   color: var(--color-text-muted);
 }
 
-/* Swiper Carousel */
-.swiper {
-  width: var(--container-wide);
-  display: flex;
-  flex-direction: column-reverse;
-  align-items: center;
-  gap: 0.5rem;
-  margin-top: 2rem;
+/* Carousel: a list that scrolls sideways and snaps to each card */
+.services__carousel {
+  margin-top: var(--space-6);
 }
 
-@media screen and (min-width: 768px) {
-  .swiper {
-    flex-direction: column;
-    gap: 2rem;
-  }
-}
-
-.swiper-wrapper {
-  margin-top: 10px;
-}
-
-.swiper-slide {
-  position: relative;
-  border-radius: var(--radius-xl);
-  overflow: hidden;
-  transition: box-shadow var(--duration-base) var(--ease);
-}
-
-.swiper-slide:before {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 50%;
-  background: linear-gradient(to bottom, transparent, var(--color-ink));
-  box-sizing: border-box;
-  border-radius: var(--radius-lg);
-  z-index: 5;
-}
-
-.swiper-slide:hover {
-  box-shadow: var(--shadow-lg);
-}
-
-.swiper-slide:hover .service__img {
-  transform: scale(1.05);
-}
-
-.service__content {
-  position: absolute;
-  z-index: 10;
-  bottom: 2rem;
-  left: 2rem;
-  width: calc(100% - 4rem);
-  display: flex;
-  justify-content: space-between;
-  gap: 2rem;
-}
-
-.service__info {
-  color: var(--color-on-ink);
-}
-
-.service__name {
-  font-size: var(--text-lg);
-  font-weight: 400;
-}
-
-.service__img {
-  transition: all var(--duration-slow) var(--ease);
-}
-
-.swiper__custom-nav {
-  width: 100%;
-  margin-top: 2.5rem;
+.services__nav {
   display: flex;
   justify-content: center;
-  gap: 2.5rem;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
 }
 
 @media screen and (min-width: 768px) {
-  .swiper__custom-nav {
+  .services__nav {
     justify-content: flex-end;
   }
 }
 
-.swiper__custom-nav--prev,
-.swiper__custom-nav--next {
-  padding: 1rem 3rem;
-  border: 0.1rem solid var(--color-text);
-  border-radius: 2rem;
-  cursor: pointer;
-  transition: all var(--duration-base) var(--ease);
+/* Off at an end, but still focusable (aria-disabled), so the keyboard focus is not lost. */
+.services__carousel .services__arrow[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: default;
 }
 
-.swiper__custom-nav--prev:hover,
-.swiper__custom-nav--next:hover {
-  background-color: var(--color-primary);
-  color: var(--color-on-primary);
-  border: 0.1rem solid var(--color-primary);
+.services__carousel .services__arrow[aria-disabled="true"]:hover {
+  background-color: transparent;
+  color: var(--color-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.services__track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 85%;
+  gap: var(--space-4);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  padding: var(--space-2) var(--space-1) var(--space-5);
+  scroll-padding-inline: var(--space-1);
+}
+
+@media screen and (min-width: 768px) {
+  .services__track {
+    grid-auto-columns: 55%;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .services__track {
+    grid-auto-columns: calc((100% - 2 * var(--space-4)) / 3);
+  }
+}
+
+/* Service card (ServiceCard.astro) */
+.service-card {
+  scroll-snap-align: start;
+}
+
+.service-card__media {
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+
+.service-card__img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  transition: transform var(--duration-slow) var(--ease);
+}
+
+.service-card:hover .service-card__img {
+  transform: scale(1.05);
+}
+
+.service-card__name {
+  font-size: var(--text-lg);
+  margin-top: var(--space-2);
+}
+
+.service-card__summary {
+  font-size: var(--text-base);
+  color: var(--color-text-muted);
+}
+
+.service-card__includes {
+  flex-grow: 1;
+  font-size: var(--text-sm);
+}
+
+.service-card__includes-title {
+  font-weight: 600;
+  margin-bottom: var(--space-1);
+}
+
+.service-card__includes ul {
+  padding-left: var(--space-5);
+}
+
+/* global.css removes list markers from every element, so they go back on the items. */
+.service-card__includes li {
+  list-style: disc;
+}
+
+.service-card__includes li + li {
+  margin-top: var(--space-1);
+}
+
+.service-card .service-card__cta {
+  align-self: flex-start;
 }
 
 /* -------------------- FAQ Section -------------------- */

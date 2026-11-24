@@ -83,7 +83,7 @@ Status as of 2026-11-24. Keep this table up to date in each PR.
 | CLB-27 | New logo                                                 | M2 · Design & Content | Todo      |
 | CLB-28 | New typography: Fraunces and Inter                       | M2 · Design & Content | Done      |
 | CLB-29 | Social media kit                                         | M2 · Design & Content | Todo      |
-| CLB-14 | Services catalog with descriptions                       | M3 · Features         | Todo      |
+| CLB-14 | Services catalog with descriptions                       | M3 · Features         | In review |
 | CLB-15 | Contact form island                                      | M3 · Features         | Todo      |
 | CLB-16 | WhatsApp button and contact links                        | M3 · Features         | Todo      |
 | CLB-17 | Accessible FAQ                                           | M3 · Features         | Done      |
@@ -98,7 +98,7 @@ Status as of 2026-11-24. Keep this table up to date in each PR.
 | CLB-26 | CHANGELOG 2.0.0                                          | M4 · QA & Launch      | Todo      |
 | CLB-30 | Owner checks in production (pinned)                      | M4 · QA & Launch      | Todo      |
 | CLB-31 | Dependabot ignore rules for plan majors                  | M1 · Foundation       | Done      |
-| CLB-32 | Dependabot alerts: remove simple-parallax-js             | M3 · Features         | In review |
+| CLB-32 | Dependabot alerts: remove simple-parallax-js             | M3 · Features         | Done      |
 
 ## Order and dependencies
 
@@ -112,8 +112,8 @@ Status as of 2026-11-24. Keep this table up to date in each PR.
 
 ## Content notes
 
-- **Services (draft, owner confirms):** custom furniture, office furniture, home furniture, volume manufacturing (formerly "furniture factory"), restoration, painting and finishes, repair, installation. Data shape: `{ id, slug, icon, image, name, summary, description, includes[], idealFor }`.
-- **Open questions for the owner:** does "Fábrica de muebles" mean serial production; are fitted kitchens or closets separate services (would make "10+" true); warranty, deposit, payment methods and coverage area for the FAQ.
+- **Services (owner confirmed 2026-11-24):** seven services: custom furniture, office furniture, home furniture, restoration, painting and finishes, repair, installation. "Fábrica de muebles" meant building furniture from scratch to the client's measurements and design, so it is part of custom furniture, not a service of its own. Kitchens and closets go inside the services, depending on each project. The workshop does not sell ready-made furniture: everything is made to order. Structure in `src/data/services.js` (`{ id, slug, icon, image }`), texts in `src/copy/es.js` (`name, alt, summary, description, includes[], idealFor`). The About count comes from the catalog.
+- **Open questions for the owner:** warranty, deposit, payment methods and coverage area for the FAQ.
 - **Hero draft:** H1 "Muebles de madera a medida, hechos a mano en Monterrey"; CTAs "Cotizar mi proyecto" and "Ver servicios". The "20+ years" figure is computed from the founding year in the central config.
 - **Images:** prompts, sizes and license table live in `docs/ai-images.md` (CLB-11). Style: warm editorial photography, walnut, oak and cream tones (no green or colored accents), no text, logos or recognizable faces. Export WebP at quality 80, under 200 KB each.
 - **Logo and social kit:** concepts generated with Gemini, vectorized to SVG; the name is set in Fraunces, never generated. Social assets go in `docs/brand/social/` (outside the site).

@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 
 const guide = readFileSync(join(process.cwd(), "docs/ai-images.md"), "utf8");
 
-// Every image of the plan: the home hero (two crops), the about image, the eight services, the
+// Every image of the plan: the home hero (two crops), the about image, the seven services, the
 // contact image and the sharing image.
 const files = [
   "hero.webp",
@@ -13,7 +13,6 @@ const files = [
   "servicio-muebles-a-medida.webp",
   "servicio-oficina.webp",
   "servicio-hogar.webp",
-  "servicio-fabricacion.webp",
   "servicio-restauracion.webp",
   "servicio-pintura.webp",
   "servicio-reparacion.webp",

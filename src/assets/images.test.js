@@ -1,7 +1,7 @@
 import { readdirSync, statSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { es } from "@copy/es.js";
+import { services } from "@data/services.js";
 
 const dir = join(process.cwd(), "src/assets/images/ai");
 const files = readdirSync(dir);
@@ -14,7 +14,7 @@ const homeImages = [
   "hero.webp",
   "hero-mobile.webp",
   "about.webp",
-  ...es.services.items.map((service) => `${service.image}.webp`),
+  ...services.map((service) => `${service.image}.webp`),
 ];
 
 describe("AI images", () => {
@@ -26,10 +26,15 @@ describe("AI images", () => {
   });
 
   it("has a file and a Spanish alt for every service", () => {
-    for (const service of es.services.items) {
+    for (const service of services) {
       expect(files, service.image).toContain(`${service.image}.webp`);
       expect(service.alt.length).toBeGreaterThan(10);
     }
+  });
+
+  it("has no image that nothing uses", () => {
+    const used = new Set([...homeImages, "contacto.webp"]);
+    expect(files.filter((file) => !used.has(file))).toEqual([]);
   });
 
   // Source files, both hero crops included: an upper bound of what a visitor downloads, since

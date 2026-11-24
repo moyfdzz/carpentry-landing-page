@@ -48,7 +48,6 @@ Los archivos finales se guardan en `src/assets/images/ai/` y se usan con `astro:
 | `servicio-muebles-a-medida.webp` | Tarjeta de servicio              | 4:3        | 960×720      | `personalized-furniture-image.jpg` |
 | `servicio-oficina.webp`          | Tarjeta de servicio              | 4:3        | 960×720      | `office-furniture.jpg`             |
 | `servicio-hogar.webp`            | Tarjeta de servicio              | 4:3        | 960×720      | `home-furniture.jpg`               |
-| `servicio-fabricacion.webp`      | Tarjeta de servicio              | 4:3        | 960×720      | `furniture-fabric.jpg`             |
 | `servicio-restauracion.webp`     | Tarjeta de servicio              | 4:3        | 960×720      | `furniture-restoration.jpg`        |
 | `servicio-pintura.webp`          | Tarjeta de servicio              | 4:3        | 960×720      | `painting-image.jpg`               |
 | `servicio-reparacion.webp`       | Tarjeta de servicio              | 4:3        | 960×720      | `furniture-repair.jpg`             |
@@ -110,13 +109,6 @@ a modern office with a custom oak reception desk and built-in shelving, daylight
 ```
 a cozy Mexican living room with a custom walnut entertainment center and built-in
 bookshelves
-```
-
-**`servicio-fabricacion.webp`** (4:3)
-
-```
-a tidy furniture workshop producing a series of identical oak cabinets on assembly
-tables
 ```
 
 **`servicio-restauracion.webp`** (4:3)
@@ -199,7 +191,6 @@ Los textos viven en `src/copy/es.js`; esta tabla los repite para revisarlos junt
 | `servicio-muebles-a-medida.webp` | Carpintero tomando medidas de un hueco en la pared junto a un librero empotrado de madera |
 | `servicio-oficina.webp`          | Oficina con un escritorio de roble y libreros de madera a la medida                       |
 | `servicio-hogar.webp`            | Sala con un centro de entretenimiento de nogal y libreros empotrados                      |
-| `servicio-fabricacion.webp`      | Taller con varios gabinetes de roble iguales sobre mesas de armado                        |
 | `servicio-restauracion.webp`     | Cómoda antigua a medio restaurar: un lado desgastado y el otro renovado                   |
 | `servicio-pintura.webp`          | Brocha aplicando barniz transparente a una silla de madera                                |
 | `servicio-reparacion.webp`       | Manos reparando la guía de un cajón de madera con un desarmador                           |
@@ -224,7 +215,6 @@ Antes de generar la primera imagen, revisa las condiciones de uso de tu plan de 
 | `servicio-muebles-a-medida.webp` | Gemini      |      | 2026-11-23 | Sí                      |
 | `servicio-oficina.webp`          | Gemini      |      | 2026-11-23 | Sí                      |
 | `servicio-hogar.webp`            | Gemini      |      | 2026-11-23 | Sí                      |
-| `servicio-fabricacion.webp`      | Gemini      |      | 2026-11-23 | Sí                      |
 | `servicio-restauracion.webp`     | Gemini      |      | 2026-11-23 | Sí                      |
 | `servicio-pintura.webp`          | Gemini      |      | 2026-11-24 | Sí                      |
 | `servicio-reparacion.webp`       | Gemini      |      | 2026-11-24 | Sí                      |

@@ -1,7 +1,6 @@
 // Legacy script ported 1:1 from js/index.js (CLB-2). Later tickets replace it piece by piece
-// (CLB-8/15/17), so it is excluded from type checking until then.
+// (CLB-8/14/15/17), so it is excluded from type checking until then.
 // @ts-nocheck
-import Swiper from "swiper/bundle";
 import ScrollReveal from "scrollreveal";
 
 // JavaScript for sticky navbar
@@ -36,46 +35,6 @@ navLinks.forEach((link) => {
     removeActiveClass();
     e.target.classList.add("nav__link--active");
   });
-});
-
-// Swiper
-new Swiper(".swiper", {
-  slidesPerView: 3,
-  direction: "horizontal",
-  lazyLoading: true,
-  spaceBetween: 7,
-  grabCursor: false,
-  centeredSlides: true,
-  loop: true,
-  keyboard: {
-    enabled: true,
-  },
-
-  // Responsive Breakpoints
-  breakpoints: {
-    320: {
-      slidesPerView: 1,
-      spaceBetween: 30,
-    },
-    768: {
-      slidesPerView: 1.5,
-      spaceBetween: 10,
-    },
-    1024: {
-      slidesPerView: 3,
-      spaceBetween: 10,
-    },
-    1440: {
-      slidesPerView: 3,
-      spaceBetween: 10,
-    },
-  },
-
-  // Navigation Arrows
-  navigation: {
-    nextEl: ".swiper__custom-nav--next",
-    prevEl: ".swiper__custom-nav--prev",
-  },
 });
 
 // Scroll Animation
