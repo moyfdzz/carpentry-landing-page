@@ -1,20 +1,12 @@
 ---
+// The services catalog as a CSS scroll-snap carousel: it scrolls with touch, trackpad or the
+// keyboard, and two buttons move it one card at a time (src/scripts/carousel.js).
 import { es } from "@copy/es.js";
-import { Image } from "astro:assets";
-import type { ImageMetadata } from "astro";
+import { services } from "@data/services.js";
+import Button from "@components/Button.astro";
+import ServiceCard from "@components/ServiceCard.astro";
 
-// CLB-14 moves this list into src/data/services.js.
 const copy = es.services;
-const images = import.meta.glob<ImageMetadata>(
-  "../assets/images/ai/servicio-*.webp",
-  { eager: true, import: "default" },
-);
-// The build fails if a service names an image that is not in the folder.
-function serviceImage(name: string): ImageMetadata {
-  const image = images[`../assets/images/ai/${name}.webp`];
-  if (!image) throw new Error(`Missing service image: ${name}`);
-  return image;
-}
 ---
 
 <!-- Services Section -->
@@ -23,37 +15,41 @@ function serviceImage(name: string): ImageMetadata {
     <h1 class="services__title">{copy.title}</h1>
     <p class="services__description">{copy.intro}</p>
 
-    <!-- Swiper -->
-    <div class="swiper">
-      <!-- Navigations Buttons -->
-      <div class="swiper__custom-nav">
-        <div class="swiper__custom-nav--prev">
-          <i class="fa-solid fa-arrow-left"></i>
-        </div>
-        <div class="swiper__custom-nav--next">
-          <i class="fa-solid fa-arrow-right"></i>
-        </div>
+    <div class="services__carousel" data-carousel>
+      <div class="services__nav">
+        <Button
+          variant="secondary"
+          class="services__arrow"
+          aria-label={copy.previous}
+          data-carousel-prev
+        >
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+        </Button>
+        <Button
+          variant="secondary"
+          class="services__arrow"
+          aria-label={copy.next}
+          data-carousel-next
+        >
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </Button>
       </div>
-      <!-- Slides -->
-      <div class="swiper-wrapper">
-        {copy.items.map((service) => (
-          <div class="swiper-slide">
-            <div class="service__content">
-              <div class="service__info">
-                <h6 class="service__name">{service.name}</h6>
-              </div>
-            </div>
-            <Image
-              src={serviceImage(service.image)}
-              alt={service.alt}
-              widths={[480, 960]}
-              sizes="(min-width: 1024px) 33vw, (min-width: 768px) 66vw, 100vw"
-              format="webp"
-              class="service__img"
-            />
-          </div>
+      <!-- No tabindex: Tab reaches each card's quote link and the browser scrolls it into view. -->
+      <ul
+        class="services__track"
+        data-carousel-track
+        aria-label={copy.carouselLabel}
+      >
+        {services.map((service) => (
+          <ServiceCard service={service} />
         ))}
-      </div>
+      </ul>
     </div>
   </div>
 </section>
+
+<script>
+  import { initCarousels } from "../scripts/carousel.js";
+
+  initCarousels();
+</script>

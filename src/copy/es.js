@@ -110,9 +110,8 @@ export const es = {
         text: "Llevamos tu mueble y lo dejamos instalado en su lugar.",
       },
     ],
-    // Kept until CLB-14 rebuilds the services catalog.
+    // The number shown under this title is the length of the services catalog.
     servicesTitle: "Nuestros servicios",
-    servicesCount: "10+",
     servicesText:
       "Desde muebles a medida hasta restauración, pintura y acabados: cada proyecto se adapta a lo que necesitas.",
     cta: "Platícanos tu proyecto",
@@ -122,48 +121,123 @@ export const es = {
     title: "Nuestros servicios",
     intro:
       "Desde un mueble a la medida hasta la restauración de una pieza familiar: esto es lo que hacemos.",
-    items: [
-      {
+    carouselLabel: "Catálogo de servicios",
+    previous: "Servicio anterior",
+    next: "Servicio siguiente",
+    includesTitle: "Incluye",
+    quoteCta: "Cotizar",
+    /**
+     * Accessible name of a card's quote link: it starts with the visible text and says which
+     * service it is for, so seven "Cotizar" links can be told apart.
+     * @param {string} name Name of the service.
+     * @returns {string} The link name.
+     */
+    quoteLabel: (name) => `Cotizar ${name.toLowerCase()}`,
+    // One entry per service of src/data/services.js, by id.
+    items: {
+      custom: {
         name: "Muebles a medida",
-        image: "servicio-muebles-a-medida",
         alt: "Carpintero tomando medidas de un hueco en la pared junto a un librero empotrado de madera",
+        summary:
+          "Fabricamos desde cero el mueble que necesitas, con tus medidas y el diseño que buscas.",
+        description:
+          "Partimos de tu idea, de un dibujo o de una foto. Tomamos medidas, te proponemos materiales y acabados, y fabricamos la pieza completa en nuestro taller.",
+        includes: [
+          "Cocinas y clósets",
+          "Libreros, alacenas y muebles empotrados",
+          "Mesas, camas y cómodas",
+        ],
+        idealFor:
+          "Espacios con medidas especiales o ideas que no encuentras en una tienda.",
       },
-      {
+      office: {
         name: "Mobiliario para oficina",
-        image: "servicio-oficina",
         alt: "Oficina con un escritorio de roble y libreros de madera a la medida",
+        summary:
+          "Escritorios, recepciones y libreros pensados para trabajar a gusto y dar buena imagen.",
+        description:
+          "Fabricamos mobiliario para oficinas, consultorios y negocios, adaptado al espacio y a la forma en que trabaja tu equipo.",
+        includes: [
+          "Escritorios y mesas de juntas",
+          "Recepciones y mostradores",
+          "Libreros, archiveros y repisas",
+        ],
+        idealFor:
+          "Oficinas, consultorios y negocios que quieren muebles hechos para su espacio.",
       },
-      {
+      home: {
         name: "Mobiliario para hogar",
-        image: "servicio-hogar",
         alt: "Sala con un centro de entretenimiento de nogal y libreros empotrados",
+        summary:
+          "Muebles para cada espacio de tu casa, hechos para durar y para tu forma de vivir.",
+        description:
+          "Fabricamos muebles para la sala, el comedor, las recámaras y la cocina, en la madera y el acabado que prefieras.",
+        includes: [
+          "Centros de entretenimiento y libreros",
+          "Comedores, mesas de centro y bancas",
+          "Cabeceras, burós y roperos",
+        ],
+        idealFor: "Quien quiere amueblar o renovar su casa con piezas únicas.",
       },
-      {
-        name: "Muebles listos para venta",
-        image: "servicio-fabricacion",
-        alt: "Taller con varios gabinetes de roble iguales sobre mesas de armado",
-      },
-      {
+      restoration: {
         name: "Restauración de muebles",
-        image: "servicio-restauracion",
         alt: "Cómoda antigua a medio restaurar: un lado desgastado y el otro renovado",
+        summary:
+          "Devolvemos la vida a muebles antiguos o de familia, cuidando su carácter original.",
+        description:
+          "Limpiamos, reparamos y renovamos el acabado de piezas antiguas o con valor sentimental, respetando su estilo.",
+        includes: [
+          "Limpieza y retiro del acabado viejo",
+          "Reparación de piezas dañadas o flojas",
+          "Nuevo acabado, fiel al original o a tu gusto",
+        ],
+        idealFor:
+          "Muebles de familia, antigüedades y piezas que quieres conservar.",
       },
-      {
+      finishes: {
         name: "Pintura y acabados",
-        image: "servicio-pintura",
         alt: "Brocha aplicando barniz transparente a una silla de madera",
+        summary:
+          "Barniz, laca, tinta o pintura para proteger tu mueble y darle el color que buscas.",
+        description:
+          "Aplicamos acabados que protegen la madera y resaltan su veta, o cambiamos por completo el color de un mueble.",
+        includes: [
+          "Barniz y laca",
+          "Tintas y cambio de color",
+          "Pintura de muebles",
+        ],
+        idealFor:
+          "Muebles que se ven gastados o que quieres cambiar de estilo.",
       },
-      {
+      repair: {
         name: "Reparación de muebles",
-        image: "servicio-reparacion",
         alt: "Manos reparando la guía de un cajón de madera con un desarmador",
+        summary:
+          "Arreglamos cajones, bisagras, patas y uniones para que tu mueble vuelva a funcionar.",
+        description:
+          "Revisamos el mueble, te explicamos qué necesita y lo reparamos para que quede firme y funcione bien.",
+        includes: [
+          "Cajones, correderas y bisagras",
+          "Patas, uniones y estructuras flojas",
+          "Puertas y piezas rotas",
+        ],
+        idealFor: "Muebles que todavía sirven pero tienen algo roto o flojo.",
       },
-      {
+      installation: {
         name: "Instalación de muebles",
-        image: "servicio-instalacion",
         alt: "Carpintero nivelando un gabinete de madera en la pared",
+        summary:
+          "Llevamos tu mueble y lo dejamos instalado, nivelado y bien fijo en su lugar.",
+        description:
+          "Instalamos los muebles que fabricamos, como cocinas, clósets, repisas y muebles empotrados, cuidando tu espacio.",
+        includes: [
+          "Entrega en tu domicilio",
+          "Nivelado y fijación a muros",
+          "Ajuste final de puertas y cajones",
+        ],
+        idealFor: "Cocinas, clósets, repisas y muebles empotrados.",
       },
-    ],
+    },
   },
 
   faq: {
@@ -191,7 +265,7 @@ export const es = {
       {
         question: "¿Venden muebles ya hechos?",
         answer:
-          "Sí, además de fabricar a medida, tenemos muebles listos para venta. Puedes verlos en nuestro horario de atención.",
+          "No, todo lo fabricamos por encargo, a tu medida y con el diseño que necesitas.",
       },
       {
         question: "¿Ofrecen entrega e instalación?",

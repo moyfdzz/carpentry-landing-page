@@ -2,6 +2,7 @@
 import { site } from "@config/site.js";
 import { es } from "@copy/es.js";
 import { experienceYears } from "@utils/experience.js";
+import { services } from "@data/services.js";
 import Button from "@components/Button.astro";
 import { Image } from "astro:assets";
 import aboutImage from "@assets/images/ai/about.webp";
@@ -44,7 +45,7 @@ const reasons = [
         ))}
       </ul>
 
-      <!-- Services Diversity (CLB-14 rebuilds it with the services catalog) -->
+      <!-- Services Diversity: the number is the size of the services catalog -->
       <div class="about__services-diversity">
         <div>
           <h4>
@@ -52,7 +53,7 @@ const reasons = [
           </h4>
           <hr />
         </div>
-        <h5>{copy.servicesCount}</h5>
+        <h5>{services.length}</h5>
         <p>{copy.servicesText}</p>
       </div>
 
