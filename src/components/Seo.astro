@@ -1,0 +1,43 @@
+---
+// Everything search engines and social networks read in the <head>: title, description, the
+// canonical address, the share card (Open Graph and Twitter) and the structured data (JSON-LD).
+import { site } from "@config/site.js";
+import { absoluteUrl, publicPath, shareImage, toSafeJson } from "@utils/seo.js";
+
+interface Props {
+  /** Title of the page, shown in the tab and in search results. */
+  title: string;
+  /** Short description of the page, shown in search results and when sharing. */
+  description: string;
+  /** Share image path, 1200 x 630. */
+  image?: string;
+  /** Structured data (JSON-LD) objects to add to the page. */
+  jsonLd?: Record<string, unknown>[];
+}
+
+const { title, description, image = shareImage, jsonLd = [] } = Astro.props;
+const canonical = absoluteUrl(publicPath(Astro.url.pathname), site.url);
+const imageUrl = absoluteUrl(image, site.url);
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:locale" content="es_MX" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />
+
+{jsonLd.map((data) => (
+  <script is:inline type="application/ld+json" set:html={toSafeJson(data)} />
+))}

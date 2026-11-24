@@ -53,7 +53,7 @@ test.describe("business facts from the site config", () => {
     page,
   }) => {
     await page.goto("/");
-    await expect(page).toHaveTitle("Carpintería Lagos del Bosque");
+    await expect(page).toHaveTitle(/^Carpintería Lagos del Bosque \| /);
     await expect(page.locator(".logo")).toContainText(
       "Carpintería Lagos del Bosque",
     );

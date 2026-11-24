@@ -18,7 +18,9 @@ flowchart LR
 - `build.format: "file"` emits `contacto.html`, which Cloudflare serves at `/contacto` without a trailing-slash redirect.
 - `@astrojs/cloudflare` turns the Astro `redirects` into a `_redirects` file and adds immutable cache headers for `/_astro/*`.
 - Images live in `src/assets/images/ai` and go through `<Image>` of `astro:assets`: at build time sharp makes WebP copies at several widths in `/_astro/`, so they get the immutable cache headers. The home hero is a `<picture>` (16:9 from 768 px, 4:5 below) loaded eagerly with `fetchpriority="high"`; the rest load lazily.
-- `public/` keeps only what needs a fixed URL: the favicon (until CLB-13) and `og-image.jpg` (for the `og:image` tag of CLB-18).
+- `public/` keeps only what needs a fixed URL: the favicon (until CLB-13) and `og-image.jpg` (the 1200×630 share image).
+- Search and sharing: each page passes its title and description (from `es.seo`) and its structured data to `BaseLayout`, whose `Seo` component writes the canonical link, Open Graph, Twitter and JSON-LD (`HomeAndConstructionBusiness` and `FAQPage` on the home page, `BreadcrumbList` on `/contacto`, built in `src/utils/seo.js` from the site config). Addresses come from `site.url`, so the launch on the domain (CLB-25) changes them in one place.
+- `@astrojs/sitemap` writes `sitemap-index.xml`; `robots.txt` and `/.well-known/security.txt` are endpoints rendered at build time (`src/utils/robots.js`, `src/utils/security.js`). robots.txt blocks AI training crawlers but not search or AI answer crawlers; security.txt points to the contact page until there is an email, and every build renews its expiry date.
 
 ## How a change reaches production
 

@@ -4,10 +4,29 @@ import Hero from "@components/Hero.astro";
 import About from "@components/About.astro";
 import Services from "@components/Services.astro";
 import Faq from "@components/Faq.astro";
+import { site } from "@config/site.js";
+import { es } from "@copy/es.js";
+import { services } from "@data/services.js";
+import { buildBusiness, buildFaqPage, shareImage } from "@utils/seo.js";
 import "../styles/index.css";
+
+const jsonLd = [
+  buildBusiness({
+    site,
+    services,
+    description: es.seo.business,
+    catalogName: es.seo.catalogName,
+    image: shareImage,
+  }),
+  buildFaqPage(es.faq.questions),
+];
 ---
 
-<BaseLayout>
+<BaseLayout
+  title={es.seo.home.title}
+  description={es.seo.home.description}
+  jsonLd={jsonLd}
+>
   <Hero />
   <!-- Section Divider -->
   <div class="divider"></div>

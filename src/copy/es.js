@@ -62,6 +62,21 @@ export function hoursSentence(
  * would be a sibling file with the same shape.
  */
 export const es = {
+  // Titles and descriptions for search results and shared links: a title of at most 60 characters
+  // and a description of at most 160, so search engines show them whole.
+  seo: {
+    home: {
+      title: `${site.name} | Muebles a medida en ${site.city}`,
+      description: `Muebles de madera a medida, restauración, reparación e instalación en ${site.area}. Cotización gratuita y sin compromiso.`,
+    },
+    contact: {
+      title: `Contacto | ${site.name}`,
+      description: `Platícanos tu proyecto de carpintería en ${site.city} y te enviamos una cotización sin costo, por correo, WhatsApp o llamada.`,
+    },
+    business: `Taller de carpintería en ${site.city} desde ${site.foundedYear}: muebles de madera a medida, restauración, pintura, reparación e instalación.`,
+    catalogName: "Servicios de carpintería",
+  },
+
   nav: {
     home: "Inicio",
     about: "Nosotros",

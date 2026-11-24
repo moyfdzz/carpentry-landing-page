@@ -28,6 +28,7 @@
  * @property {string} city City where the workshop is.
  * @property {string} region State.
  * @property {string} country Country.
+ * @property {string} countryCode ISO 3166-1 code of the country, for structured data.
  * @property {string} area Service area in one sentence.
  * @property {string[]} cities Places served, nearest first.
  * @property {string} farAwayNote What to do when the project is outside the area.
@@ -60,6 +61,7 @@ export const site = {
   city: "Monterrey",
   region: "Nuevo León",
   country: "México",
+  countryCode: "MX",
   area: "Monterrey y municipios aledaños",
   cities: ["Monterrey", "Cumbres", "Santa Catarina", "García"],
   farAwayNote: "Si tu proyecto queda más lejos, lo platicamos por mensaje.",

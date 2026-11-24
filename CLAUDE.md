@@ -4,7 +4,7 @@ Landing page of a carpentry workshop in Monterrey, Nuevo León (Mexico): custom 
 
 ## Stack
 
-Astro 7 (static, prerendered) with one React 19 island (the contact form, from CLB-15), JavaScript with JSDoc and `checkJs`, plain CSS with design tokens (no Tailwind), deployed on Cloudflare Workers through `@astrojs/cloudflare`. Vitest, Playwright with axe, ESLint 9, Prettier, Husky, commitlint, GitHub Actions. Do not propose replacing these.
+Astro 7 (static, prerendered) with one React 19 island (the contact form, from CLB-15), JavaScript with JSDoc and `checkJs`, plain CSS with design tokens (no Tailwind), deployed on Cloudflare Workers through `@astrojs/cloudflare`, with `@astrojs/sitemap` for the sitemap. Vitest, Playwright with axe, ESLint 9, Prettier, Husky, commitlint, GitHub Actions. Do not propose replacing these.
 
 - The site is Spanish only. Every visible text lives in `src/copy/es.js` (business facts stay in `src/config/site.js`); a second language would be a sibling file with the same shape.
 - Node 22.23.4 or newer (`engines`, `.nvmrc`).
@@ -28,6 +28,7 @@ Astro 7 (static, prerendered) with one React 19 island (the contact form, from C
 - `src/pages`: one file per route (`index.astro`, `contacto.astro`)
 - `src/config/site.js`: **every fact about the business** (name, phone, WhatsApp, email, area, hours, founding year, social profiles, featured posts). Components read it with `import { site } from "@config/site.js"`; a test fails if a component or script repeats the name, the phone or WhatsApp number, a social profile or a featured post. `null` means "not decided yet" (the email waits for the domain) and the site hides what depends on it. `src/utils/experience.js` computes the "25+ years" (rounded down to a multiple of five) and the footer year; both are fixed when the site is built, so a build after New Year keeps them current.
 - `src/copy/es.js`: **every visible text** of the site, read with `import { es } from "@copy/es.js"`. Sentences that mention a business fact (hours, cities, payment methods) are built from `site.js` there. A test fails if a component writes text in its markup or if a text is in capitals.
+- `src/utils/seo.js`, `robots.js`, `security.js`: structured data, robots.txt and security.txt, built from `site.js`; the `Seo` component and the endpoints in `src/pages` use them. Page titles and descriptions are in `es.seo`
 - `src/data/services.js`: the services catalog (id, slug, icon, image, in the order the site shows them), merged with each service's texts from `es.services.items`; the cards, the About count and the future service pages read it
 - `src/layouts`, `src/components`: `BaseLayout`, header, footer, section components
 - `src/scripts/main.js`: the legacy browser script, ported 1:1 and replaced piece by piece (excluded from type checks until then)
