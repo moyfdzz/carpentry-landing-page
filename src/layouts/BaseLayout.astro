@@ -1,7 +1,11 @@
 ---
+import "@fontsource-variable/fraunces/wght.css";
+import "@fontsource-variable/inter/wght.css";
 import "../styles/tokens.css";
 import "../styles/global.css";
 import "@fortawesome/fontawesome-free/css/all.min.css";
+// The file the heading font downloads first (Spanish text is Latin), so it can be preloaded.
+import headingFont from "@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2?url";
 import Header from "@components/Header.astro";
 import Callout from "@components/Callout.astro";
 import Footer from "@components/Footer.astro";
@@ -20,12 +24,13 @@ const { title = "Carpintería Lagos del Bosque" } = Astro.props;
     <!-- Favicon link -->
     <link rel="icon" type="image/png" href="/assets/favicon/carpentry.png" />
 
-    <!-- Font link -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Fonts are self-hosted; the heading font of the h1 is preloaded -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Poppins:wght@300;400;600&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      href={headingFont}
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
 
     <title>{title}</title>
