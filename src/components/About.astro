@@ -1,4 +1,6 @@
 ---
+import { site } from "@config/site.js";
+import { experienceYears } from "@utils/experience.js";
 import Button from "@components/Button.astro";
 ---
 
@@ -30,7 +32,7 @@ import Button from "@components/Button.astro";
           </h4>
           <hr />
         </div>
-        <h5>20+</h5>
+        <h5>{experienceYears(site.foundedYear)}+</h5>
         <p>
           Con años de experiencia en la carpintería, nos hemos especializado en
           crear muebles y soluciones a medida que elevan la funcionalidad y

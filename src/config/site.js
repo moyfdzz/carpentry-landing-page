@@ -1,0 +1,107 @@
+/**
+ * @typedef {object} DayHours
+ * @property {string[]} days Days of the week the hours apply to, in Spanish and lower case.
+ * @property {string} opens Opening time, 24-hour `HH:MM`.
+ * @property {string} closes Closing time, 24-hour `HH:MM`.
+ */
+
+/**
+ * @typedef {object} Social
+ * @property {string} label Name of the network, for link texts and `aria-label`s.
+ * @property {string} url Address of the profile.
+ * @property {string} icon Font Awesome class of its icon (CLB-13 swaps the icon set).
+ */
+
+/**
+ * @typedef {object} FeaturedPost
+ * @property {string} label Text of the link.
+ * @property {string} url Address of the post.
+ */
+
+/**
+ * @typedef {object} SiteConfig
+ * @property {string} name Business name.
+ * @property {string} url Public address of the site, without a trailing slash.
+ * @property {string} phone Phone number as shown to visitors.
+ * @property {string} whatsapp WhatsApp number in international format, digits only.
+ * @property {string | null} email Contact email, or null until the domain exists.
+ * @property {string} city City where the workshop is.
+ * @property {string} region State.
+ * @property {string} country Country.
+ * @property {string} area Service area in one sentence.
+ * @property {string[]} cities Places served, nearest first.
+ * @property {string} farAwayNote What to do when the project is outside the area.
+ * @property {DayHours} hours Opening hours of the attention.
+ * @property {string[]} closedDays Days with no attention.
+ * @property {string} hoursNote What the attention hours are for.
+ * @property {number} foundedYear Year the workshop started.
+ * @property {Social[]} socials Social network profiles.
+ * @property {FeaturedPost[]} featuredPosts Posts that show the work.
+ * @property {string | null} googleSiteVerification Search Console verification code, or null.
+ */
+
+/**
+ * Every fact about the business lives here and nowhere else: pages and components read it, so a
+ * change (a new number, a new year) is made once. `null` means "not decided yet": the site hides
+ * what depends on it until it is filled in.
+ * @type {SiteConfig}
+ */
+export const site = {
+  name: "Carpintería Lagos del Bosque",
+  // Changed to the custom domain at launch (CLB-25).
+  url: "https://carpentry-landing-page.moyfdzz.workers.dev",
+
+  phone: "+52 81 8162 1059",
+  whatsapp: "528181621059",
+  // Pending until the domain is bought: it will be like contact@<domain> (CLB-25).
+  email: null,
+
+  city: "Monterrey",
+  region: "Nuevo León",
+  country: "México",
+  area: "Monterrey y municipios aledaños",
+  cities: ["Monterrey", "Cumbres", "Santa Catarina", "García"],
+  farAwayNote: "Si tu proyecto queda más lejos, lo platicamos por mensaje.",
+
+  // Attention hours: to see the furniture and talk about a project, to quote it, and for
+  // installations. It is not the workshop's working schedule.
+  hours: {
+    days: ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado"],
+    opens: "10:00",
+    closes: "15:00",
+  },
+  closedDays: ["domingo"],
+  hoursNote:
+    "Horario de atención para ver los muebles y platicar tu proyecto, cotizar o coordinar la instalación.",
+
+  foundedYear: 1999,
+
+  socials: [
+    {
+      label: "Facebook",
+      url: "https://www.facebook.com/profile.php?id=61571669231540",
+      icon: "fa-square-facebook",
+    },
+    {
+      label: "Instagram",
+      url: "https://www.instagram.com/carpinterialdb/",
+      icon: "fa-square-instagram",
+    },
+  ],
+  featuredPosts: [
+    {
+      label: "Pintura y Acabados",
+      url: "https://www.facebook.com/share/p/1Ap7uWaYVv/",
+    },
+    {
+      label: "Diseños Personalizados",
+      url: "https://www.facebook.com/share/p/19bKsxZjxq/",
+    },
+    {
+      label: "Creación e Instalación de Muebles",
+      url: "https://www.facebook.com/share/p/1CpVT6pewt/",
+    },
+  ],
+
+  googleSiteVerification: null,
+};
