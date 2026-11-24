@@ -15,22 +15,22 @@ Esta guía es para el dueño del negocio. Los pasos técnicos (convertir, subir 
 
 ## Plantilla de prompt
 
-Se copia tal cual en Gemini y se cambia solo la parte `[DESCRIPCIÓN]` y `[PROPORCIÓN]`. Los prompts van en inglés porque Gemini los entiende mejor.
+Se copia tal cual en Gemini y se cambia solo la parte `[DESCRIPCIÓN]`. La proporción **no se escribe en el prompt**: se elige en el selector de proporción de Gemini (ver la tabla "Qué proporción elegir en Gemini"). Los prompts van en inglés porque Gemini los entiende mejor.
 
 ```
 Photorealistic editorial photograph of [DESCRIPCIÓN], warm natural window light,
 walnut and oak wood tones with cream walls, warm neutral palette, shallow depth of
 field, clean uncluttered composition, high detail on wood grain, no text, no logos,
-no watermarks, no visible faces, no green tones. Aspect ratio [PROPORCIÓN].
+no watermarks, no visible faces, no green tones.
 ```
 
-Ejemplo de uso: para `hero.webp` la `[DESCRIPCIÓN]` es "a bright carpentry workshop with a handcrafted solid walnut sideboard in the foreground, hand tools neatly on a workbench, sawdust in the light" y la `[PROPORCIÓN]` es "16:9".
+Ejemplo de uso: para `hero.webp` la `[DESCRIPCIÓN]` es "a bright carpentry workshop with a handcrafted solid walnut sideboard in the foreground, hand tools neatly on a workbench, sawdust in the light" y en Gemini se elige la proporción 16:9.
 
 ## Cómo generar una imagen (paso a paso)
 
 1. Abre Gemini (gemini.google.com) con tu cuenta y pide una imagen ("Crear imágenes").
-2. Pega el prompt completo de la tabla de abajo, ya con la proporción.
-3. Si Gemini no respeta la proporción, no pasa nada: después se recorta. Deja espacio libre alrededor del mueble.
+2. Elige la proporción en el selector de Gemini (**Aspect ratio**) según la tabla "Qué proporción elegir en Gemini" y pega el prompt completo de la plantilla con la descripción de la imagen.
+3. Si la imagen no sale exactamente como necesitas, no pasa nada: después se recorta. Deja espacio libre alrededor del mueble.
 4. Genera varias opciones (3 o 4) y elige la mejor con la lista de revisión.
 5. Descarga la imagen y guárdala con **el nombre exacto** de la tabla, por ejemplo `servicio-oficina.png`, en la carpeta `Documentos\imagenes-carpinteria`.
 6. Anota la imagen en la tabla de licencias (sección final) o avísale a Claude para que la anote.
@@ -56,6 +56,17 @@ Los archivos finales se guardan en `src/assets/images/ai/` y se usan con `astro:
 | `contacto.webp`                  | Página de contacto               | 4:5        | 960×1200     | `contact-page-image.webp`          |
 | `og-image.jpg`                   | Vista previa al compartir enlace | 1.91:1     | 1200×630     | (nueva)                            |
 
+### Qué proporción elegir en Gemini
+
+Gemini ofrece solo cinco proporciones: 1:1, 9:16, 3:4, 4:3 y 16:9. Para las que el sitio necesita, elige la más cercana y después se recorta (lo hace Claude en CLB-12):
+
+| Proporción final | Elige en Gemini | Después                                                         |
+| ---------------- | --------------- | --------------------------------------------------------------- |
+| 16:9             | 16:9            | Nada (el `og-image.jpg` se recorta a 1200×630)                  |
+| 4:3              | 4:3             | Nada                                                            |
+| 4:5              | 3:4             | Se recorta un poco arriba y abajo hasta 4:5 (por eso deja aire) |
+| 1.91:1           | 16:9            | Se recorta arriba y abajo hasta 1200×630                        |
+
 ### Valores de `[DESCRIPCIÓN]` para cada imagen
 
 Estos son los textos que se ponen en la plantilla.
@@ -67,14 +78,14 @@ a bright carpentry workshop with a handcrafted solid walnut sideboard in the
 foreground, hand tools neatly on a workbench, sawdust in the light
 ```
 
-**`hero-mobile.webp`** (4:5)
+**`hero-mobile.webp`** (final 4:5; en Gemini elige 3:4)
 
 ```
 close-up of a carpenter's hands sanding the edge of a walnut tabletop, workshop
 softly blurred behind
 ```
 
-**`about.webp`** (4:5)
+**`about.webp`** (final 4:5; en Gemini elige 3:4)
 
 ```
 a carpenter's workbench with a tape measure, pencil, chisels and a hand plane over
@@ -135,13 +146,13 @@ a carpenter installing and leveling a wall-mounted wooden kitchen cabinet with a
 spirit level
 ```
 
-**`contacto.webp`** (4:5)
+**`contacto.webp`** (final 4:5; en Gemini elige 3:4)
 
 ```
 a finished handcrafted dining table with chairs in a warm, sunlit dining room
 ```
 
-**`og-image.jpg`** (1.91:1)
+**`og-image.jpg`** (final 1.91:1; en Gemini elige 16:9)
 
 ```
 a wide shot of the carpentry workshop with a finished walnut sideboard, with
