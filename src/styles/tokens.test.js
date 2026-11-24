@@ -75,6 +75,14 @@ const pairs = [
   ],
   ["focus ring on dark surfaces", "--color-on-ink", "--color-ink", 3],
   ["focus ring on brown surfaces", "--color-on-ink", "--color-primary", 3],
+  // The floating WhatsApp button: an icon, so 3:1
+  ["icon of the WhatsApp button", "--color-on-whatsapp", "--color-whatsapp", 3],
+  [
+    "icon of the WhatsApp button, hover",
+    "--color-on-whatsapp",
+    "--color-whatsapp-hover",
+    3,
+  ],
 ];
 
 describe("design tokens", () => {
@@ -90,6 +98,17 @@ describe("design tokens", () => {
   it("keeps one brand hue: no green or accent color tokens", () => {
     const names = Object.keys(tokens);
     expect(names.filter((name) => /accent|green|sage/.test(name))).toEqual([]);
+  });
+
+  it("keeps the WhatsApp green to its own button (owner decision, 2026-11-24)", () => {
+    const names = Object.keys(tokens).filter((name) =>
+      name.includes("whatsapp"),
+    );
+    expect(names.sort()).toEqual([
+      "--color-on-whatsapp",
+      "--color-whatsapp",
+      "--color-whatsapp-hover",
+    ]);
   });
 
   it.each(pairs)("%s passes WCAG AA", (_name, foreground, background, min) => {

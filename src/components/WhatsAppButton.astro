@@ -1,6 +1,6 @@
 ---
 // Floating button that opens a WhatsApp chat from any page, with a first message the visitor
-// can edit. It is brand brown, not WhatsApp green: the palette has one brand hue.
+// can edit. It is WhatsApp green (owner decision, 2026-11-24), the one green on the site.
 // The icon is inline so it stays when CLB-13 replaces the icon font (Lucide has no brand
 // logos). Icon: Font Awesome Free 6.7.2 "whatsapp", https://fontawesome.com/license/free
 // (CC BY 4.0).
@@ -40,8 +40,8 @@ const copy = es.whatsappButton;
     width: var(--float-size);
     height: var(--float-size);
     border-radius: 50%;
-    background-color: var(--color-primary);
-    color: var(--color-on-primary);
+    background-color: var(--color-whatsapp);
+    color: var(--color-on-whatsapp);
     box-shadow: var(--shadow-lg);
     transition:
       background-color var(--duration-base) var(--ease),
@@ -49,7 +49,7 @@ const copy = es.whatsappButton;
   }
 
   .whatsapp-button:hover {
-    background-color: var(--color-primary-hover);
+    background-color: var(--color-whatsapp-hover);
     transform: translateY(-0.2rem);
   }
 

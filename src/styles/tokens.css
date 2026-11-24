@@ -28,6 +28,14 @@
   --color-primary-hover: #3f2d20;
   --color-border: #8a7a68;
 
+  /* ---- Color: WhatsApp (owner decision, 2026-11-24) ----
+     Only the floating WhatsApp button uses it: people know the button by its green. It is not a
+     brand color. WhatsApp's own #25d366 gives a white icon 1.98:1, under the 3:1 an icon needs,
+     so this is a slightly deeper green of the same look. */
+  --color-whatsapp: #1da851;
+  --color-whatsapp-hover: #168a45;
+  --color-on-whatsapp: #ffffff;
+
   /* ---- Color: feedback ---- */
   --color-danger: #9b2c2c;
   --color-danger-bg: #f6e1dd;
