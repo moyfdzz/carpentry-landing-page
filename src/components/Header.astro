@@ -1,4 +1,5 @@
 ---
+import { site } from "@config/site.js";
 import Button from "@components/Button.astro";
 
 // The link of the page you are on is the highlighted one; on any other page none is.
@@ -12,7 +13,7 @@ const onContact = path === "/contacto";
 <header class="header">
   <div class="header__container">
     <a href="/" class="logo">
-      Carpintería Lagos del Bosque
+      {site.name}
     </a>
     <nav class="nav">
       <ul class="nav__links">

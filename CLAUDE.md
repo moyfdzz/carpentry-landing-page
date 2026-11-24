@@ -26,6 +26,7 @@ Astro 7 (static, prerendered) with one React 19 island (the contact form, from C
 ## Folder map
 
 - `src/pages`: one file per route (`index.astro`, `contacto.astro`)
+- `src/config/site.js`: **every fact about the business** (name, phone, WhatsApp, email, area, hours, founding year, social profiles, featured posts). Components read it with `import { site } from "@config/site.js"`; a test fails if a component or script repeats the name, the phone or WhatsApp number, a social profile or a featured post. `null` means "not decided yet" (the email waits for the domain) and the site hides what depends on it. `src/utils/experience.js` computes the "25+ years" (rounded down to a multiple of five) and the footer year; both are fixed when the site is built, so a build after New Year keeps them current.
 - `src/layouts`, `src/components`: `BaseLayout`, header, footer, section components
 - `src/scripts/main.js`: the legacy browser script, ported 1:1 and replaced piece by piece (excluded from type checks until then)
 - `src/styles`: `tokens.css` (the only place with color, size and timing values), `global.css` (base styles, focus ring, reduced motion) and the page stylesheets
