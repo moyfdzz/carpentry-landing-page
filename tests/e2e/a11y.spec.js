@@ -6,8 +6,9 @@ const pages = [
   { name: "contact", path: "/contacto" },
 ];
 
-// The gate is "no serious or critical violations" on the ported pages. CLB-23 widens it to every
-// page and state (open menu, open FAQ, form errors) and removes the exception below.
+// The gate is "no serious or critical violations" on the ported pages. The open FAQ has its own
+// check in faq.spec.js. CLB-23 widens it to every page and state (open menu, form errors) and
+// removes the exception below.
 for (const { name, path } of pages) {
   test(`axe finds no serious or critical violations on the ${name} page`, async ({
     page,

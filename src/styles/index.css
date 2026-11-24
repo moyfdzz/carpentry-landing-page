@@ -569,10 +569,6 @@
   margin-top: 3rem;
 }
 
-.accordion__item hr {
-  display: none;
-}
-
 .accordion__link {
   width: 100%;
   display: flex;
@@ -582,6 +578,13 @@
   background-color: transparent;
   border-bottom: 0.1rem solid var(--color-border);
   padding: 1rem 0;
+  cursor: pointer;
+  /* The arrow replaces the browser's triangle. */
+  list-style: none;
+}
+
+.accordion__link::-webkit-details-marker {
+  display: none;
 }
 
 .accordion__title {
@@ -591,24 +594,24 @@
   transition: all var(--duration-fast) var(--ease);
 }
 
-.accordion__item:hover .accordion__title {
+/* Only the clickable question reacts, not the open answer below it. */
+.accordion__link:hover .accordion__title {
   color: var(--color-primary);
   transform: translateX(0.4rem);
 }
 
-.accordion__link i {
+.accordion__icon {
   color: var(--color-text);
   padding: 0.8rem;
-  transition: all var(--duration-slow) var(--ease);
+  transition: transform var(--duration-slow) var(--ease);
+}
+
+.accordion__item[open] .accordion__icon {
+  transform: rotate(180deg);
 }
 
 .answer {
-  max-height: 0;
-  overflow: hidden;
-  position: relative;
   background: var(--color-primary);
-  background-size: 400% 400%;
-  transition: max-height 650ms;
 }
 
 .answer__text {
@@ -617,8 +620,25 @@
   padding: 2rem 1rem;
 }
 
-.accordion__item:target .answer {
-  max-width: 32rem;
+/* The answer slides open where the browser can animate a height to `auto` (Chromium 129+, with
+   `::details-content` from 131); elsewhere, Safari and Firefox included, it simply appears.
+   The global reduced-motion rule does not reach a pseudo-element, hence the media query. */
+@media (prefers-reduced-motion: no-preference) {
+  .accordion__item {
+    interpolate-size: allow-keywords;
+  }
+
+  .accordion__item::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition:
+      block-size var(--duration-slow) var(--ease),
+      content-visibility var(--duration-slow) var(--ease) allow-discrete;
+  }
+
+  .accordion__item[open]::details-content {
+    block-size: auto;
+  }
 }
 
 /* -------------------- Contact Callout Section -------------------- */
