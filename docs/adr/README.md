@@ -6,6 +6,7 @@ Each file records one decision: what was decided, why, and what was rejected. Th
 | ----------------------------------- | --------------------------------------- | -------- |
 | [001](001-astro-cloudflare.md)      | Astro static site on Cloudflare Workers | Accepted |
 | [002](002-tickets-github-issues.md) | Tickets in a private GitHub repository  | Accepted |
+| [003](003-inline-svg-icons.md)      | Icons as inline SVG components          | Accepted |
 
 How the pieces fit together is in [../architecture.md](../architecture.md). How an agent works on a ticket is in [../agent-notes.md](../agent-notes.md).
 

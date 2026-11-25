@@ -348,7 +348,6 @@ export const es = {
      * @returns {string} Accessible name of the profile link.
      */
     socialLabel: (network) => `${network} de ${site.name}`,
-    iconsCredit: "Íconos de Freepik – Flaticon",
   },
 
   contact: {

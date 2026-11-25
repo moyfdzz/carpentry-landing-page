@@ -54,4 +54,24 @@ Los seis archivos los genera `docs/brand/build_logo.py`: dibuja el símbolo y co
 python docs/brand/build_logo.py node_modules/@fontsource-variable/fraunces/files src/assets/brand
 ```
 
+Después se rehacen los íconos de la pestaña del navegador y del celular (ver abajo).
+
 El script dice el tamaño de cada archivo (por ejemplo `logo-horizontal.svg 311x64`). Si cambia el del logo horizontal, se actualizan también `width` y `height` de su imagen en `src/components/Header.astro` y `src/components/Footer.astro`, para que la página reserve el espacio justo.
+
+## Íconos del navegador y del celular
+
+El símbolo también es el ícono de la pestaña del navegador (favicon) y el que aparece cuando alguien agrega el sitio a la pantalla de inicio de su celular. Están en `public/`:
+
+| Archivo                | Tamaño  | Para qué                                                             |
+| ---------------------- | ------- | -------------------------------------------------------------------- |
+| `favicon.svg`          | vector  | La pestaña en navegadores actuales                                   |
+| `favicon-32.png`       | 32×32   | La pestaña en navegadores viejos                                     |
+| `apple-touch-icon.png` | 180×180 | iPhone y iPad; sobre fondo crema, porque iOS no acepta transparencia |
+| `icon-192.png`         | 192×192 | Android, pantalla de inicio                                          |
+| `icon-512.png`         | 512×512 | Android, pantalla de bienvenida                                      |
+
+Los genera `docs/brand/build_favicons.mjs` a partir de `logo-symbol.svg`. Si cambia el símbolo, se corre después de `build_logo.py`:
+
+```
+node docs/brand/build_favicons.mjs
+```

@@ -24,9 +24,6 @@ updates:
       # eslint-plugin-astro 3 needs ESLint 10 (same reason as above).
       - dependency-name: eslint-plugin-astro
         update-types: ["version-update:semver-major"]
-      # Font Awesome is removed in CLB-13; delete this entry then.
-      - dependency-name: "@fortawesome/fontawesome-free"
-        update-types: ["version-update:semver-major"]
       # jsdom 31 has no benefit today; revisit with the next test-tooling update.
       - dependency-name: jsdom
         update-types: ["version-update:semver-major"]

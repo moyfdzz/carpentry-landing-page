@@ -36,6 +36,18 @@
   --color-whatsapp-hover: #168a45;
   --color-on-whatsapp: #ffffff;
 
+  /* ---- Color: social logos (owner decision, 2026-11-24, CLB-13) ----
+     Only the Facebook and Instagram logos of the footer use them, in each network's own colors,
+     so people know them at a glance. They are not brand colors. Facebook is its 2023 blue;
+     Instagram is its gradient, from the yellow corner to the blue one. */
+  --color-facebook: #0866ff;
+  --color-on-facebook: #ffffff;
+  --color-instagram-start: #fdf497;
+  --color-instagram-warm: #fd5949;
+  --color-instagram-mid: #d6249f;
+  --color-instagram-end: #285aeb;
+  --color-on-instagram: #ffffff;
+
   /* ---- Color: feedback ---- */
   --color-danger: #9b2c2c;
   --color-danger-bg: #f6e1dd;

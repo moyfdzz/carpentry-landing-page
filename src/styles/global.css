@@ -51,6 +51,16 @@ a {
   text-decoration: none;
 }
 
+/* An inline SVG icon (Lucide or simple-icons, CLB-13): the size of the text around it and in
+   its color, like the icon font it replaced. */
+.icon {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+}
+
 /* A visible focus ring for keyboard users. The outline is never removed anywhere else. */
 :focus-visible {
   outline: 0.3rem solid var(--color-focus);

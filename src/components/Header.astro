@@ -2,6 +2,10 @@
 import { site } from "@config/site.js";
 import { emailUrl, es, phoneUrl } from "@copy/es.js";
 import Button from "@components/Button.astro";
+import Mail from "lucide-static/icons/mail.svg";
+import Menu from "lucide-static/icons/menu.svg";
+import Phone from "lucide-static/icons/phone.svg";
+import X from "lucide-static/icons/x.svg";
 // The horizontal logo as an image (docs/brand.md): its name is drawn as outlines, so it needs
 // no extra font (the italic of Fraunces alone would add 45 KB to every page).
 import logoUrl from "@assets/brand/logo-horizontal.svg?url";
@@ -68,18 +72,18 @@ const onContact = path === "/contacto";
         <!-- Call and write from the phone menu; wide screens show the phone next to the button. -->
         <li class="nav__contact">
           <a href={phoneUrl()} class="nav__contact-link">
-            <i class="fas fa-phone" aria-hidden="true"></i>
+            <Phone class="icon" aria-hidden="true" />
             {site.phone}
           </a>
           {mailto && (
             <a href={mailto} class="nav__contact-link">
-              <i class="fas fa-envelope" aria-hidden="true" />
+              <Mail class="icon" aria-hidden="true" />
               {site.email}
             </a>
           )}
         </li>
         <div class="button header__button--close-menu">
-          <i class="fas fa-times close-menu"></i>
+          <X class="icon close-menu" aria-hidden="true" />
         </div>
       </ul>
     </nav>
@@ -87,7 +91,7 @@ const onContact = path === "/contacto";
       {es.nav.cta}
     </Button>
     <div class="button header__button--show-menu">
-      <i class="fas fa-bars show-menu"></i>
+      <Menu class="icon show-menu" aria-hidden="true" />
     </div>
   </div>
 </header>

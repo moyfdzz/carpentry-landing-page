@@ -9,7 +9,7 @@
  * @typedef {object} Social
  * @property {string} label Name of the network, for link texts and `aria-label`s.
  * @property {string} url Address of the profile.
- * @property {string} icon Font Awesome class of its icon (CLB-13 swaps the icon set).
+ * @property {"facebook" | "instagram"} icon Its logo in `simple-icons` (the Footer draws it).
  */
 
 /**
@@ -21,6 +21,7 @@
 /**
  * @typedef {object} SiteConfig
  * @property {string} name Business name.
+ * @property {string} shortName Short name, for the home-screen icon of a phone.
  * @property {string} url Public address of the site, without a trailing slash.
  * @property {string} phone Phone number as shown to visitors.
  * @property {string} whatsapp WhatsApp number in international format, digits only.
@@ -50,6 +51,8 @@
  */
 export const site = {
   name: "Carpintería Lagos del Bosque",
+  // The label under the icon when the site is added to a phone's home screen.
+  shortName: "Lagos del Bosque",
   // Changed to the custom domain at launch (CLB-25).
   url: "https://carpentry-landing-page.moyfdzz.workers.dev",
 
@@ -85,12 +88,12 @@ export const site = {
     {
       label: "Facebook",
       url: "https://www.facebook.com/profile.php?id=61571669231540",
-      icon: "fa-square-facebook",
+      icon: "facebook",
     },
     {
       label: "Instagram",
       url: "https://www.instagram.com/carpinterialdb/",
-      icon: "fa-square-instagram",
+      icon: "instagram",
     },
   ],
   featuredPosts: [

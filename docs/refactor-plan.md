@@ -23,7 +23,7 @@ The goal is to repeat the refactor of `holistic-spa-landing-page` (same stack, s
 - Hosting: **Cloudflare Workers** (Workers Builds). Vercel stays live until launch.
 - **Spanish only**, with copy centralized so English can be added later.
 - **Photorealistic** AI images made with Gemini.
-- Palette: **one brand hue, walnut brown, plus cream and beige** (changed on 2026-11-23 in CLB-8; it was Nogal + salvia with a green primary and a copper accent). Background `#F7F3EC`, surface `#EFE6D8`, text `#2B2118`, primary `#5B4230`, hover `#3F2D20`, border `#8A7A68`. Same visual language as masajesrelaxmty.com (light header with a beige pill on the active and hovered link, brand-colored buttons, a rounded dark callout card, a dark footer), in brown. The logo prompts of the plan (green `#3F5A45` on cream) must use the brown instead (CLB-27). One exception (owner, 2026-11-24, CLB-16): the floating WhatsApp button is WhatsApp green, `#1DA851` (WhatsApp's `#25D366` is too light for a white icon), and nothing else uses it.
+- Palette: **one brand hue, walnut brown, plus cream and beige** (changed on 2026-11-23 in CLB-8; it was Nogal + salvia with a green primary and a copper accent). Background `#F7F3EC`, surface `#EFE6D8`, text `#2B2118`, primary `#5B4230`, hover `#3F2D20`, border `#8A7A68`. Same visual language as masajesrelaxmty.com (light header with a beige pill on the active and hovered link, brand-colored buttons, a rounded dark callout card, a dark footer), in brown. The logo prompts of the plan (green `#3F5A45` on cream) must use the brown instead (CLB-27). One exception (owner, 2026-11-24, CLB-16): the floating WhatsApp button is WhatsApp green, `#1DA851` (WhatsApp's `#25D366` is too light for a white icon), and nothing else uses it. A second exception (owner, 2026-11-24, CLB-13): the Facebook and Instagram logos of the footer use each network's own colors (`--color-facebook`, `--color-instagram-*`).
 - Fonts **Fraunces** (headings, logo) + **Inter** (body), self-hosted.
 - New logo and social media kit.
 - Language: code, commits, PRs, tickets and technical docs in English; site copy and `docs/ai-images.md` in Spanish.
@@ -33,7 +33,7 @@ The goal is to repeat the refactor of `holistic-spa-landing-page` (same stack, s
 
 - **Framework:** Astro 7 with a single React 19 island (the contact form). JavaScript with JSDoc and `checkJs`; aliases `@components @layouts @data @config @utils`.
 - **Deploy:** `@astrojs/cloudflare` (`imageService: "compile"`, `wrangler.jsonc`). 100% static and prerendered, no backend.
-- **Integrations:** `@astrojs/sitemap`, `astro-icon` (Lucide, simple-icons), `@fontsource-variable` fonts.
+- **Integrations:** `@astrojs/sitemap`, `@fontsource-variable` fonts. Icons: Lucide (`lucide-static`) and simple-icons as inline SVG components, without `astro-icon` (changed in CLB-13, [ADR-003](adr/003-inline-svg-icons.md)).
 - **Styles:** plain CSS with tokens (`src/styles/tokens.css`, `global.css`, scoped `<style>`). No Tailwind.
 - **Quality:** ESLint 9 flat config (astro, jsx-a11y, react, jsdoc), Prettier, Husky + lint-staged, commitlint, `.editorconfig`, `.nvmrc` (Node 22 LTS).
 - **Tests:** Vitest (jsdom, Testing Library), Playwright (desktop and Pixel 7) with axe, Lighthouse CI.
