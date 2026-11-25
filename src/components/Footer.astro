@@ -10,8 +10,17 @@ import {
 import { currentYear } from "@utils/experience.js";
 // The cream version of the logo, for the dark footer (docs/brand.md).
 import logoLightUrl from "@assets/brand/logo-horizontal-light.svg?url";
+// The social logos in each network's own colors (owner decision, 2026-11-24): see `.socials`
+// in index.css.
+import Facebook from "simple-icons/icons/facebook.svg";
+import Instagram from "simple-icons/icons/instagram.svg";
 
 const copy = es.footer;
+const socialIcons = { facebook: Facebook, instagram: Instagram };
+const socials = site.socials.map((social) => ({
+  ...social,
+  Icon: socialIcons[social.icon],
+}));
 // Null until the domain and its email exist (CLB-25): the link stays hidden until then.
 const mailto = emailUrl();
 ---
@@ -83,29 +92,23 @@ const mailto = emailUrl();
     <div class="socials__section">
       <h4>{copy.socialTitle}</h4>
       <div class="socials">
-        {site.socials.map((social) => (
+        {socials.map(({ label, url, icon, Icon }) => (
           <a
-            href={social.url}
+            href={url}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={copy.socialLabel(social.label)}
+            aria-label={copy.socialLabel(label)}
           >
-            <i class={`fa-brands ${social.icon}`} />
+            <Icon
+              class={`socials__icon socials__icon--${icon}`}
+              aria-hidden="true"
+            />
           </a>
         ))}
       </div>
     </div>
   </div>
   <div class="copyright">
-    <div>
-      <a
-        href="https://www.flaticon.com/free-icons/toolbox"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        {copy.iconsCredit}
-      </a>
-    </div>
     <p>
       <span>
         &copy; {currentYear()} {site.name}

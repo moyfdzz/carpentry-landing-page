@@ -1,5 +1,6 @@
 ---
 import { es } from "@copy/es.js";
+import ArrowUp from "lucide-static/icons/arrow-up.svg";
 
 // Each question is a native <details>: the browser handles the keyboard, the open state and what a
 // screen reader announces, so the section needs no script and works before any JavaScript loads.
@@ -22,10 +23,7 @@ const questions = copy.questions;
         <details class="accordion__item">
           <summary class="accordion__link">
             <h3 class="accordion__title">{item.question}</h3>
-            <i
-              class="fa-solid fa-arrow-up accordion__icon"
-              aria-hidden="true"
-            />
+            <ArrowUp class="icon accordion__icon" aria-hidden="true" />
           </summary>
           <div class="answer">
             <p class="answer__text">{item.answer}</p>

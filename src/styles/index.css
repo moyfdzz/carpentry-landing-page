@@ -684,7 +684,9 @@
   transform: translateX(0.4rem);
 }
 
+/* content-box: the padding goes around the 1em icon instead of eating it. */
 .accordion__icon {
+  box-sizing: content-box;
   color: var(--color-text);
   padding: 0.8rem;
   transition: transform var(--duration-slow) var(--ease);
@@ -868,18 +870,57 @@
 
 .socials {
   display: flex;
+  justify-content: center;
   gap: 2.4rem;
   margin-top: 2.4rem;
   font-size: var(--text-2xl);
 }
 
 .socials a {
-  color: var(--color-on-ink);
-  transition: all var(--duration-fast) var(--ease);
+  display: grid;
+  place-items: center;
+  min-width: var(--target-size);
+  min-height: var(--target-size);
+  transition: transform var(--duration-fast) var(--ease);
 }
 
 .socials a:hover {
-  color: var(--color-on-ink-muted);
+  transform: translateY(-0.2rem);
+}
+
+/* Each logo in its network's own colors (owner decision, 2026-11-24, CLB-13). */
+.socials__icon {
+  display: block;
+  width: 1em;
+  height: 1em;
+}
+
+/* The simple-icons Facebook logo is the blue circle with the "f" cut out: a white disc behind
+   it fills the "f", and stops just inside the circle so no white shows at its edge. */
+.socials__icon--facebook {
+  fill: var(--color-facebook);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle closest-side,
+    var(--color-on-facebook) 98%,
+    transparent 98.5%
+  );
+}
+
+/* Instagram: the white camera on its gradient tile. */
+.socials__icon--instagram {
+  box-sizing: border-box;
+  padding: 0.18em;
+  border-radius: 22%;
+  fill: var(--color-on-instagram);
+  background: radial-gradient(
+    circle at 30% 107%,
+    var(--color-instagram-start) 0%,
+    var(--color-instagram-start) 5%,
+    var(--color-instagram-warm) 45%,
+    var(--color-instagram-mid) 60%,
+    var(--color-instagram-end) 90%
+  );
 }
 
 .copyright {

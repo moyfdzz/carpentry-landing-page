@@ -83,6 +83,27 @@ const pairs = [
     "--color-whatsapp-hover",
     3,
   ],
+  // The social logos of the footer: icons, so 3:1. The white Instagram glyph sits on the
+  // orange, magenta and blue of the gradient; the yellow is only the corner behind it.
+  ["Facebook logo", "--color-on-facebook", "--color-facebook", 3],
+  [
+    "Instagram glyph on orange",
+    "--color-on-instagram",
+    "--color-instagram-warm",
+    3,
+  ],
+  [
+    "Instagram glyph on magenta",
+    "--color-on-instagram",
+    "--color-instagram-mid",
+    3,
+  ],
+  [
+    "Instagram glyph on blue",
+    "--color-on-instagram",
+    "--color-instagram-end",
+    3,
+  ],
 ];
 
 describe("design tokens", () => {
@@ -108,6 +129,21 @@ describe("design tokens", () => {
       "--color-on-whatsapp",
       "--color-whatsapp",
       "--color-whatsapp-hover",
+    ]);
+  });
+
+  it("keeps the social brand colors to the footer logos (owner decision, 2026-11-24)", () => {
+    const names = Object.keys(tokens).filter((name) =>
+      /facebook|instagram/.test(name),
+    );
+    expect(names.sort()).toEqual([
+      "--color-facebook",
+      "--color-instagram-end",
+      "--color-instagram-mid",
+      "--color-instagram-start",
+      "--color-instagram-warm",
+      "--color-on-facebook",
+      "--color-on-instagram",
     ]);
   });
 

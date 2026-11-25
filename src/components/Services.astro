@@ -5,6 +5,8 @@ import { es } from "@copy/es.js";
 import { services } from "@data/services.js";
 import Button from "@components/Button.astro";
 import ServiceCard from "@components/ServiceCard.astro";
+import ArrowLeft from "lucide-static/icons/arrow-left.svg";
+import ArrowRight from "lucide-static/icons/arrow-right.svg";
 
 const copy = es.services;
 ---
@@ -23,7 +25,7 @@ const copy = es.services;
           aria-label={copy.previous}
           data-carousel-prev
         >
-          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+          <ArrowLeft class="icon" aria-hidden="true" />
         </Button>
         <Button
           variant="secondary"
@@ -31,7 +33,7 @@ const copy = es.services;
           aria-label={copy.next}
           data-carousel-next
         >
-          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          <ArrowRight class="icon" aria-hidden="true" />
         </Button>
       </div>
       <!-- No tabindex: Tab reaches each card's quote link and the browser scrolls it into view. -->

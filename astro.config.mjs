@@ -30,5 +30,10 @@ export default defineConfig({
   redirects: {
     "/index.html": { status: 301, destination: "/" },
     "/contact.html": { status: 301, destination: "/contacto" },
+    // The old favicon (until CLB-13), for browsers and crawlers that saved its address.
+    "/assets/favicon/carpentry.png": {
+      status: 301,
+      destination: "/favicon-32.png",
+    },
   },
 });

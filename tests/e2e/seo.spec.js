@@ -35,7 +35,8 @@ for (const { name, path, types } of pages) {
       await expect(page.locator("html")).toHaveAttribute("lang", "es-MX");
       expect((await page.title()).length).toBeGreaterThan(10);
       expect(await meta(page, 'meta[name="description"]')).toBeTruthy();
-      await expect(page.locator("title")).toHaveCount(1);
+      // The page's own title; the brand logos (simple-icons) carry an SVG <title> each.
+      await expect(page.locator("head > title")).toHaveCount(1);
       await expect(page.locator('meta[name="description"]')).toHaveCount(1);
     });
 
