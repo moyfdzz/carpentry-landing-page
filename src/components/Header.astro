@@ -2,6 +2,9 @@
 import { site } from "@config/site.js";
 import { emailUrl, es, phoneUrl } from "@copy/es.js";
 import Button from "@components/Button.astro";
+// The horizontal logo as an image (docs/brand.md): its name is drawn as outlines, so it needs
+// no extra font (the italic of Fraunces alone would add 45 KB to every page).
+import logoUrl from "@assets/brand/logo-horizontal.svg?url";
 
 // Null until the domain and its email exist (CLB-25): the link stays hidden until then.
 const mailto = emailUrl();
@@ -17,7 +20,13 @@ const onContact = path === "/contacto";
 <header class="header">
   <div class="header__container">
     <a href="/" class="logo">
-      {site.name}
+      <img
+        src={logoUrl}
+        alt={site.name}
+        width="311"
+        height="64"
+        class="logo__img"
+      />
     </a>
     <nav class="nav">
       <ul class="nav__links">

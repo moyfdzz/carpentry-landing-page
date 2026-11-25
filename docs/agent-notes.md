@@ -10,7 +10,7 @@ Personal rules (attribution, secrets, confirmations) are in the owner's user-lev
 
 ## The owner
 
-The owner speaks Spanish: reply in Spanish, in simple language, and keep code, commits, PRs, technical docs and tickets in English. The site copy and `docs/ai-images.md` are in Spanish. The owner is not a shell expert: give exact copy-paste steps for **Windows PowerShell**, say what the result should look like, and give **one step at a time**. The owner is in Mexico (check `date` before writing a date).
+The owner speaks Spanish: reply in Spanish, in simple language, and keep code, commits, PRs, technical docs and tickets in English. The site copy, `docs/ai-images.md` and `docs/brand.md` are in Spanish (the owner uses both guides). The owner is not a shell expert: give exact copy-paste steps for **Windows PowerShell**, say what the result should look like, and give **one step at a time**. The owner is in Mexico (check `date` before writing a date).
 
 ## Decided with the owner (do not reopen)
 

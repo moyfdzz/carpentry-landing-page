@@ -54,8 +54,46 @@ test.describe("business facts from the site config", () => {
   }) => {
     await page.goto("/");
     await expect(page).toHaveTitle(/^Carpintería Lagos del Bosque \| /);
-    await expect(page.locator(".logo")).toContainText(
-      "Carpintería Lagos del Bosque",
-    );
+    for (const area of ["header", "footer"]) {
+      const logo = page.locator(area).getByRole("link", {
+        name: "Carpintería Lagos del Bosque",
+        exact: true,
+      });
+      await expect(logo).toHaveAttribute("href", "/");
+      await logo.scrollIntoViewIfNeeded();
+      // The logo image loaded (an SVG that failed has no natural width). The footer one loads
+      // lazily, so this waits for it.
+      await expect
+        .poll(() =>
+          logo
+            .locator("img")
+            .evaluate(
+              (img) => /** @type {HTMLImageElement} */ (img).naturalWidth,
+            ),
+        )
+        .toBeGreaterThan(0);
+    }
+  });
+
+  test("the header fits in one row with the whole logo, at every width", async ({
+    page,
+  }) => {
+    for (const width of [390, 768, 1024, 1150, 1280, 1440]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto("/");
+      const logo = page.locator(".header .logo img");
+      const box = await logo.boundingBox();
+      // 44 px tall, like a tap target; the old text logo wrapped to three lines at 1024 px.
+      expect(box?.height, `${width} px`).toBeLessThanOrEqual(48);
+      const header = page.locator(".header__container");
+      expect((await header.boundingBox())?.height).toBeLessThanOrEqual(90);
+      // The logo cannot shrink, so a crowded row would spill sideways instead of wrapping.
+      const spills = await header.evaluate(
+        (row) => row.scrollWidth > row.clientWidth,
+      );
+      expect(spills, `${width} px`).toBe(false);
+      // The whole logo is on screen: none of it is cut off by the menu.
+      expect((box?.x ?? -1) >= 0 && (box?.width ?? 0) > 100).toBe(true);
+    }
   });
 });

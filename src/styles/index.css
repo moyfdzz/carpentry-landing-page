@@ -79,17 +79,34 @@
   margin: 0 auto;
 }
 
+/* The horizontal logo (docs/brand.md): pine symbol plus the name on two lines, as one image. */
 .logo {
-  font-family: var(--font-heading);
-  font-size: var(--text-md);
-  font-weight: 700;
-  letter-spacing: 0.08rem;
-  color: var(--color-ink);
-  transition: color var(--duration-slow) var(--ease);
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-size);
+  transition: opacity var(--duration-base) var(--ease);
 }
 
 .logo:hover {
-  color: var(--color-primary);
+  opacity: 0.85;
+}
+
+.logo__img {
+  height: var(--logo-size);
+  width: auto;
+}
+
+/* From 1024 px the menu sits in the header row; until 1280 px the row is tight, so the logo
+   and the space around the menu links are a little smaller there. */
+@media screen and (min-width: 1024px) and (max-width: 1279px) {
+  .header {
+    --logo-size: 4rem;
+  }
+
+  .header .nav__link {
+    padding-inline: 1rem;
+  }
 }
 
 /* -------------------- NAVBAR -------------------- */
@@ -235,7 +252,7 @@
   }
 }
 
-/* Narrower, it pushes the logo to three lines. */
+/* Narrower, the phone does not fit beside the logo, the menu and the button. */
 @media screen and (min-width: 1440px) {
   .header__phone {
     display: inline-flex;
@@ -804,15 +821,19 @@
   }
 }
 
-.footer__contacts h4 {
-  font-size: var(--text-xl);
-  color: var(--color-on-ink);
+.footer__logo {
+  display: inline-flex;
   margin-bottom: 3rem;
-  transition: all var(--duration-base) var(--ease);
+  transition: opacity var(--duration-base) var(--ease);
 }
 
-.footer__contacts h4:hover {
-  text-decoration: underline;
+.footer__logo:hover {
+  opacity: 0.85;
+}
+
+.footer__logo img {
+  width: min(100%, 22rem);
+  height: auto;
 }
 
 .footer__contacts div p {
