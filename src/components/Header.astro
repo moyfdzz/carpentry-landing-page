@@ -83,15 +83,9 @@ const onContact = path === "/contacto";
         </div>
       </ul>
     </nav>
-    <div class="header__actions">
-      <a href={phoneUrl()} class="header__phone">
-        <i class="fas fa-phone" aria-hidden="true"></i>
-        {site.phone}
-      </a>
-      <Button href="/contacto" class="header__button">
-        {es.nav.cta}
-      </Button>
-    </div>
+    <Button href="/contacto" class="header__button">
+      {es.nav.cta}
+    </Button>
     <div class="button header__button--show-menu">
       <i class="fas fa-bars show-menu"></i>
     </div>
