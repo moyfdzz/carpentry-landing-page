@@ -69,12 +69,10 @@ for (const { name, path } of pages) {
         return {
           heading: familyOf("h1"),
           body: familyOf("body"),
-          logo: familyOf(".logo"),
           field: familyOf(controlSelector),
         };
       }, control);
       expect(families.heading).toContain("Fraunces Variable");
-      expect(families.logo).toContain("Fraunces Variable");
       expect(families.body).toContain("Inter Variable");
       expect(families.field).toContain("Inter Variable");
     });

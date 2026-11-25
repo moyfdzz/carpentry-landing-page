@@ -8,6 +8,8 @@ import {
   whatsappUrl,
 } from "@copy/es.js";
 import { currentYear } from "@utils/experience.js";
+// The cream version of the logo, for the dark footer (docs/brand.md).
+import logoLightUrl from "@assets/brand/logo-horizontal-light.svg?url";
 
 const copy = es.footer;
 // Null until the domain and its email exist (CLB-25): the link stays hidden until then.
@@ -18,8 +20,14 @@ const mailto = emailUrl();
 <footer class="footer">
   <div class="footer__container">
     <div class="footer__contacts">
-      <a href="/">
-        <h4>{site.name}</h4>
+      <a href="/" class="footer__logo">
+        <img
+          src={logoLightUrl}
+          alt={site.name}
+          width="311"
+          height="64"
+          loading="lazy"
+        />
       </a>
       <div>
         <p>{site.city}</p>

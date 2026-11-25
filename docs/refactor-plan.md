@@ -80,7 +80,7 @@ Status as of 2026-11-24. Keep this table up to date in each PR.
 | CLB-11 | AI images guide                                          | M2 · Design & Content | Done      |
 | CLB-12 | Generate and integrate AI images                         | M2 · Design & Content | Done      |
 | CLB-13 | Icons, favicon and web manifest                          | M2 · Design & Content | Todo      |
-| CLB-27 | New logo                                                 | M2 · Design & Content | Todo      |
+| CLB-27 | New logo                                                 | M2 · Design & Content | In review |
 | CLB-28 | New typography: Fraunces and Inter                       | M2 · Design & Content | Done      |
 | CLB-29 | Social media kit                                         | M2 · Design & Content | Todo      |
 | CLB-14 | Services catalog with descriptions                       | M3 · Features         | Done      |
@@ -116,7 +116,7 @@ Status as of 2026-11-24. Keep this table up to date in each PR.
 - **Open questions for the owner:** warranty, deposit, payment methods and coverage area for the FAQ.
 - **Hero draft:** H1 "Muebles de madera a medida, hechos a mano en Monterrey"; CTAs "Cotizar mi proyecto" and "Ver servicios". The "20+ years" figure is computed from the founding year in the central config.
 - **Images:** prompts, sizes and license table live in `docs/ai-images.md` (CLB-11). Style: warm editorial photography, walnut, oak and cream tones (no green or colored accents), no text, logos or recognizable faces. Export WebP at quality 80, under 200 KB each.
-- **Logo and social kit:** concepts generated with Gemini, vectorized to SVG; the name is set in Fraunces, never generated. Social assets go in `docs/brand/social/` (outside the site).
+- **Logo and social kit:** the owner chose "pine and lake" (2026-11-24) from five rounds of concepts that Claude drew directly as SVG, instead of the Gemini concepts first planned; the name is set in Fraunces and turned into outlines, never generated. Files, uses and sizes: `docs/brand.md`. Social assets go in `docs/brand/social/` (outside the site).
 
 ## Data needed from the owner
 

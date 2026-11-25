@@ -35,25 +35,25 @@ test.describe("WhatsApp button and contact links", () => {
     });
   }
 
-  test("the header has a link to call", async ({ page, isMobile }) => {
+  test("the phone menu has a link to call; wide screens show no phone in the header", async ({
+    page,
+    isMobile,
+  }) => {
     await page.goto("/");
+    const phone = page
+      .locator("header")
+      .getByRole("link", { name: "+52 81 8162 1059" });
     if (isMobile) {
       // On a phone it is inside the menu.
       await page.locator(".show-menu").click();
-      const link = page.locator(".nav__links").getByRole("link", {
-        name: "+52 81 8162 1059",
-      });
-      await expect(link).toBeVisible();
-      await expect(link).toHaveAttribute("href", "tel:+528181621059");
+      await expect(phone).toBeVisible();
+      await expect(phone).toHaveAttribute("href", "tel:+528181621059");
     } else {
-      // From 1440 px the phone sits next to the header button; narrower, there is no room.
-      const link = page.locator(".header__actions").getByRole("link", {
-        name: "+52 81 8162 1059",
-      });
-      await expect(link).toBeHidden();
-      await page.setViewportSize({ width: 1440, height: 900 });
-      await expect(link).toBeVisible();
-      await expect(link).toHaveAttribute("href", "tel:+528181621059");
+      // The owner asked for no phone next to the header button (2026-11-24).
+      for (const width of [1280, 1440, 1920]) {
+        await page.setViewportSize({ width, height: 900 });
+        await expect(phone).toBeHidden();
+      }
     }
   });
 
