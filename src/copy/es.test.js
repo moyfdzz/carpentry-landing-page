@@ -2,7 +2,14 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { site } from "@config/site.js";
-import { es, hoursSentence, listJoin, phoneUrl, whatsappUrl } from "./es.js";
+import {
+  emailUrl,
+  es,
+  hoursSentence,
+  listJoin,
+  phoneUrl,
+  whatsappUrl,
+} from "./es.js";
 
 /**
  * Every string of a nested object of copy, with the path where it is.
@@ -84,6 +91,31 @@ describe("copy built from the site config", () => {
     expect(phoneUrl()).toBe(`tel:+${site.whatsapp}`);
   });
 
+  it("starts a WhatsApp chat with an encoded message", () => {
+    const url = new URL(whatsappUrl("Hola, ¿cotizan clósets & cocinas?"));
+    expect(url.origin + url.pathname).toBe(`https://wa.me/${site.whatsapp}`);
+    expect(url.searchParams.get("text")).toBe(
+      "Hola, ¿cotizan clósets & cocinas?",
+    );
+    expect(whatsappUrl("")).toBe(`https://wa.me/${site.whatsapp}`);
+  });
+
+  it("names the service in each card's WhatsApp message and link", () => {
+    expect(es.services.whatsappMessage("Pintura y acabados")).toBe(
+      "Hola, me interesa cotizar un trabajo de pintura y acabados.",
+    );
+    // The accessible name keeps the visible text, so voice control finds it.
+    expect(es.services.whatsappLabel("Pintura y acabados")).toContain(
+      es.services.whatsappCta,
+    );
+  });
+
+  it("links the email only when there is one", () => {
+    expect(emailUrl(null)).toBeNull();
+    expect(emailUrl("hola@example.com")).toBe("mailto:hola@example.com");
+    expect(emailUrl()).toBe(site.email ? `mailto:${site.email}` : null);
+  });
+
   it("puts the experience in the hero and the first reason", () => {
     expect(es.hero.subtitle(25)).toContain("Más de 25 años");
     expect(es.about.experienceTitle(25)).toBe("25+ años de oficio");
@@ -132,7 +164,11 @@ describe("components take their text from the copy", () => {
     // Text between tags, once the {expressions} are gone.
     const texts = [
       ...template.replace(/\{[^{}]*\}/g, "").matchAll(/>([^<>]*)</g),
-    ].map((match) => match[1].replace(/&[a-z]+;/g, "").trim());
+    ]
+      .map((match) => match[1].replace(/&[a-z]+;/g, "").trim())
+      // The head of an expression that renders markup, such as `{email && (`: the markup
+      // inside it is still read as its own texts.
+      .map((text) => text.replace(/^\{\s*!?[\w.]+\s*(?:&&|\?)\s*\($/, ""));
     // A string written as an expression child, such as {"Hola"}.
     const literals = [
       ...template.matchAll(/(?<!=)\{\s*(["'`])([^"'`]*)\1\s*\}/g),
@@ -152,6 +188,11 @@ describe("copy style", () => {
     ["es.hero.subtitle(25)", es.hero.subtitle(25)],
     ["es.about.experienceTitle(25)", es.about.experienceTitle(25)],
     ["es.footer.socialLabel()", es.footer.socialLabel("Facebook")],
+    ["es.services.whatsappLabel()", es.services.whatsappLabel("Reparación")],
+    [
+      "es.services.whatsappMessage()",
+      es.services.whatsappMessage("Reparación"),
+    ],
   ];
 
   it("finds the copy to check", () => {

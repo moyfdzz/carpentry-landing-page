@@ -1,7 +1,10 @@
 ---
 import { site } from "@config/site.js";
-import { es } from "@copy/es.js";
+import { emailUrl, es, phoneUrl } from "@copy/es.js";
 import Button from "@components/Button.astro";
+
+// Null until the domain and its email exist (CLB-25): the link stays hidden until then.
+const mailto = emailUrl();
 
 // The link of the page you are on is the highlighted one; on any other page none is.
 // The build writes contacto.html, so the path can end in .html or in a slash.
@@ -53,14 +56,33 @@ const onContact = path === "/contacto";
             {es.nav.contact}
           </a>
         </li>
+        <!-- Call and write from the phone menu; wide screens show the phone next to the button. -->
+        <li class="nav__contact">
+          <a href={phoneUrl()} class="nav__contact-link">
+            <i class="fas fa-phone" aria-hidden="true"></i>
+            {site.phone}
+          </a>
+          {mailto && (
+            <a href={mailto} class="nav__contact-link">
+              <i class="fas fa-envelope" aria-hidden="true" />
+              {site.email}
+            </a>
+          )}
+        </li>
         <div class="button header__button--close-menu">
           <i class="fas fa-times close-menu"></i>
         </div>
       </ul>
     </nav>
-    <Button href="/contacto" class="header__button">
-      {es.nav.cta}
-    </Button>
+    <div class="header__actions">
+      <a href={phoneUrl()} class="header__phone">
+        <i class="fas fa-phone" aria-hidden="true"></i>
+        {site.phone}
+      </a>
+      <Button href="/contacto" class="header__button">
+        {es.nav.cta}
+      </Button>
+    </div>
     <div class="button header__button--show-menu">
       <i class="fas fa-bars show-menu"></i>
     </div>

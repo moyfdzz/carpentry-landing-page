@@ -1,8 +1,9 @@
 ---
 // One service of the catalog as a list item: image, name, summary, what it includes and a
-// quote link. Its texts come from the copy through src/data/services.js; its styles live with
-// the services section in index.css.
-import { es } from "@copy/es.js";
+// quote link to the contact page and one to WhatsApp with a message that names the service. Its
+// texts come from the copy through src/data/services.js; its styles live with the services
+// section in index.css.
+import { es, whatsappUrl } from "@copy/es.js";
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import Button from "@components/Button.astro";
@@ -46,12 +47,21 @@ if (!image) throw new Error(`Missing service image: ${service.image}`);
       ))}
     </ul>
   </div>
-  <Button
-    href="/contacto"
-    variant="secondary"
-    class="service-card__cta"
-    aria-label={copy.quoteLabel(service.name)}
-  >
-    {copy.quoteCta}
-  </Button>
+  <div class="service-card__actions">
+    <Button
+      href="/contacto"
+      variant="secondary"
+      aria-label={copy.quoteLabel(service.name)}
+    >
+      {copy.quoteCta}
+    </Button>
+    <Button
+      href={whatsappUrl(copy.whatsappMessage(service.name))}
+      target="_blank"
+      variant="secondary"
+      aria-label={copy.whatsappLabel(service.name)}
+    >
+      {copy.whatsappCta}
+    </Button>
+  </div>
 </Card>

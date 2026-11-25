@@ -1,9 +1,17 @@
 ---
 import { site } from "@config/site.js";
-import { es, hoursSentence, phoneUrl, whatsappUrl } from "@copy/es.js";
+import {
+  emailUrl,
+  es,
+  hoursSentence,
+  phoneUrl,
+  whatsappUrl,
+} from "@copy/es.js";
 import { currentYear } from "@utils/experience.js";
 
 const copy = es.footer;
+// Null until the domain and its email exist (CLB-25): the link stays hidden until then.
+const mailto = emailUrl();
 ---
 
 <!-- Footer -->
@@ -26,6 +34,11 @@ const copy = es.footer;
             {copy.whatsapp}
           </a>
         </p>
+        {mailto && (
+          <p>
+            <a href={mailto}>{site.email}</a>
+          </p>
+        )}
         <p>{hoursSentence()}</p>
       </div>
     </div>
