@@ -423,9 +423,10 @@ export const es = {
         whatsapp: "WhatsApp",
         phone: "Llamada",
       },
-      // The simplified privacy notice the law asks for next to a form on the web (LFPDPPP,
-      // article 16, II): who is responsible, what data, what for, how to limit it, and a link.
-      privacyNotice: `${responsible}, de ${site.name}, con domicilio en ${addressLine()}, usa tu nombre, tus datos de contacto, el servicio que eliges y tu mensaje solo para responderte, cotizarte y acordar el trabajo contigo. No pedimos datos sensibles ni enviamos publicidad. Para limitar el uso de tus datos o ejercer tus derechos ARCO, escríbenos por WhatsApp o llámanos.`,
+      // One line and a link, as most sites do (owner's choice): the name and the address of the
+      // responsible person are only on the full notice.
+      privacyNotice:
+        "Usamos tus datos solo para responderte y cotizar tu proyecto; no los vendemos ni te enviamos publicidad.",
       privacyLink: "Lee el aviso de privacidad completo",
       privacyLinkNewTab: "(se abre en otra pestaña)",
       consent:

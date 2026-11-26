@@ -336,7 +336,8 @@ export default function ContactForm({
         {error("message")}
       </div>
 
-      {/* The simplified privacy notice, then the consent the form cannot be sent without. */}
+      {/* A line about the data with a link to the privacy notice, then the consent the form
+          cannot be sent without. */}
       <div className="cf__privacy">
         <p className="cf__note">
           {copy.privacyNotice}{" "}

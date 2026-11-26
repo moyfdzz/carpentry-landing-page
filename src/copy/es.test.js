@@ -162,12 +162,11 @@ describe("copy built from the site config", () => {
     ]) {
       expect(text).toContain(words);
     }
-    // Article 16, II: the notice next to the form names who, what data, what for and how to
-    // limit it.
+    // Next to the form: one line and a link; the name and address stay on the full notice.
     const short = es.contact.form.privacyNotice;
-    expect(short).toContain(site.privacy.responsible);
     expect(short).toContain("solo para responderte");
-    expect(short).toContain("ejercer tus derechos ARCO");
+    expect(short).not.toContain(site.privacy.responsible);
+    expect(short).not.toContain(site.privacy.address?.street ?? "—");
   });
 
   it("puts the experience in the hero and the first reason", () => {
