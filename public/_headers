@@ -4,7 +4,7 @@
 # carry, plus the fetch rules that do not touch scripts or styles, so tags before the <meta> and
 # responses without it are covered too (no default-src or script-src here: without Astro's hashes
 # they would block its inline scripts). Browsers apply both policies. HSTS has no
-# includeSubDomains or preload until the domain is decided (CLB-25). See docs/adr/004.
+# includeSubDomains or preload: the owner kept it that way at launch (CLB-25). See docs/adr/004.
 /*
   Content-Security-Policy: frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; img-src 'self'; font-src 'self'; manifest-src 'self'; connect-src 'self' https://api.web3forms.com
   Strict-Transport-Security: max-age=31536000

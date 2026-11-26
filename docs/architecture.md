@@ -1,6 +1,6 @@
 # Architecture
 
-How the site is built and how a change reaches production. Decisions and their reasons are in [adr/](adr/README.md). Status: the site is built and tested with the flow below; the Cloudflare deployment (CLB-7) and the launch on the custom domain (CLB-25) are still pending, and production is the old Vercel project until then.
+How the site is built and how a change reaches production. Decisions and their reasons are in [adr/](adr/README.md). Status: the site is live at `https://www.carpinterialagosdelbosque.com` on Cloudflare Workers (CLB-7, CLB-25); the old Vercel project stays up until the owner shuts it down.
 
 ## The site
 
@@ -12,17 +12,20 @@ flowchart LR
   CF -->|301 redirects from _redirects| V
   V -->|contact form POST| W3F[Web3Forms]
   W3F -->|email| O[Owner's inbox]
+  V -.->|mail to contacto@| ER[Cloudflare Email Routing]
+  ER -->|forwards| O
 ```
 
 - Pages: `/` (home), `/contacto`, `/aviso-de-privacidad` (the privacy notice) and `/servicios/<slug>`, one per service of `src/data/services.js` (`src/pages/servicios/[slug].astro`), linked from the name on each service card. `/index.html` and `/contact.html` redirect with a 301.
+- The domain without `www` and plain `http` answer with 301s to the `https://www.` address, and `contacto@` forwards to the owner's inbox; both are dashboard settings ([deploy.md](deploy.md)).
 - `build.format: "file"` emits `contacto.html`, which Cloudflare serves at `/contacto` without a trailing-slash redirect.
 - `@astrojs/cloudflare` turns the Astro `redirects` into a `_redirects` file and adds immutable cache headers for `/_astro/*`.
-- Security headers: Astro's `security.csp` writes a Content Security Policy `<meta>` tag on every page (only the site itself, plus `https://api.web3forms.com` for the contact form, with hashes for Astro's inline scripts and styles and no `'unsafe-inline'`). The Cloudflare adapter cannot send those hashes as a header, so `public/_headers` sends the rest for every response ([ADR-004](adr/004-content-security-policy.md)): a CSP with `frame-ancestors 'none'` and the fetch rules that do not touch scripts, HSTS (no `includeSubDomains` or `preload` until the domain, CLB-25), `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy` and `Permissions-Policy`. Browsers enforce both policies.
+- Security headers: Astro's `security.csp` writes a Content Security Policy `<meta>` tag on every page (only the site itself, plus `https://api.web3forms.com` for the contact form, with hashes for Astro's inline scripts and styles and no `'unsafe-inline'`). The Cloudflare adapter cannot send those hashes as a header, so `public/_headers` sends the rest for every response ([ADR-004](adr/004-content-security-policy.md)): a CSP with `frame-ancestors 'none'` and the fetch rules that do not touch scripts, HSTS (no `includeSubDomains` or `preload`, owner, CLB-25), `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy` and `Permissions-Policy`. Browsers enforce both policies.
 - Images live in `src/assets/images/ai` and go through `<Image>` of `astro:assets`: at build time sharp makes WebP copies at several widths in `/_astro/`, so they get the immutable cache headers. The home hero is a `<picture>` (16:9 from 768 px, 4:5 below) loaded eagerly with `fetchpriority="high"`, as is the image of each service page; the rest load lazily.
 - `public/` keeps only what needs a fixed URL: the favicon (`favicon.svg`, `favicon-32.png`), the phone icons (`apple-touch-icon.png`, `icon-192.png`, `icon-512.png`), all made from the logo symbol by `docs/brand/build_favicons.mjs`, and `og-image.jpg` (the 1200×630 share image). `site.webmanifest` is an endpoint (`src/utils/manifest.js`) built from the site config and the color tokens.
 - Icons are inline SVGs imported as Astro components: interface icons from Lucide (`lucide-static`, ISC) and brand logos (Facebook, Instagram, WhatsApp) from `simple-icons` (CC0). No icon font, no CDN and no `astro-icon` ([ADR-003](adr/003-inline-svg-icons.md)). Interface icons take the class `icon` (1em, the color of the text); the footer social logos keep their networks' own colors.
-- Search and sharing: each page passes its title and description (from `es.seo`) and its structured data to `BaseLayout`, whose `Seo` component writes the canonical link, Open Graph, Twitter and JSON-LD (`HomeAndConstructionBusiness` and `FAQPage` on the home page, `BreadcrumbList` on `/contacto` and the privacy notice, `Service` and `BreadcrumbList` on the service pages, built in `src/utils/seo.js` from the site config). Addresses come from `site.url`, so the launch on the domain (CLB-25) changes them in one place.
-- `@astrojs/sitemap` writes `sitemap-index.xml`; `robots.txt` and `/.well-known/security.txt` are endpoints rendered at build time (`src/utils/robots.js`, `src/utils/security.js`). robots.txt blocks AI training crawlers but not search or AI answer crawlers; security.txt points to the contact page until there is an email, and every build renews its expiry date.
+- Search and sharing: each page passes its title and description (from `es.seo`) and its structured data to `BaseLayout`, whose `Seo` component writes the canonical link, Open Graph, Twitter and JSON-LD (`HomeAndConstructionBusiness` and `FAQPage` on the home page, `BreadcrumbList` on `/contacto` and the privacy notice, `Service` and `BreadcrumbList` on the service pages, built in `src/utils/seo.js` from the site config). Addresses come from `site.url`, the one place that names the domain.
+- `@astrojs/sitemap` writes `sitemap-index.xml`; `robots.txt` and `/.well-known/security.txt` are endpoints rendered at build time (`src/utils/robots.js`, `src/utils/security.js`). robots.txt blocks AI training crawlers but not search or AI answer crawlers; security.txt points to the site email (or to the contact page if there were none), and every build renews its expiry date.
 
 ## How a change reaches production
 

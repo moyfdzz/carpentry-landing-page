@@ -139,15 +139,15 @@ describe("structured data of the business", () => {
   });
 
   it("adds the email only when there is one", () => {
-    expect(business).not.toHaveProperty("email");
-    const withEmail = buildBusiness({
-      site: { ...site, email: "hola@example.com" },
+    expect(business.email).toBe(site.email);
+    const without = buildBusiness({
+      site: { ...site, email: null },
       services,
       description: "",
       catalogName: "",
       image: "/og-image.jpg",
     });
-    expect(withEmail.email).toBe("hola@example.com");
+    expect(without).not.toHaveProperty("email");
   });
 });
 

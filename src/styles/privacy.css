@@ -63,3 +63,14 @@
 .privacy__section a:hover {
   color: var(--color-primary-hover);
 }
+
+/* The long email of the domain must fit a 320 px screen. */
+.privacy__contacts a {
+  overflow-wrap: anywhere;
+}
+
+@media screen and (max-width: 479px) {
+  .privacy__section .privacy__contacts a {
+    font-size: var(--text-sm);
+  }
+}

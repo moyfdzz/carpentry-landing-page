@@ -10,7 +10,7 @@ import X from "lucide-static/icons/x.svg";
 // no extra font (the italic of Fraunces alone would add 45 KB to every page).
 import logoUrl from "@assets/brand/logo-horizontal.svg?url";
 
-// Null until the domain and its email exist (CLB-25): the link stays hidden until then.
+// Hidden if the site config has no email.
 const mailto = emailUrl();
 
 // The link of the page you are on is the highlighted one; on any other page none is.
@@ -94,7 +94,7 @@ const onContact = path === "/contacto";
             {mailto && (
               <a href={mailto} class="nav__contact-link">
                 <Mail class="icon" aria-hidden="true" />
-                {site.email}
+                {es.nav.email}
               </a>
             )}
           </li>

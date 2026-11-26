@@ -40,6 +40,9 @@ if (mailto && site.email) {
 }
 if (addressLine()) contacts.push({ label: copy.contacts.mail, links: [] });
 
+// Splits the text of a link so a long email may break after its @.
+const breakable = (text: string) => text.split(/(?<=@)/);
+
 // Each block becomes lists of zero or one item, so the markup only maps and needs no conditions.
 const sections = copy.sections.map((section) => ({
   title: section.title,
@@ -84,7 +87,12 @@ const sections = copy.sections.map((section) => ({
                         target={link.external ? "_blank" : undefined}
                         rel={link.external ? "noopener noreferrer" : undefined}
                       >
-                        {link.text}
+                        {breakable(link.text).map((part) => (
+                          <Fragment>
+                            {part}
+                            <wbr />
+                          </Fragment>
+                        ))}
                       </a>
                     ))}
                   </li>

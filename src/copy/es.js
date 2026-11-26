@@ -150,6 +150,8 @@ export const es = {
     faq: "Preguntas",
     contact: "Contacto",
     cta: "Contáctanos",
+    // The link of the phone menu: the address itself is too long for it (it is in the footer).
+    email: "Enviar correo",
     // Read or shown to people who use a keyboard or a screen reader.
     skip: "Saltar al contenido",
     menu: "Menú",
@@ -507,7 +509,7 @@ export const es = {
           "Usamos solo los datos que tú nos das:",
           [
             "Si nos escribes por el formulario de este sitio: tu nombre, tu correo electrónico o tu teléfono (según cómo prefieras que te contactemos), el servicio que te interesa, tu mensaje y el medio de contacto que elegiste.",
-            "Si nos escribes por WhatsApp o en redes sociales, o si nos llamas: tu nombre, tu número de teléfono o tu perfil, y lo que nos cuentes sobre tu proyecto.",
+            "Si nos escribes por correo, WhatsApp o en redes sociales, o si nos llamas: tu nombre, tu correo, tu número de teléfono o tu perfil, y lo que nos cuentes sobre tu proyecto.",
             "Si nos contratas: el domicilio donde haremos la visita, la medición, la entrega o la instalación, y las fotos o medidas de tu espacio o de tu mueble que decidas compartirnos.",
           ],
           "No pedimos datos personales sensibles, como los de salud, religión, origen étnico u opiniones políticas, ni datos financieros o patrimoniales. Por favor no los incluyas en tu mensaje.",
@@ -541,7 +543,7 @@ export const es = {
           "Para funcionar usamos proveedores que tratan tus datos solo por nuestra cuenta, siguiendo nuestras instrucciones y sin usarlos para fines propios:",
           [
             "Web3Forms, que recibe el formulario y nos lo envía por correo electrónico.",
-            "Cloudflare, que aloja y protege este sitio.",
+            "Cloudflare, que aloja y protege este sitio, y nos reenvía los correos que mandas a la dirección de nuestro dominio.",
             "El servicio de correo electrónico donde recibimos tus mensajes.",
           ],
           "Algunos de estos proveedores guardan la información en servidores fuera de México.",

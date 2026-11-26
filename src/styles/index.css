@@ -267,6 +267,13 @@ html:has(.nav__panel--open) {
   text-decoration: underline;
 }
 
+/* The narrowest phones: each contact stays on one line. */
+@media screen and (max-width: 359px) {
+  .nav__contact-link {
+    font-size: var(--text-base);
+  }
+}
+
 @media screen and (min-width: 1024px) {
   .nav__contact {
     display: none;
@@ -839,17 +846,25 @@ html:has(.nav__panel--open) {
   gap: 3rem;
 }
 
+/* The contact details hold the long email: they take a whole row until the screen is wide
+   enough to give them a double column. */
 @media screen and (min-width: 768px) {
   .footer__container {
-    grid-template-columns: repeat(4, 1fr);
-    grid-template-rows: repeat(2, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .footer__contacts {
+    grid-column: 1 / -1;
   }
 }
 
-@media screen and (min-width: 1024px) {
+@media screen and (min-width: 1280px) {
   .footer__container {
-    grid-template-columns: repeat(5, 1fr);
-    grid-template-rows: unset;
+    grid-template-columns: minmax(0, 2.4fr) repeat(4, minmax(0, 1fr));
+  }
+
+  .footer__contacts {
+    grid-column: auto;
   }
 }
 
@@ -886,6 +901,19 @@ html:has(.nav__panel--open) {
 
 .footer__contacts div p a:hover {
   color: var(--color-on-ink-muted);
+}
+
+/* It breaks after the @ when it has to, and anywhere only if that is still too long. */
+.footer__email {
+  padding-block: var(--space-2);
+  overflow-wrap: anywhere;
+}
+
+/* The narrowest phones: small enough for the domain to fit in one line. */
+@media screen and (max-width: 479px) {
+  .footer__contacts div p .footer__email {
+    font-size: var(--text-xs);
+  }
 }
 
 .footer__links h2,

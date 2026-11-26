@@ -44,7 +44,7 @@
  * @property {string} url Public address of the site, without a trailing slash.
  * @property {string} phone Phone number as shown to visitors.
  * @property {string} whatsapp WhatsApp number in international format, digits only.
- * @property {string | null} email Contact email, or null until the domain exists.
+ * @property {string | null} email Contact email, or null to hide it.
  * @property {string} city City where the workshop is.
  * @property {string} region State.
  * @property {string} country Country.
@@ -73,13 +73,13 @@ export const site = {
   name: "Carpintería Lagos del Bosque",
   // The label under the icon when the site is added to a phone's home screen.
   shortName: "Lagos del Bosque",
-  // Changed to the custom domain at launch (CLB-25).
-  url: "https://carpentry-landing-page.moyfdzz.workers.dev",
+  // The main address, with www: the domain without it redirects here (docs/deploy.md).
+  url: "https://www.carpinterialagosdelbosque.com",
 
   phone: "+52 81 8162 1059",
   whatsapp: "528181621059",
-  // Pending until the domain is bought: it will be like contact@<domain> (CLB-25).
-  email: null,
+  // Cloudflare Email Routing forwards it to the owner's inbox: it only receives.
+  email: "contacto@carpinterialagosdelbosque.com",
 
   city: "Monterrey",
   region: "Nuevo León",
@@ -146,6 +146,6 @@ export const site = {
       municipality: "Monterrey",
       state: "Nuevo León",
     },
-    updated: "2026-11-25",
+    updated: "2026-11-26",
   },
 };
