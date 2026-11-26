@@ -63,7 +63,7 @@ Structure: `public/`, `src/{assets, pages, views, layouts, components, islands, 
 
 ## Ticket index
 
-Status as of 2026-11-25. Keep this table up to date in each PR.
+Status as of 2026-11-26. Keep this table up to date in each PR.
 
 | Ticket | Title                                                    | Milestone             | Status    |
 | ------ | -------------------------------------------------------- | --------------------- | --------- |
@@ -92,8 +92,8 @@ Status as of 2026-11-25. Keep this table up to date in each PR.
 | CLB-20 | Real work gallery and testimonials (optional)            | M3 · Features         | Todo      |
 | CLB-21 | Privacy notice                                           | M3 · Features         | Done      |
 | CLB-22 | Security headers                                         | M3 · Features         | Done      |
-| CLB-23 | Accessibility and responsive QA                          | M4 · QA & Launch      | In review |
-| CLB-24 | Lighthouse CI with budgets                               | M4 · QA & Launch      | Todo      |
+| CLB-23 | Accessibility and responsive QA                          | M4 · QA & Launch      | Done      |
+| CLB-24 | Lighthouse CI with budgets                               | M4 · QA & Launch      | In review |
 | CLB-25 | Launch on the custom domain                              | M4 · QA & Launch      | Todo      |
 | CLB-26 | CHANGELOG 2.0.0                                          | M4 · QA & Launch      | Todo      |
 | CLB-30 | Owner checks in production (pinned)                      | M4 · QA & Launch      | Todo      |

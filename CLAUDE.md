@@ -4,24 +4,25 @@ Landing page of a carpentry workshop in Monterrey, Nuevo León (Mexico): custom 
 
 ## Stack
 
-Astro 7 (static, prerendered) with one React 19 island (the contact form, from CLB-15), JavaScript with JSDoc and `checkJs`, plain CSS with design tokens (no Tailwind), deployed on Cloudflare Workers through `@astrojs/cloudflare`, with `@astrojs/sitemap` for the sitemap. Vitest, Playwright with axe, ESLint 9, Prettier, Husky, commitlint, GitHub Actions. Do not propose replacing these.
+Astro 7 (static, prerendered) with one React 19 island (the contact form, from CLB-15), JavaScript with JSDoc and `checkJs`, plain CSS with design tokens (no Tailwind), deployed on Cloudflare Workers through `@astrojs/cloudflare`, with `@astrojs/sitemap` for the sitemap. Vitest, Playwright with axe, Lighthouse CI, ESLint 9, Prettier, Husky, commitlint, GitHub Actions. Do not propose replacing these.
 
 - The site is Spanish only. Every visible text lives in `src/copy/es.js` (business facts stay in `src/config/site.js`); a second language would be a sibling file with the same shape.
 - Node 22.23.4 or newer (`engines`, `.nvmrc`).
 
 ## Commands
 
-| Command                           | What it does                                                       |
-| --------------------------------- | ------------------------------------------------------------------ |
-| `npm run dev`                     | Dev server at http://localhost:4321                                |
-| `npm run build`                   | Static build to `dist/` (client files in `dist/client`)            |
-| `npm run preview`                 | Serves the build with the Workers runtime                          |
-| `npm run lint` / `lint:fix`       | ESLint                                                             |
-| `npm run format` / `format:check` | Prettier (write / check)                                           |
-| `npm run check`                   | `astro check`: types of `.astro` files and JSDoc                   |
-| `npm test`                        | Vitest unit tests (jsdom)                                          |
-| `npm run test:e2e`                | Playwright on desktop and Pixel 7, with axe, against a fresh build |
-| `/run-checks`                     | Slash command that runs all of the above and reports               |
+| Command                           | What it does                                                                |
+| --------------------------------- | --------------------------------------------------------------------------- |
+| `npm run dev`                     | Dev server at http://localhost:4321                                         |
+| `npm run build`                   | Static build to `dist/` (client files in `dist/client`)                     |
+| `npm run preview`                 | Serves the build with the Workers runtime                                   |
+| `npm run lint` / `lint:fix`       | ESLint                                                                      |
+| `npm run format` / `format:check` | Prettier (write / check)                                                    |
+| `npm run check`                   | `astro check`: types of `.astro` files and JSDoc                            |
+| `npm test`                        | Vitest unit tests (jsdom)                                                   |
+| `npm run test:e2e`                | Playwright on desktop and Pixel 7, with axe, against a fresh build          |
+| `/run-checks`                     | Slash command that runs all of the above and reports                        |
+| `npm run test:lighthouse`         | Lighthouse CI budgets on the last build (`lighthouserc.json`); needs Chrome |
 
 ## Folder map
 
@@ -38,6 +39,7 @@ Astro 7 (static, prerendered) with one React 19 island (the contact form, from C
 - `src/assets/brand/`: the logo (pine and lake, CLB-27) in six SVG versions, made by `docs/brand/build_logo.py`; `docs/brand.md` says which one to use where. The header and footer show it as an image, because its name is drawn as outlines and needs no extra font
 - `public/`: static files served as they are (favicon and phone icons made by `docs/brand/build_favicons.mjs`, `og-image.jpg`); `site.webmanifest` is an endpoint in `src/pages`
 - `tests/e2e`: Playwright tests. Unit tests sit next to the code as `*.test.js` or `*.test.jsx`
+- `scripts/serve-dist.mjs`: serves `dist/client` with gzip on port 4322 for Lighthouse CI; the pages measured and the budgets are in `lighthouserc.json` (CLB-24)
 - `astro.config.mjs`: redirects (`/index.html`, `/contact.html`), `build.format: "file"`, the Cloudflare adapter (off under Vitest)
 - `docs/`: [refactor-plan.md](docs/refactor-plan.md) (plan, owner decisions, ticket index), [agent-notes.md](docs/agent-notes.md), [architecture.md](docs/architecture.md) and `docs/adr/` (one record per major decision)
 - `.claude/`: `settings.json` (no attribution, the format hook, `ask` for `git restore`), `commands/` (`/start-ticket`, `/run-checks`, `/handoff`), `hooks/format.mjs`

@@ -54,7 +54,7 @@ export default [
 
   // Unit tests may read project files (tokens, styles) with Node.
   {
-    files: ["src/**/*.test.{js,jsx}"],
+    files: ["src/**/*.test.{js,jsx}", "scripts/**/*.test.js"],
     languageOptions: {
       globals: { ...globals.node },
     },
