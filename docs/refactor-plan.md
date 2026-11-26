@@ -49,7 +49,7 @@ Structure: `public/`, `src/{assets, pages, views, layouts, components, islands, 
 - **Commits and PR titles:** Conventional Commits with the ticket as scope, for example `feat(CLB-14): add services catalog`. The PR template has `Ticket: CLB-N`.
 - **Merge:** squash, done by the owner only. One ticket, one PR, one session; big tickets get a plan first.
 - **Status:** In Progress when starting, In Review when the PR opens, Done after merge.
-- **Agent workflow (from SagaShelf):** `docs/agent-notes.md`, `/handoff` + `CLAUDE.local.md`, `/start-ticket`, `/run-checks`, `/code-review` on code PRs, a format hook, security workflow (gitleaks, CodeQL, dependency review), SHA-pinned Actions, PR template with "Not run, and why".
+- **Agent workflow (from SagaShelf):** `docs/agent-notes.md`, `/handoff` with the state in a Claude Code memory note (`CLAUDE.local.md` until CLB-33; owner, 2026-11-26), `/start-ticket`, `/run-checks`, `/code-review` on code PRs, a format hook, security workflow (gitleaks, CodeQL, dependency review), SHA-pinned Actions, PR template with "Not run, and why".
 - **CI:** quality checks (lint, format, check, test, build), e2e, Lighthouse on PRs, PR title (commitlint).
 - **Hosting caveat:** GitHub does not enforce rulesets on private repos of the Free plan. Making the code repo public (after rotating the Web3Forms key) is recommended; the decision is the owner's and lives in CLB-5.
 
@@ -88,7 +88,7 @@ Status as of 2026-11-26. Keep this table up to date in each PR.
 | CLB-16 | WhatsApp button and contact links                        | M3 · Features         | Done      |
 | CLB-17 | Accessible FAQ                                           | M3 · Features         | Done      |
 | CLB-18 | SEO: meta, structured data, sitemap and robots           | M3 · Features         | Done      |
-| CLB-19 | Service pages (optional)                                 | M3 · Features         | In review |
+| CLB-19 | Service pages (optional)                                 | M3 · Features         | Done      |
 | CLB-20 | Real work gallery and testimonials (optional)            | M3 · Features         | Todo      |
 | CLB-21 | Privacy notice                                           | M3 · Features         | Done      |
 | CLB-22 | Security headers                                         | M3 · Features         | Done      |
@@ -99,6 +99,7 @@ Status as of 2026-11-26. Keep this table up to date in each PR.
 | CLB-30 | Owner checks in production (pinned)                      | M4 · QA & Launch      | Todo      |
 | CLB-31 | Dependabot ignore rules for plan majors                  | M1 · Foundation       | Done      |
 | CLB-32 | Dependabot alerts: remove simple-parallax-js             | M3 · Features         | Done      |
+| CLB-33 | Keep the state of the day in the memory note             | M1 · Foundation       | In review |
 
 ## Order and dependencies
 
