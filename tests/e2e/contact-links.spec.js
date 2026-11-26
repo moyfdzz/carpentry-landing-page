@@ -102,6 +102,10 @@ test.describe("WhatsApp button and contact links", () => {
     const phone = menu.getByRole("link", { name: "+52 81 8162 1059" });
     await phone.scrollIntoViewIfNeeded();
     await expect(phone).toBeInViewport();
+    // The email is the last item of the menu.
+    const email = menu.getByRole("link", { name: "Enviar correo" });
+    await email.scrollIntoViewIfNeeded();
+    await expect(email).toBeInViewport();
   });
 
   test("both WhatsApp links with the same name open the same chat", async ({

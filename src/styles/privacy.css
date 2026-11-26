@@ -69,8 +69,9 @@
   overflow-wrap: anywhere;
 }
 
-@media screen and (max-width: 479px) {
-  .privacy__section .privacy__contacts a {
+/* The narrowest phones: small enough for the domain to fit in one line. */
+@media screen and (max-width: 359px) {
+  .privacy__section .privacy__contacts a[href^="mailto:"] {
     font-size: var(--text-sm);
   }
 }

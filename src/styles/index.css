@@ -910,7 +910,7 @@ html:has(.nav__panel--open) {
 }
 
 /* The narrowest phones: small enough for the domain to fit in one line. */
-@media screen and (max-width: 479px) {
+@media screen and (max-width: 359px) {
   .footer__contacts div p .footer__email {
     font-size: var(--text-xs);
   }
