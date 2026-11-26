@@ -4,7 +4,7 @@ How the site is built and how a change reaches production. Decisions and their r
 
 ## The site
 
-A static site: Astro renders every page to HTML at build time, so there is no server code and no database. The only code that runs in the browser is a small script (menu, carousel, accordion, scroll effects) and, from CLB-15, one React island for the contact form, which sends the message directly to Web3Forms from the visitor's browser.
+A static site: Astro renders every page to HTML at build time, so there is no server code and no database. The only code that runs in the browser is a small script (menu, carousel, accordion, scroll effects) and, from CLB-15, one React island for the contact form (`src/islands/ContactForm.jsx`, loaded with `client:load`), which validates in the browser (`src/utils/contactValidation.js`) and sends the message as JSON to Web3Forms with `fetch`, so the visitor never leaves the site. The public access key comes from `PUBLIC_WEB3FORMS_ACCESS_KEY` at build time; without it the form offers WhatsApp instead. `/contacto?servicio=<slug>` picks a service in the form; the quote links of the service cards use it.
 
 ```mermaid
 flowchart LR

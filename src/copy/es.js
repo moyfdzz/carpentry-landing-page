@@ -1,4 +1,8 @@
 import { site } from "@config/site.js";
+import {
+  MESSAGE_MAX_LENGTH,
+  NAME_MAX_LENGTH,
+} from "@utils/contactValidation.js";
 
 /**
  * Joins words the way Spanish lists them: "a", "a y b", "a, b y c".
@@ -355,17 +359,45 @@ export const es = {
     intro:
       "Cuéntanos qué tienes en mente y te respondemos con una cotización sin compromiso. Si prefieres,",
     whatsappLink: "escríbenos por WhatsApp.",
-    name: "Nombre",
-    email: "Correo electrónico",
-    phone: "Teléfono (opcional)",
-    message: "¿Qué tienes en mente?",
-    method: "¿Cómo prefieres que te contactemos?",
-    methods: {
+    // Plain strings only: the form is a React island and gets this object as a prop.
+    form: {
+      name: "Nombre",
       email: "Correo electrónico",
-      whatsapp: "WhatsApp",
-      phone: "Llamada",
+      phone: "Teléfono (opcional)",
+      phoneRequired: "Teléfono",
+      phoneHint: "10 dígitos; puedes incluir +52.",
+      service: "¿Qué servicio te interesa? (opcional)",
+      servicePlaceholder: "Todavía no lo sé",
+      message: "¿Qué tienes en mente?",
+      method: "¿Cómo prefieres que te contactemos?",
+      methods: {
+        email: "Correo electrónico",
+        whatsapp: "WhatsApp",
+        phone: "Llamada",
+      },
+      privacyNote: "Solo usamos tus datos para responderte.",
+      submit: "Enviar",
+      sending: "Enviando…",
+      errors: {
+        nameRequired: "Escribe tu nombre.",
+        nameTooLong: `Tu nombre puede tener hasta ${NAME_MAX_LENGTH} caracteres.`,
+        emailRequired: "Escribe tu correo para poder responderte.",
+        emailInvalid: "Revisa tu correo; debe verse como nombre@ejemplo.com.",
+        phoneRequired: "Escribe tu teléfono para poder llamarte o escribirte.",
+        phoneInvalid:
+          "Revisa tu teléfono; debe tener 10 dígitos, con o sin +52.",
+        messageTooLong: `Tu mensaje puede tener hasta ${MESSAGE_MAX_LENGTH} caracteres.`,
+      },
+      successTitle: "¡Mensaje enviado!",
+      successMessage:
+        "Gracias por escribirnos. Te respondemos pronto por el medio que elegiste.",
+      close: "Cerrar",
+      failure: "No pudimos enviar tu mensaje. Inténtalo de nuevo o",
+      unavailable: "El formulario no está disponible por ahora; mientras,",
+      noscript: "Para usar el formulario activa JavaScript, o",
+      whatsappCta: "escríbenos por WhatsApp.",
+      subject: "Nuevo mensaje desde el sitio",
     },
-    submit: "Enviar",
     imageAlt: "Comedor soleado con una mesa de nogal y sillas de madera",
   },
 };

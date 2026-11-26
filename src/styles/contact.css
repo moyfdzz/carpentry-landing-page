@@ -38,53 +38,6 @@
   }
 }
 
-.contact__content form {
-  display: flex;
-  flex-direction: column;
-  gap: 3.2rem;
-  width: 100%;
-}
-
-.contact__content form input,
-.contact__content form textarea {
-  height: 6rem;
-  border: none;
-  border-bottom: 0.1rem solid var(--color-border);
-  background-color: var(--color-surface-raised);
-  color: var(--color-text);
-  font-size: var(--text-base);
-}
-
-.contact__content form textarea {
-  resize: none;
-}
-
-.contact__content form textarea {
-  height: 16rem;
-}
-
-.contact__content form select {
-  width: 100%;
-  height: 6rem;
-  padding: 10px;
-  font-size: var(--text-base);
-  border: none;
-  border-bottom: 0.1rem solid var(--color-border);
-  background-color: var(--color-surface-raised);
-  color: var(--color-text);
-  transition: all var(--duration-base) var(--ease);
-}
-
-.contact__content form select:focus {
-  border-color: var(--color-primary);
-}
-
-/* The submit button is a Button component. */
-.contact__content form .contact__button {
-  width: 50%;
-  margin: 0 auto;
-}
-
 .contact__img {
   width: 652px;
   height: 765px;
@@ -100,37 +53,270 @@
   }
 }
 
-.form-group {
-  position: relative;
-  margin-bottom: 20px;
-}
-
-.form-group input,
-.form-group textarea {
+/* -------------------- Contact form (React island) -------------------- */
+.cf {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
   width: 100%;
-  padding: 10px;
-  font-size: var(--text-sm);
 }
 
-.form-group label {
+.cf__field {
+  position: relative;
+  width: 100%;
+}
+
+.cf__field input,
+.cf__field textarea,
+.cf__field select {
+  width: 100%;
+  min-height: 6rem;
+  padding: var(--space-5) var(--space-3) var(--space-2);
+  border: none;
+  border-bottom: 0.1rem solid var(--color-border);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  background-color: var(--color-surface-raised);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-base);
+  transition: border-color var(--duration-base) var(--ease);
+}
+
+.cf__field select {
+  padding: var(--space-3);
+  cursor: pointer;
+}
+
+.cf__field textarea {
+  min-height: 16rem;
+  resize: vertical;
+}
+
+.cf__field input:focus,
+.cf__field textarea:focus,
+.cf__field select:focus {
+  border-color: var(--color-primary);
+}
+
+.cf__field [aria-invalid="true"],
+.cf__field [aria-invalid="true"]:focus {
+  border-bottom: 0.2rem solid var(--color-danger);
+  background-color: var(--color-danger-bg);
+}
+
+/* Floating labels: the label sits inside the field and moves up when it has text. */
+.cf__field:not(.cf__field--select) label {
   position: absolute;
-  top: 10px;
-  left: 10px;
-  font-size: var(--text-sm);
+  top: var(--space-4);
+  left: var(--space-3);
   color: var(--color-text-muted);
-  transition: all var(--duration-base) var(--ease);
+  font-size: var(--text-sm);
+  pointer-events: none;
+  transition:
+    top var(--duration-base) var(--ease),
+    font-size var(--duration-base) var(--ease);
 }
 
-.form-group input:focus + label,
-.form-group input:not(:placeholder-shown) + label,
-.form-group textarea:focus + label,
-.form-group textarea:not(:placeholder-shown) + label {
-  top: -10px;
-  font-size: 12px;
+.cf__field input:focus + label,
+.cf__field input:not(:placeholder-shown) + label,
+.cf__field textarea:focus + label,
+.cf__field textarea:not(:placeholder-shown) + label {
+  top: var(--space-1);
+  font-size: var(--text-xs);
   color: var(--color-text);
 }
 
-.error {
-  border: 2px solid var(--color-danger);
+.cf__field--select label {
+  display: block;
+  margin-bottom: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.cf__hint,
+.cf__note {
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.cf__error {
+  margin-top: var(--space-2);
+  color: var(--color-danger);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+/* The spam trap: out of sight for people, still in the form for bots. */
+.cf__trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Looks like the primary Button; that component is Astro and cannot render inside React. */
+.cf__submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  min-width: 50%;
+  min-height: var(--target-size);
+  /* The same sizes as the Button component. */
+  padding: 1rem 2rem;
+  border: 0.1rem solid var(--color-primary);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  box-shadow: var(--shadow-sm);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color var(--duration-base) var(--ease),
+    box-shadow var(--duration-base) var(--ease);
+}
+
+@media screen and (min-width: 768px) {
+  .cf__submit {
+    padding: 2rem 2.5rem;
+  }
+}
+
+.cf__submit:hover:not(:disabled) {
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+  box-shadow: var(--shadow-md);
+}
+
+.cf__submit:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+/* Always in the page, so screen readers already know the live region when a message appears;
+   out of the flow while empty, so it adds no gap under the button. */
+.cf__status:empty {
+  position: absolute;
+}
+
+.cf__message {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
   background-color: var(--color-danger-bg);
+  color: var(--color-danger);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.cf__message a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+
+/* -------------------- Success dialog -------------------- */
+.sd {
+  width: min(42rem, calc(100% - var(--space-6)));
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-raised);
+  color: var(--color-text);
+  box-shadow: var(--shadow-lg);
+}
+
+.sd::backdrop {
+  background-color: var(--color-backdrop);
+}
+
+.sd[open] {
+  animation: sd-pop var(--duration-base) var(--ease);
+}
+
+.sd__body {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  padding: var(--space-7) var(--space-5) var(--space-5);
+  text-align: center;
+}
+
+.sd__icon {
+  display: grid;
+  place-items: center;
+  width: var(--space-8);
+  height: var(--space-8);
+  border-radius: 50%;
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+}
+
+.sd__icon .icon {
+  width: var(--space-6);
+  height: var(--space-6);
+}
+
+.sd__title {
+  font-size: var(--text-xl);
+}
+
+.sd__message {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.sd__close {
+  min-width: 16rem;
+  min-height: var(--target-size);
+  margin-top: var(--space-3);
+  padding: 1rem 2rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sd__close:hover {
+  background-color: var(--color-primary-hover);
+}
+
+/* Phones: a sheet that slides up from the bottom edge. */
+@media screen and (max-width: 640px) {
+  .sd {
+    width: 100%;
+    max-width: none;
+    margin: auto 0 0;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+
+  .sd[open] {
+    animation-name: sd-sheet;
+  }
+
+  .sd__body {
+    padding-bottom: calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@keyframes sd-pop {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-3)) scale(0.97);
+  }
+}
+
+@keyframes sd-sheet {
+  from {
+    transform: translateY(100%);
+  }
 }

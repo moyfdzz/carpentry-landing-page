@@ -43,7 +43,11 @@ test.describe("services catalog", () => {
       const link = card.getByRole("link", {
         name: `Cotizar ${name.toLowerCase()}`,
       });
-      await expect(link).toHaveAttribute("href", "/contacto");
+      // The contact form picks the service from the address (CLB-15).
+      await expect(link).toHaveAttribute(
+        "href",
+        /^\/contacto\?servicio=[a-z-]+$/,
+      );
     }
   });
 

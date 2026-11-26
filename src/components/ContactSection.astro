@@ -1,9 +1,13 @@
 ---
 import { es, whatsappUrl } from "@copy/es.js";
-import Button from "@components/Button.astro";
+import { site } from "@config/site.js";
+import { services } from "@data/services.js";
+import ContactForm from "../islands/ContactForm.jsx";
+import CircleCheck from "lucide-static/icons/circle-check.svg";
 import { Image } from "astro:assets";
 import contactImage from "@assets/images/ai/contacto.webp";
 
+// The form is a React island; the public Web3Forms key is read when the site is built.
 const copy = es.contact;
 ---
 
@@ -20,53 +24,16 @@ const copy = es.contact;
     </div>
 
     <div class="contact__content">
-      <form
-        action="https://api.web3forms.com/submit"
-        method="POST"
-        id="contact-form"
+      <ContactForm
+        client:load
+        copy={copy.form}
+        web3formsKey={import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? ""}
+        siteName={site.name}
+        services={services.map(({ slug, name }) => ({ slug, name }))}
+        whatsappUrl={whatsappUrl()}
       >
-        <!-- Kept as-is for now; CLB-15 moves the key to an env var. -->
-        <input
-          type="hidden"
-          name="access_key"
-          value="c00d84f9-8edb-4a36-8b99-e9c15943178c"
-        />
-        <div class="form-group">
-          <input type="text" name="name" id="name" placeholder=" " required />
-          <label for="name">{copy.name}</label>
-        </div>
-        <div class="form-group">
-          <input
-            type="email"
-            name="email"
-            id="email"
-            placeholder=" "
-            required
-          />
-          <label for="email">{copy.email}</label>
-        </div>
-        <div class="form-group">
-          <input type="tel" name="phone" id="phone" placeholder=" " />
-          <label for="phone">{copy.phone}</label>
-        </div>
-        <div class="form-group">
-          <textarea
-            name="description"
-            id="description"
-            placeholder=" "
-          ></textarea>
-          <label for="description">{copy.message}</label>
-        </div>
-        <label for="contact-method">{copy.method}</label>
-        <select id="contact-method" name="contact-method">
-          <option value="email">{copy.methods.email}</option>
-          <option value="whatsapp">{copy.methods.whatsapp}</option>
-          <option value="phone">{copy.methods.phone}</option>
-        </select>
-        <Button type="submit" class="contact__button">
-          {copy.submit}
-        </Button>
-      </form>
+        <CircleCheck slot="successIcon" class="icon" />
+      </ContactForm>
       <Image
         src={contactImage}
         alt={copy.imageAlt}

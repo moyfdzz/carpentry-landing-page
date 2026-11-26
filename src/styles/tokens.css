@@ -51,6 +51,7 @@
   /* ---- Color: feedback ---- */
   --color-danger: #9b2c2c;
   --color-danger-bg: #f6e1dd;
+  --color-backdrop: rgb(43 33 24 / 0.55); /* dark walnut behind a dialog */
   --color-focus: var(--color-ink);
 
   /* ---- Typography ---- */

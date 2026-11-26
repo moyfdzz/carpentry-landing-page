@@ -30,5 +30,9 @@ export default defineConfig({
     // never tested by mistake (stop it first if the port is busy).
     reuseExistingServer: false,
     timeout: 120_000,
+    // A fake Web3Forms key, so the form tries to send; contact-form.spec.js answers every
+    // request to Web3Forms itself and no test ever sends a real message. It wins over a key in
+    // a local .env.
+    env: { PUBLIC_WEB3FORMS_ACCESS_KEY: "e2e-test-key" },
   },
 });

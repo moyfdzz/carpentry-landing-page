@@ -79,13 +79,13 @@ Status as of 2026-11-24. Keep this table up to date in each PR.
 | CLB-10 | Rewrite site copy                                        | M2 · Design & Content | Done      |
 | CLB-11 | AI images guide                                          | M2 · Design & Content | Done      |
 | CLB-12 | Generate and integrate AI images                         | M2 · Design & Content | Done      |
-| CLB-13 | Icons, favicon and web manifest                          | M2 · Design & Content | Todo      |
-| CLB-27 | New logo                                                 | M2 · Design & Content | In review |
+| CLB-13 | Icons, favicon and web manifest                          | M2 · Design & Content | Done      |
+| CLB-27 | New logo                                                 | M2 · Design & Content | Done      |
 | CLB-28 | New typography: Fraunces and Inter                       | M2 · Design & Content | Done      |
 | CLB-29 | Social media kit                                         | M2 · Design & Content | Todo      |
 | CLB-14 | Services catalog with descriptions                       | M3 · Features         | Done      |
-| CLB-15 | Contact form island                                      | M3 · Features         | Todo      |
-| CLB-16 | WhatsApp button and contact links                        | M3 · Features         | In review |
+| CLB-15 | Contact form island                                      | M3 · Features         | In review |
+| CLB-16 | WhatsApp button and contact links                        | M3 · Features         | Done      |
 | CLB-17 | Accessible FAQ                                           | M3 · Features         | Done      |
 | CLB-18 | SEO: meta, structured data, sitemap and robots           | M3 · Features         | Done      |
 | CLB-19 | Service pages (optional)                                 | M3 · Features         | Todo      |

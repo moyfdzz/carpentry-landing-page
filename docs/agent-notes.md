@@ -21,7 +21,7 @@ The owner speaks Spanish: reply in Spanish, in simple language, and keep code, c
 - **Squash merge only**, done by the owner; the PR title becomes the commit message; branches are deleted after the merge (repository settings, 2026-11-23).
 - The code repository is **public**. Anything committed is public: no secrets, no private notes.
 - Every visual change is checked at **390, 768, 1024, 1440 and 1920 px** (phone, tablet, laptop, desktop).
-- The Web3Forms key is public by design but in the history; CLB-15 moves it to `PUBLIC_WEB3FORMS_ACCESS_KEY` and the owner rotates it then.
+- The Web3Forms key is public by design (it ships in the page bundle) but the old one is in the history; since CLB-15 it is only read from `PUBLIC_WEB3FORMS_ACCESS_KEY` (`.env` locally, a build variable in Cloudflare), and the owner rotates the old one at that point. Never write a key in the code, tests or docs. Without it the form offers WhatsApp instead of sending.
 
 ## The flow of a ticket
 
@@ -40,6 +40,8 @@ Never write "close", "closes" or "fixes" next to a ticket number: the issue is c
 ## Checks before each commit
 
 - `/run-checks`: `npm run lint`, `format:check`, `check`, `test`, `build` and `test:e2e`. A hook of `.claude/settings.json` formats each file that Write or Edit touches; a file changed by a script or a shell command still needs `npx prettier --write`.
+- Before `npm run test:e2e`, stop any preview server you started (`npx astro preview stop`): Astro refuses to start a second preview, so the suite fails before running any test.
+- The e2e build uses a fake Web3Forms key (`playwright.config.js`) and `contact-form.spec.js` answers every request to Web3Forms itself: no test may send a real message.
 - Run the e2e suite with the installed Chrome: `PLAYWRIGHT_CHROMIUM_PATH="C:/Program Files/Google/Chrome/Application/chrome.exe" npm run test:e2e`. It always builds and serves a fresh build on port 4321 and never reuses a server: stop a leftover one first.
 - A change to how a page looks: compare it with `main` at the five widths. A pixel diff of full-page screenshots (Playwright with the installed Chrome, reduced motion) catches what the eye misses: the port of CLB-2 lost a space between "by" and a link, and the order of two stylesheets changed the height of a section.
 - Stage named files (`git add -A -- <named paths>`, never `git add .`), read `git diff --staged` for secrets, commit, then check `git status --short` and `git log --oneline -1`. Husky runs lint-staged and commitlint: never `--no-verify`. The scope must be `CLB-N` and the header at most 100 characters; if the hook rejects the message, nothing was committed: fix it with a new commit, never a force-push.
