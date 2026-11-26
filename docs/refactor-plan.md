@@ -82,7 +82,7 @@ Status as of 2026-11-26. Keep this table up to date in each PR.
 | CLB-13 | Icons, favicon and web manifest                          | M2 · Design & Content | Done      |
 | CLB-27 | New logo                                                 | M2 · Design & Content | Done      |
 | CLB-28 | New typography: Fraunces and Inter                       | M2 · Design & Content | Done      |
-| CLB-29 | Social media kit                                         | M2 · Design & Content | Todo      |
+| CLB-29 | Social media kit                                         | M2 · Design & Content | In review |
 | CLB-14 | Services catalog with descriptions                       | M3 · Features         | Done      |
 | CLB-15 | Contact form island                                      | M3 · Features         | Done      |
 | CLB-16 | WhatsApp button and contact links                        | M3 · Features         | Done      |
@@ -93,7 +93,7 @@ Status as of 2026-11-26. Keep this table up to date in each PR.
 | CLB-21 | Privacy notice                                           | M3 · Features         | Done      |
 | CLB-22 | Security headers                                         | M3 · Features         | Done      |
 | CLB-23 | Accessibility and responsive QA                          | M4 · QA & Launch      | Done      |
-| CLB-24 | Lighthouse CI with budgets                               | M4 · QA & Launch      | In review |
+| CLB-24 | Lighthouse CI with budgets                               | M4 · QA & Launch      | Done      |
 | CLB-25 | Launch on the custom domain                              | M4 · QA & Launch      | Todo      |
 | CLB-26 | CHANGELOG 2.0.0                                          | M4 · QA & Launch      | Todo      |
 | CLB-30 | Owner checks in production (pinned)                      | M4 · QA & Launch      | Todo      |
@@ -116,7 +116,7 @@ Status as of 2026-11-26. Keep this table up to date in each PR.
 - **Open questions for the owner:** warranty, deposit, payment methods and coverage area for the FAQ.
 - **Hero draft:** H1 "Muebles de madera a medida, hechos a mano en Monterrey"; CTAs "Cotizar mi proyecto" and "Ver servicios". The "20+ years" figure is computed from the founding year in the central config.
 - **Images:** prompts, sizes and license table live in `docs/ai-images.md` (CLB-11). Style: warm editorial photography, walnut, oak and cream tones (no green or colored accents), no text, logos or recognizable faces. Export WebP at quality 80, under 200 KB each.
-- **Logo and social kit:** the owner chose "pine and lake" (2026-11-24) from five rounds of concepts that Claude drew directly as SVG, instead of the Gemini concepts first planned; the name is set in Fraunces and turned into outlines, never generated. Files, uses and sizes: `docs/brand.md`. Social assets go in `docs/brand/social/` (outside the site).
+- **Logo and social kit:** the owner chose "pine and lake" (2026-11-24) from five rounds of concepts that Claude drew directly as SVG, instead of the Gemini concepts first planned; the name is set in Fraunces and turned into outlines, never generated. Files, uses and sizes: `docs/brand.md`. Social assets go in `docs/brand/social/` (outside the site), made by `docs/brand/build_social.mjs` (CLB-29). The owner chose on 2026-11-26: covers with the logo only (no tagline, no phone number), and five Instagram highlight covers (custom furniture, restoration, repair, installation, contact).
 
 ## Data needed from the owner
 

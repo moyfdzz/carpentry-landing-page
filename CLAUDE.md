@@ -37,6 +37,7 @@ Astro 7 (static, prerendered) with one React 19 island (the contact form, from C
 - `src/styles`: `tokens.css` (the only place with color, size and timing values), `global.css` (base styles, focus ring, reduced motion) and the page stylesheets
 - `src/assets/images/ai/`: the site images (WebP, under 200 KB each), used with `<Image>` of `astro:assets` through the `@assets` alias; `docs/ai-images.md` says how they are made
 - `src/assets/brand/`: the logo (pine and lake, CLB-27) in six SVG versions, made by `docs/brand/build_logo.py`; `docs/brand.md` says which one to use where. The header and footer show it as an image, because its name is drawn as outlines and needs no extra font
+- `docs/brand/social/`: the profile, cover and Instagram highlight images the owner uploads (CLB-29), made by `docs/brand/build_social.mjs`; not part of the site
 - `public/`: static files served as they are (favicon and phone icons made by `docs/brand/build_favicons.mjs`, `og-image.jpg`); `site.webmanifest` is an endpoint in `src/pages`
 - `tests/e2e`: Playwright tests. Unit tests sit next to the code as `*.test.js` or `*.test.jsx`
 - `scripts/serve-dist.mjs`: serves `dist/client` with gzip on port 4322 for Lighthouse CI; the pages measured and the budgets are in `lighthouserc.json` (CLB-24)
