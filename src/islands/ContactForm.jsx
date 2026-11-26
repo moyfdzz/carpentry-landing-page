@@ -47,7 +47,6 @@ export default function ContactForm({
     message: "",
     method: /** @type {ContactMethod} */ ("email"),
     service: "",
-    consent: false,
   });
   const [errors, setErrors] = useState(
     /** @type {Partial<Record<ContactField, ContactError>>} */ ({}),
@@ -75,7 +74,7 @@ export default function ContactForm({
   /**
    * Updates one value and clears the error of that field.
    * @param {keyof typeof values} field The field name.
-   * @param {string | boolean} value The new value; a boolean for the consent box.
+   * @param {string} value The new value.
    */
   const update = (field, value) => {
     setValues((current) => ({ ...current, [field]: value }));
@@ -147,8 +146,6 @@ export default function ContactForm({
           service:
             services.find((item) => item.slug === values.service)?.name ?? "",
           message: values.message.trim(),
-          // The email keeps a record of what the visitor accepted.
-          privacy_consent: copy.consent,
           botcheck: botcheck?.checked ?? false,
         }),
       });
@@ -161,8 +158,6 @@ export default function ContactForm({
           email: "",
           phone: "",
           message: "",
-          // A new message asks for consent again.
-          consent: false,
         }));
       } else {
         setStatus("error");
@@ -336,33 +331,18 @@ export default function ContactForm({
         {error("message")}
       </div>
 
-      {/* A line about the data with a link to the privacy notice, then the consent the form
-          cannot be sent without. */}
-      <div className="cf__privacy">
-        <p className="cf__note">
-          {copy.privacyNotice}{" "}
-          <a
-            href="/aviso-de-privacidad"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {copy.privacyLink} {copy.privacyLinkNewTab}
-          </a>
-        </p>
-        <div className="cf__consent">
-          <input
-            type="checkbox"
-            id="consent"
-            name="consent"
-            required
-            checked={values.consent}
-            onChange={(event) => update("consent", event.target.checked)}
-            {...aria("consent")}
-          />
-          <label htmlFor="consent">{copy.consent}</label>
-        </div>
-        {error("consent")}
-      </div>
+      {/* The privacy notice is at hand before sending, so sending is tacit consent to it
+          (LFPDPPP, article 7). */}
+      <p className="cf__note">
+        {copy.privacyNote}{" "}
+        <a
+          href="/aviso-de-privacidad"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {copy.privacyLink} {copy.privacyLinkNewTab}
+        </a>
+      </p>
 
       <button
         type="submit"

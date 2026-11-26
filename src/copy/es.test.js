@@ -163,10 +163,10 @@ describe("copy built from the site config", () => {
       expect(text).toContain(words);
     }
     // Next to the form: one line and a link; the name and address stay on the full notice.
-    const short = es.contact.form.privacyNotice;
-    expect(short).toContain("solo para responderte");
-    expect(short).not.toContain(site.privacy.responsible);
-    expect(short).not.toContain(site.privacy.address?.street ?? "—");
+    const form = es.contact.form;
+    const line = `${form.privacyNote} ${form.privacyLink}`;
+    expect(line).toBe("Al enviar, aceptas nuestro aviso de privacidad");
+    expect(line).not.toContain(site.privacy.responsible);
   });
 
   it("puts the experience in the hero and the first reason", () => {

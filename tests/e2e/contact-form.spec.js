@@ -98,7 +98,6 @@ test("a valid form is sent as JSON and confirmed in a dialog", async ({
   await page.getByLabel("Nombre").fill("Prueba automática");
   await page.getByLabel(/^Teléfono$/).fill("+52 81 1234 5678");
   await page.getByLabel(/qué tienes en mente/i).fill("Mensaje de prueba.");
-  await page.getByLabel(/acepto/i).check();
 
   const request = page.waitForRequest(WEB3FORMS);
   await page.getByRole("button", { name: "Enviar" }).click();
@@ -127,36 +126,34 @@ test("a failed send offers WhatsApp", async ({ page }) => {
   await open(page);
   await page.getByLabel("Nombre").fill("Prueba automática");
   await page.getByLabel("Correo electrónico").fill("prueba@example.com");
-  await page.getByLabel(/acepto/i).check();
   await page.getByRole("button", { name: "Enviar" }).click();
   await expect(
     page.getByRole("status").getByRole("link", { name: /WhatsApp/ }),
   ).toHaveAttribute("href", /^https:\/\/wa\.me\//);
 });
 
-test("the form is never sent without consent to the privacy notice", async ({
+test("the form links the privacy notice right above the send button", async ({
   page,
 }) => {
-  /** @type {string[]} */
-  const sent = [];
-  page.on("request", (request) => {
-    if (request.url() === WEB3FORMS) sent.push(request.url());
-  });
   await open(page);
-  await page.getByLabel("Nombre").fill("Prueba automática");
-  await page.getByLabel("Correo electrónico").fill("prueba@example.com");
-  await page.getByRole("button", { name: "Enviar" }).click();
-
-  const consent = page.getByLabel(/acepto/i);
-  await expect(consent).toBeFocused();
-  await expect(consent).toHaveAttribute("aria-invalid", "true");
-  await expect(page.locator("#consent-error")).toHaveText(
-    "Para enviar tu mensaje, acepta el aviso de privacidad.",
+  const note = page.locator("#contact-form .cf__note");
+  await expect(note).toHaveText(
+    /^Al enviar, aceptas nuestro aviso de privacidad/,
   );
-  expect(sent).toEqual([]);
-
-  const link = page.getByRole("link", { name: /aviso de privacidad completo/ });
+  const link = note.getByRole("link", { name: /aviso de privacidad/ });
   await expect(link).toHaveAttribute("href", "/aviso-de-privacidad");
+  // The line sits above the button, so the notice is at hand when the form is sent.
+  const lineBox = await note.boundingBox();
+  const buttonBox = await page
+    .getByRole("button", { name: "Enviar" })
+    .boundingBox();
+  expect(lineBox && buttonBox && lineBox.y < buttonBox.y).toBe(true);
+
+  const [notice] = await Promise.all([
+    page.context().waitForEvent("page"),
+    link.click(),
+  ]);
+  await expect(notice).toHaveURL(/\/aviso-de-privacidad$/);
 });
 
 test("the privacy notice page is linked from the footer and names the responsible", async ({

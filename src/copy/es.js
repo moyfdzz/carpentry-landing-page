@@ -423,14 +423,11 @@ export const es = {
         whatsapp: "WhatsApp",
         phone: "Llamada",
       },
-      // One line and a link, as most sites do (owner's choice): the name and the address of the
-      // responsible person are only on the full notice.
-      privacyNotice:
-        "Usamos tus datos solo para responderte y cotizar tu proyecto; no los vendemos ni te enviamos publicidad.",
-      privacyLink: "Lee el aviso de privacidad completo",
+      // One line and a link above the button, as most sites do (owner's choice): sending the
+      // form with the notice at hand is tacit consent, and there is no box to tick.
+      privacyNote: "Al enviar, aceptas nuestro",
+      privacyLink: "aviso de privacidad",
       privacyLinkNewTab: "(se abre en otra pestaña)",
-      consent:
-        "He leído el aviso de privacidad y acepto que usen mis datos para responderme.",
       submit: "Enviar",
       sending: "Enviando…",
       errors: {
@@ -442,8 +439,6 @@ export const es = {
         phoneInvalid:
           "Revisa tu teléfono; debe tener 10 dígitos, con o sin +52.",
         messageTooLong: `Tu mensaje puede tener hasta ${MESSAGE_MAX_LENGTH} caracteres.`,
-        consentRequired:
-          "Para enviar tu mensaje, acepta el aviso de privacidad.",
       },
       successTitle: "¡Mensaje enviado!",
       successMessage:
@@ -507,7 +502,7 @@ export const es = {
       {
         title: "Tu consentimiento",
         body: [
-          "Al marcar la casilla del formulario y enviarlo, aceptas que usemos tus datos como dice este aviso. Si nos contactas por otro medio, este aviso aplica igual, y tu consentimiento es tácito mientras no nos digas lo contrario.",
+          "El formulario tiene un enlace a este aviso junto al botón de enviar. Al enviarlo, o al contactarnos por otro medio, aceptas que usemos tus datos como dice este aviso: es un consentimiento tácito, válido mientras no nos digas lo contrario.",
           "Puedes revocar tu consentimiento en cualquier momento, sin efectos hacia atrás, con el mismo procedimiento de los derechos ARCO que se describe abajo. Ten en cuenta que, sin tus datos, quizá no podamos responderte o terminar un trabajo pendiente.",
         ],
       },
