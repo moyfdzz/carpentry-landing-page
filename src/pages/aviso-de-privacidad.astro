@@ -1,0 +1,26 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import PrivacyNotice from "@components/PrivacyNotice.astro";
+import { site } from "@config/site.js";
+import { es } from "@copy/es.js";
+import { buildBreadcrumbs } from "@utils/seo.js";
+import "../styles/privacy.css";
+
+const jsonLd = [
+  buildBreadcrumbs(
+    [
+      { name: es.nav.home, path: "/" },
+      { name: es.privacy.title, path: "/aviso-de-privacidad" },
+    ],
+    site.url,
+  ),
+];
+---
+
+<BaseLayout
+  title={es.seo.privacy.title}
+  description={es.seo.privacy.description}
+  jsonLd={jsonLd}
+>
+  <PrivacyNotice />
+</BaseLayout>

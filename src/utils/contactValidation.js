@@ -29,13 +29,14 @@ export const CONTACT_METHODS = /** @type {const} */ ([
  * @property {string} phone Phone number as typed, with or without `+52`, spaces or dashes.
  * @property {string} message What the visitor has in mind; optional.
  * @property {ContactMethod} method How the visitor wants to be contacted.
+ * @property {boolean} consent Whether the visitor accepted the privacy notice.
  */
 
-/** @typedef {"name" | "email" | "phone" | "message"} ContactField */
+/** @typedef {"name" | "email" | "phone" | "message" | "consent"} ContactField */
 
 /**
  * @typedef {"nameRequired" | "nameTooLong" | "emailRequired" | "emailInvalid" | "phoneRequired"
- *   | "phoneInvalid" | "messageTooLong"} ContactError
+ *   | "phoneInvalid" | "messageTooLong" | "consentRequired"} ContactError
  */
 
 /** Fields in the order the form shows them, so the first error gets the focus. */
@@ -44,6 +45,7 @@ export const FIELD_ORDER = /** @type {ContactField[]} */ ([
   "email",
   "phone",
   "message",
+  "consent",
 ]);
 
 /**
@@ -82,7 +84,8 @@ export function isValidEmail(value) {
 
 /**
  * Validates the contact form. The name is always required, the phone is required for WhatsApp
- * and calls, the email for email, and each one must be well formed when it is filled in.
+ * and calls, the email for email, and each one must be well formed when it is filled in. The
+ * privacy notice must be accepted: the form never sends without that consent.
  * @param {ContactValues} values What the visitor typed.
  * @returns {{ valid: boolean, errors: Partial<Record<ContactField, ContactError>> }} The result
  *   and one error code per wrong field.
@@ -106,6 +109,8 @@ export function validateContactForm(values) {
   if (values.message.trim().length > MESSAGE_MAX_LENGTH) {
     errors.message = "messageTooLong";
   }
+
+  if (values.consent !== true) errors.consent = "consentRequired";
 
   return { valid: Object.keys(errors).length === 0, errors };
 }

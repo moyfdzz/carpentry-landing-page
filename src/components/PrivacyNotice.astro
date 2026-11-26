@@ -1,0 +1,99 @@
+---
+import { addressLine, emailUrl, es, phoneUrl, whatsappUrl } from "@copy/es.js";
+import { site } from "@config/site.js";
+
+// The full privacy notice. Every text comes from `es.privacy`, where each section is a list of
+// blocks in reading order: a string is a paragraph, an array is a list, and `{ contacts: true }`
+// is the list of ways to reach the responsible person, with real links.
+const copy = es.privacy;
+
+/**
+ * @typedef {object} Contact
+ * @property {string} label What the way of contact is.
+ * @property {{ text: string, href: string, external: boolean }[]} links Its link, if it has one.
+ */
+
+/** @type {Contact[]} */
+const contacts = [
+  {
+    label: copy.contacts.whatsapp,
+    // A link that opens a new tab says so in its text.
+    links: [
+      {
+        text: `${site.phone} ${copy.contacts.newTab}`,
+        href: whatsappUrl(),
+        external: true,
+      },
+    ],
+  },
+  {
+    label: copy.contacts.phone,
+    links: [{ text: site.phone, href: phoneUrl(), external: false }],
+  },
+];
+const mailto = emailUrl();
+if (mailto && site.email) {
+  contacts.push({
+    label: copy.contacts.email,
+    links: [{ text: site.email, href: mailto, external: false }],
+  });
+}
+if (addressLine()) contacts.push({ label: copy.contacts.mail, links: [] });
+
+// Each block becomes lists of zero or one item, so the markup only maps and needs no conditions.
+const sections = copy.sections.map((section) => ({
+  title: section.title,
+  blocks: section.body.map((block) => ({
+    paragraphs: typeof block === "string" ? [block] : [],
+    lists: Array.isArray(block) ? [block] : [],
+    contactLists:
+      typeof block === "object" && !Array.isArray(block) ? [contacts] : [],
+  })),
+}));
+---
+
+<section class="privacy">
+  <div class="privacy__container">
+    <h1 class="privacy__title">{copy.title}</h1>
+    <p class="privacy__updated">{copy.updated(site.privacy.updated)}</p>
+    <p class="privacy__intro">{copy.intro}</p>
+
+    {sections.map((section) => (
+      <section class="privacy__section">
+        <h2>{section.title}</h2>
+        {section.blocks.map((block) => (
+          <Fragment>
+            {block.paragraphs.map((text) => (
+              <p>{text}</p>
+            ))}
+            {block.lists.map((list) => (
+              <ul>
+                {list.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            ))}
+            {block.contactLists.map((items) => (
+              <ul class="privacy__contacts">
+                {items.map((contact) => (
+                  <li>
+                    {contact.label}{" "}
+                    {contact.links.map((link) => (
+                      <a
+                        href={link.href}
+                        target={link.external ? "_blank" : undefined}
+                        rel={link.external ? "noopener noreferrer" : undefined}
+                      >
+                        {link.text}
+                      </a>
+                    ))}
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </Fragment>
+        ))}
+      </section>
+    ))}
+  </div>
+</section>

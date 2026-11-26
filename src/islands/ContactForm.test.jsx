@@ -40,6 +40,11 @@ function type(label, value) {
 const submit = () =>
   fireEvent.click(screen.getByRole("button", { name: copy.submit }));
 
+/** Ticks the box that accepts the privacy notice. */
+const accept = () => {
+  fireEvent.click(screen.getByLabelText(copy.consent));
+};
+
 beforeEach(() => {
   window.history.replaceState(null, "", "/contacto");
 });
@@ -139,6 +144,7 @@ describe("ContactForm", () => {
     type(copy.email, "ana@example.com");
     type(copy.phone, "81 1234 5678");
     type(copy.message, "Un clóset.");
+    accept();
     submit();
 
     expect(await screen.findByText(copy.successTitle)).toBeInTheDocument();
@@ -156,9 +162,39 @@ describe("ContactForm", () => {
       contact_method: copy.methods.email,
       service: "Muebles a medida",
       message: "Un clóset.",
+      privacy_consent: copy.consent,
       botcheck: false,
     });
     expect(screen.getByLabelText(copy.name)).toHaveValue("");
+    // The next message asks for consent again.
+    expect(screen.getByLabelText(copy.consent)).not.toBeChecked();
+  });
+
+  it("shows the simplified privacy notice with a link to the full one", () => {
+    renderForm();
+    const link = screen.getByRole("link", {
+      name: `${copy.privacyLink} ${copy.privacyLinkNewTab}`,
+    });
+    expect(link).toHaveAttribute("href", "/aviso-de-privacidad");
+    expect(link.closest("p")).toHaveTextContent(copy.privacyNotice);
+    expect(screen.getByLabelText(copy.consent)).not.toBeChecked();
+  });
+
+  it("never sends without consent, and points to the box", () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    renderForm();
+    type(copy.name, "Ana");
+    type(copy.email, "ana@example.com");
+    submit();
+    expect(fetchMock).not.toHaveBeenCalled();
+    const box = screen.getByLabelText(copy.consent);
+    expect(box).toHaveAttribute("aria-invalid", "true");
+    expect(box).toHaveAccessibleDescription(copy.errors.consentRequired);
+    expect(box).toHaveFocus();
+    accept();
+    expect(box).toHaveAttribute("aria-invalid", "false");
+    expect(screen.queryByText(copy.errors.consentRequired)).toBeNull();
   });
 
   it("does not send an invalid form", () => {
@@ -181,6 +217,7 @@ describe("ContactForm", () => {
     renderForm();
     type(copy.name, "Ana");
     type(copy.email, "ana@example.com");
+    accept();
     submit();
     const link = await screen.findByRole("link", { name: copy.whatsappCta });
     expect(link).toHaveAttribute("href", whatsappUrl);
@@ -194,6 +231,7 @@ describe("ContactForm", () => {
     renderForm({ web3formsKey: "" });
     type(copy.name, "Ana");
     type(copy.email, "ana@example.com");
+    accept();
     submit();
     await waitFor(() =>
       expect(screen.getByRole("status")).toHaveTextContent(copy.unavailable),
@@ -205,6 +243,7 @@ describe("ContactForm", () => {
     renderForm({ web3formsKey: "" });
     type(copy.name, "Ana");
     type(copy.email, "ana@example.com");
+    accept();
     submit();
     await waitFor(() =>
       expect(screen.getByRole("status")).toHaveTextContent(copy.unavailable),
@@ -223,6 +262,7 @@ describe("ContactForm", () => {
     type(copy.method, "phone");
     type(copy.name, "Ana");
     type(new RegExp(`^${copy.phoneRequired}$`), "8112345678");
+    accept();
     submit();
     await screen.findByText(copy.successTitle);
     const body = JSON.parse(fetchMock.mock.calls[0][1].body);
@@ -262,6 +302,9 @@ describe("ContactForm", () => {
       );
       fireEvent.change(field, { target: { value } });
     }
+    fireEvent.click(
+      /** @type {HTMLElement} */ (container.querySelector("#consent")),
+    );
     fireEvent.click(button);
     await waitFor(() =>
       expect(screen.getByRole("status")).not.toBeEmptyDOMElement(),

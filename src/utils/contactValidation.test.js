@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   EMAIL_MAX_LENGTH,
+  FIELD_ORDER,
   MESSAGE_MAX_LENGTH,
   NAME_MAX_LENGTH,
   isValidEmail,
@@ -17,6 +18,7 @@ const valid = {
   phone: "",
   message: "Quiero un clóset de pared a pared.",
   method: "email",
+  consent: true,
 };
 
 describe("normalizePhone", () => {
@@ -132,16 +134,27 @@ describe("validateContactForm", () => {
     ).toBe("messageTooLong");
   });
 
-  it("reports every wrong field at once", () => {
+  it("never accepts a form without consent to the privacy notice", () => {
+    expect(validateContactForm({ ...valid, consent: false })).toEqual({
+      valid: false,
+      errors: { consent: "consentRequired" },
+    });
+  });
+
+  it("reports every wrong field at once, in the order of the form", () => {
     const { valid: ok, errors } = validateContactForm({
       name: "",
       email: "",
       phone: "1",
       message: "",
       method: "email",
+      consent: false,
     });
     expect(ok).toBe(false);
-    expect(Object.keys(errors)).toEqual(["name", "email", "phone"]);
+    expect(Object.keys(errors)).toEqual(["name", "email", "phone", "consent"]);
+    expect(FIELD_ORDER.filter((field) => errors[field])).toEqual(
+      Object.keys(errors),
+    );
   });
 });
 

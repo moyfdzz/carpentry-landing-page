@@ -61,6 +61,49 @@ export function hoursSentence(
 }
 
 /**
+ * The address of the privacy notice in one line, with every part the law asks for.
+ * @param {import("@config/site.js").PostalAddress | null} [address] The address; the one of the
+ *   site config by default.
+ * @returns {string} For example "Calle 1 100, col. Centro, C. P. 64000, Monterrey, Nuevo León,
+ *   México", or an empty string while there is no address.
+ */
+export function addressLine(address = site.privacy.address) {
+  if (!address) return "";
+  const { street, number, neighborhood, postalCode, city, municipality } =
+    address;
+  const place = municipality === city ? city : `${city}, ${municipality}`;
+  return `${street} ${number}, col. ${neighborhood}, C. P. ${postalCode}, ${place}, ${address.state}, ${site.country}`;
+}
+
+const months = [
+  "enero",
+  "febrero",
+  "marzo",
+  "abril",
+  "mayo",
+  "junio",
+  "julio",
+  "agosto",
+  "septiembre",
+  "octubre",
+  "noviembre",
+  "diciembre",
+];
+
+/**
+ * A `YYYY-MM-DD` date written the Spanish way. It reads the parts of the text, not a `Date`, so
+ * the time zone of the build cannot move it a day.
+ * @param {string} isoDate The date, such as "2026-11-25".
+ * @returns {string} For example "25 de noviembre de 2026".
+ */
+export function longDate(isoDate) {
+  const [year, month, day] = isoDate.split("-").map(Number);
+  return `${day} de ${months[month - 1]} de ${year}`;
+}
+
+const responsible = site.privacy.responsible;
+
+/**
  * Every visible text of the site in Spanish. Business facts (name, phone, hours, cities) stay in
  * `src/config/site.js`: the sentences that mention them are built from it here. A second language
  * would be a sibling file with the same shape.
@@ -76,6 +119,10 @@ export const es = {
     contact: {
       title: `Contacto | ${site.name}`,
       description: `Platícanos tu proyecto de carpintería en ${site.city} y te enviamos una cotización sin costo, por correo, WhatsApp o llamada.`,
+    },
+    privacy: {
+      title: `Aviso de privacidad | ${site.name}`,
+      description: `Cómo ${site.name} usa los datos personales que le compartes, con quién los comparte y cómo ejercer tus derechos ARCO.`,
     },
     business: `Taller de carpintería en ${site.city} desde ${site.foundedYear}: muebles de madera a medida, restauración, pintura, reparación e instalación.`,
     catalogName: "Servicios de carpintería",
@@ -346,6 +393,7 @@ export const es = {
     workTitle: "Nuestro trabajo",
     supportTitle: "Soporte",
     faq: "Preguntas frecuentes",
+    privacy: "Aviso de privacidad",
     socialTitle: "Redes sociales",
     /**
      * @param {string} network Name of the network.
@@ -375,7 +423,13 @@ export const es = {
         whatsapp: "WhatsApp",
         phone: "Llamada",
       },
-      privacyNote: "Solo usamos tus datos para responderte.",
+      // The simplified privacy notice the law asks for next to a form on the web (LFPDPPP,
+      // article 16, II): who is responsible, what data, what for, how to limit it, and a link.
+      privacyNotice: `${responsible}, de ${site.name}, con domicilio en ${addressLine()}, usa tu nombre, tus datos de contacto, el servicio que eliges y tu mensaje solo para responderte, cotizarte y acordar el trabajo contigo. No pedimos datos sensibles ni enviamos publicidad. Para limitar el uso de tus datos o ejercer tus derechos ARCO, escríbenos por WhatsApp o llámanos.`,
+      privacyLink: "Lee el aviso de privacidad completo",
+      privacyLinkNewTab: "(se abre en otra pestaña)",
+      consent:
+        "He leído el aviso de privacidad y acepto que usen mis datos para responderme.",
       submit: "Enviar",
       sending: "Enviando…",
       errors: {
@@ -387,6 +441,8 @@ export const es = {
         phoneInvalid:
           "Revisa tu teléfono; debe tener 10 dígitos, con o sin +52.",
         messageTooLong: `Tu mensaje puede tener hasta ${MESSAGE_MAX_LENGTH} caracteres.`,
+        consentRequired:
+          "Para enviar tu mensaje, acepta el aviso de privacidad.",
       },
       successTitle: "¡Mensaje enviado!",
       successMessage:
@@ -399,6 +455,157 @@ export const es = {
       subject: "Nuevo mensaje desde el sitio",
     },
     imageAlt: "Comedor soleado con una mesa de nogal y sillas de madera",
+  },
+
+  // The full privacy notice ("aviso de privacidad integral"), with every element of article 15 of
+  // the LFPDPPP of 2025 and of the Lineamientos del Aviso de Privacidad. A change to what it says
+  // also changes `site.privacy.updated`.
+  privacy: {
+    title: "Aviso de privacidad",
+    /**
+     * @param {string} isoDate Date of the last change, `YYYY-MM-DD`.
+     * @returns {string} The line under the title.
+     */
+    updated: (isoDate) => `Última actualización: ${longDate(isoDate)}.`,
+    intro: `En ${site.name} cuidamos tus datos personales. Este aviso de privacidad integral explica quién es responsable de ellos, cuáles usamos, para qué, con quién los compartimos y cómo puedes ejercer tus derechos, conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares, publicada en el Diario Oficial de la Federación el 20 de marzo de 2025.`,
+    sections: [
+      {
+        title: "Quién es responsable de tus datos",
+        body: [
+          `${responsible}, quien opera el negocio ${site.name}, es el responsable del tratamiento de tus datos personales.`,
+          `Su domicilio para oír y recibir notificaciones es ${addressLine()}.`,
+          "El responsable atiende personalmente las solicitudes sobre tus datos personales, por los medios que aparecen en la sección «Cómo ejercer tus derechos o revocar tu consentimiento».",
+        ],
+      },
+      {
+        title: "Qué datos personales usamos",
+        body: [
+          "Usamos solo los datos que tú nos das:",
+          [
+            "Si nos escribes por el formulario de este sitio: tu nombre, tu correo electrónico o tu teléfono (según cómo prefieras que te contactemos), el servicio que te interesa, tu mensaje y el medio de contacto que elegiste.",
+            "Si nos escribes por WhatsApp o en redes sociales, o si nos llamas: tu nombre, tu número de teléfono o tu perfil, y lo que nos cuentes sobre tu proyecto.",
+            "Si nos contratas: el domicilio donde haremos la visita, la medición, la entrega o la instalación, y las fotos o medidas de tu espacio o de tu mueble que decidas compartirnos.",
+          ],
+          "No pedimos datos personales sensibles, como los de salud, religión, origen étnico u opiniones políticas, ni datos financieros o patrimoniales. Por favor no los incluyas en tu mensaje.",
+          "Cuando visitas el sitio, el servicio que lo aloja (Cloudflare) registra de forma automática datos técnicos de la conexión: la dirección IP, el navegador y la página que se pide. Los usa para mostrar las páginas y protegerlas de ataques; nosotros no los usamos para identificarte.",
+        ],
+      },
+      {
+        title: "Para qué usamos tus datos",
+        body: [
+          "Usamos tus datos solo para estas finalidades, todas necesarias para atenderte:",
+          [
+            "Responder tu mensaje y tus preguntas por el medio que elegiste.",
+            "Preparar y enviarte una cotización.",
+            "Acordar contigo visitas, mediciones, entregas e instalaciones.",
+            "Si nos contratas, dar seguimiento al trabajo y atender cualquier aclaración sobre él.",
+          ],
+          "No usamos tus datos para finalidades secundarias: no te enviamos publicidad, no hacemos perfiles y no los vendemos ni los rentamos. Si algún día quisiéramos usarlos para algo distinto, antes te pediríamos tu consentimiento.",
+        ],
+      },
+      {
+        title: "Tu consentimiento",
+        body: [
+          "Al marcar la casilla del formulario y enviarlo, aceptas que usemos tus datos como dice este aviso. Si nos contactas por otro medio, este aviso aplica igual, y tu consentimiento es tácito mientras no nos digas lo contrario.",
+          "Puedes revocar tu consentimiento en cualquier momento, sin efectos hacia atrás, con el mismo procedimiento de los derechos ARCO que se describe abajo. Ten en cuenta que, sin tus datos, quizá no podamos responderte o terminar un trabajo pendiente.",
+        ],
+      },
+      {
+        title: "Con quién compartimos tus datos",
+        body: [
+          "No vendemos, rentamos ni transferimos tus datos personales a terceros. Solo los entregaríamos sin tu consentimiento en los casos que permite el artículo 36 de la ley, como cuando una autoridad competente los pide con una orden fundada y motivada.",
+          "Para funcionar usamos proveedores que tratan tus datos solo por nuestra cuenta, siguiendo nuestras instrucciones y sin usarlos para fines propios:",
+          [
+            "Web3Forms, que recibe el formulario y nos lo envía por correo electrónico.",
+            "Cloudflare, que aloja y protege este sitio.",
+            "El servicio de correo electrónico donde recibimos tus mensajes.",
+          ],
+          "Algunos de estos proveedores guardan la información en servidores fuera de México.",
+          "Si nos escribes por WhatsApp, Facebook o Instagram, esas plataformas también tratan tus datos según sus propios avisos de privacidad.",
+        ],
+      },
+      {
+        title: "Cuánto tiempo guardamos tus datos",
+        body: [
+          "Si tu mensaje no termina en un trabajo, borramos tus datos a más tardar 12 meses después de nuestro último contacto.",
+          "Si nos contratas, los guardamos mientras dure el trabajo y, después, solo el tiempo que exijan las leyes, como las fiscales. Al terminar ese plazo los bloqueamos y luego los borramos.",
+        ],
+      },
+      {
+        title: "Tus derechos ARCO",
+        body: [
+          "Tienes derecho a:",
+          [
+            "Acceso: saber qué datos tuyos tenemos y cómo los usamos.",
+            "Rectificación: corregirlos si son inexactos, están incompletos o no están al día.",
+            "Cancelación: pedir que los borremos de nuestros registros.",
+            "Oposición: pedir que dejemos de usarlos por una causa legítima.",
+          ],
+          "Ejercerlos es gratuito. Solo podríamos cobrarte el costo de copias o envío si pides tus datos en papel o en otro medio físico.",
+        ],
+      },
+      {
+        title: "Cómo ejercer tus derechos o revocar tu consentimiento",
+        body: [
+          "Envíanos tu solicitud por cualquiera de estos medios:",
+          { contacts: true },
+          "Tu solicitud debe incluir:",
+          [
+            "Tu nombre y un medio para responderte: domicilio, correo electrónico, teléfono o WhatsApp.",
+            "Una identificación oficial vigente que acredite tu identidad o, si alguien hace la solicitud por ti, la identificación de esa persona y el documento que acredite que te representa.",
+            "Qué derecho quieres ejercer o qué nos pides, y a qué datos se refiere (para el derecho de acceso basta con pedirlos).",
+            "Si pides una corrección, qué hay que corregir y el documento que la respalde.",
+            "Cualquier otro dato que nos ayude a encontrar tu información.",
+          ],
+          "Te respondemos en un plazo máximo de 20 días, contados desde que recibimos tu solicitud, por el mismo medio por el que nos escribiste. Si procede, la hacemos efectiva dentro de los 15 días siguientes a nuestra respuesta. Si el caso lo justifica, podemos ampliar cada plazo una sola vez por un periodo igual, y te lo avisaremos.",
+          "Si pides acceso, te entregamos tus datos en un documento electrónico o en copias simples, después de comprobar tu identidad.",
+        ],
+      },
+      {
+        title: "Cómo limitar el uso o la divulgación de tus datos",
+        body: [
+          "Además de tus derechos ARCO, puedes pedirnos en cualquier momento, por los mismos medios, que dejemos de contactarte. Te anotamos en nuestra lista interna y no volvemos a escribirte.",
+          "Si no quieres recibir llamadas ni mensajes publicitarios de ninguna empresa, puedes inscribir tu número en el Registro Público para Evitar Publicidad (REPEP) de la Procuraduría Federal del Consumidor.",
+        ],
+      },
+      {
+        title: "Cookies y tecnologías de rastreo",
+        body: [
+          "Este sitio no usa cookies, web beacons, herramientas de analítica ni ninguna otra tecnología para rastrear tu visita. Si Cloudflare detecta tráfico sospechoso, puede guardar una cookie técnica, necesaria para proteger el sitio, que no sirve para rastrearte. Los enlaces a WhatsApp, Facebook e Instagram te llevan a esos sitios, que tienen sus propias políticas.",
+        ],
+      },
+      {
+        title: "Cómo protegemos tus datos",
+        body: [
+          "El sitio y el formulario usan una conexión cifrada (HTTPS), y solo el responsable tiene acceso a los mensajes que recibimos.",
+        ],
+      },
+      {
+        title: "Menores de edad",
+        body: [
+          "Este sitio está dirigido a personas mayores de edad. Si tienes menos de 18 años, pide a tu madre, a tu padre o a quien sea tu tutor que nos contacte por ti.",
+        ],
+      },
+      {
+        title: "Cambios a este aviso",
+        body: [
+          "Si cambiamos este aviso, publicaremos la nueva versión en esta misma página, con su fecha de actualización. Si el cambio requiere de nuevo tu consentimiento, también te avisaremos por el medio por el que nos contactaste.",
+        ],
+      },
+      {
+        title: "Si crees que no respetamos tus derechos",
+        body: [
+          "Puedes presentar una solicitud de protección de derechos ante la Secretaría Anticorrupción y Buen Gobierno, la autoridad que vigila esta ley, dentro de los 15 días siguientes a que te demos nuestra respuesta, o desde que venza el plazo para responderte si no lo hicimos.",
+        ],
+      },
+    ],
+    contacts: {
+      whatsapp: "WhatsApp:",
+      newTab: "(se abre en otra pestaña)",
+      phone: "Teléfono:",
+      email: "Correo electrónico:",
+      mail: `Por escrito, en el domicilio del responsable: ${addressLine()}.`,
+    },
   },
 };
 

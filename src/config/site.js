@@ -19,6 +19,25 @@
  */
 
 /**
+ * @typedef {object} PostalAddress
+ * @property {string} street Street.
+ * @property {string} number Outside number, and the inside one if there is one.
+ * @property {string} neighborhood Colonia.
+ * @property {string} postalCode Código postal, five digits.
+ * @property {string} city City.
+ * @property {string} municipality Municipio; left out of the text when it is the city.
+ * @property {string} state Entidad federativa.
+ */
+
+/**
+ * @typedef {object} PrivacyConfig
+ * @property {string} responsible Full name of the person responsible for the personal data.
+ * @property {PostalAddress | null} address Address where the responsible receives legal notices;
+ *   null until the owner gives it, and a test fails while it is missing.
+ * @property {string} updated Date of the last change to the privacy notice, `YYYY-MM-DD`.
+ */
+
+/**
  * @typedef {object} SiteConfig
  * @property {string} name Business name.
  * @property {string} shortName Short name, for the home-screen icon of a phone.
@@ -41,6 +60,7 @@
  * @property {Social[]} socials Social network profiles.
  * @property {FeaturedPost[]} featuredPosts Posts that show the work.
  * @property {string | null} googleSiteVerification Search Console verification code, or null.
+ * @property {PrivacyConfig} privacy Facts the privacy notice must state (LFPDPPP, article 15).
  */
 
 /**
@@ -112,4 +132,12 @@ export const site = {
   ],
 
   googleSiteVerification: null,
+
+  // The privacy notice must name the person responsible for the data and a full address
+  // (street, number, colonia, postal code, city, municipio and state) where they receive notices.
+  privacy: {
+    responsible: "Adán Fernández Aguilar",
+    address: null,
+    updated: "2026-11-25",
+  },
 };

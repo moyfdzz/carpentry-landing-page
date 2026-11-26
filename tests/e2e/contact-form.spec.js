@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { site } from "../../src/config/site.js";
 
 const WEB3FORMS = "https://api.web3forms.com/submit";
 
@@ -97,6 +98,7 @@ test("a valid form is sent as JSON and confirmed in a dialog", async ({
   await page.getByLabel("Nombre").fill("Prueba automática");
   await page.getByLabel(/^Teléfono$/).fill("+52 81 1234 5678");
   await page.getByLabel(/qué tienes en mente/i).fill("Mensaje de prueba.");
+  await page.getByLabel(/acepto/i).check();
 
   const request = page.waitForRequest(WEB3FORMS);
   await page.getByRole("button", { name: "Enviar" }).click();
@@ -125,8 +127,52 @@ test("a failed send offers WhatsApp", async ({ page }) => {
   await open(page);
   await page.getByLabel("Nombre").fill("Prueba automática");
   await page.getByLabel("Correo electrónico").fill("prueba@example.com");
+  await page.getByLabel(/acepto/i).check();
   await page.getByRole("button", { name: "Enviar" }).click();
   await expect(
     page.getByRole("status").getByRole("link", { name: /WhatsApp/ }),
   ).toHaveAttribute("href", /^https:\/\/wa\.me\//);
+});
+
+test("the form is never sent without consent to the privacy notice", async ({
+  page,
+}) => {
+  /** @type {string[]} */
+  const sent = [];
+  page.on("request", (request) => {
+    if (request.url() === WEB3FORMS) sent.push(request.url());
+  });
+  await open(page);
+  await page.getByLabel("Nombre").fill("Prueba automática");
+  await page.getByLabel("Correo electrónico").fill("prueba@example.com");
+  await page.getByRole("button", { name: "Enviar" }).click();
+
+  const consent = page.getByLabel(/acepto/i);
+  await expect(consent).toBeFocused();
+  await expect(consent).toHaveAttribute("aria-invalid", "true");
+  await expect(page.locator("#consent-error")).toHaveText(
+    "Para enviar tu mensaje, acepta el aviso de privacidad.",
+  );
+  expect(sent).toEqual([]);
+
+  const link = page.getByRole("link", { name: /aviso de privacidad completo/ });
+  await expect(link).toHaveAttribute("href", "/aviso-de-privacidad");
+});
+
+test("the privacy notice page is linked from the footer and names the responsible", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page
+    .getByRole("contentinfo")
+    .getByRole("link", { name: "Aviso de privacidad" })
+    .click();
+  await expect(page).toHaveURL(/\/aviso-de-privacidad$/);
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Aviso de privacidad" }),
+  ).toBeVisible();
+  await expect(page.getByText(site.privacy.responsible).first()).toBeVisible();
+  await expect(
+    page.getByRole("heading", { level: 2, name: "Tus derechos ARCO" }),
+  ).toBeVisible();
 });
