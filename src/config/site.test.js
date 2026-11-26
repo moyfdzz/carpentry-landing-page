@@ -43,8 +43,11 @@ describe("site config", () => {
     expect(site.phone.replace(/\D/g, "")).toBe(site.whatsapp);
   });
 
-  it("has no email yet and no placeholder in its place", () => {
-    expect(site.email).toBeNull();
+  it("uses the custom domain for the address and the email", () => {
+    expect(site.url).toBe("https://www.carpinterialagosdelbosque.com");
+    const domain = new URL(site.url).hostname.replace(/^www\./, "");
+    expect(site.email).toBe(`contacto@${domain}`);
+    // Search Console verifies the domain through DNS, so no code goes in the pages.
     expect(site.googleSiteVerification).toBeNull();
   });
 
@@ -96,6 +99,8 @@ describe("business facts live only in the config", () => {
     site.name,
     site.phone,
     site.whatsapp,
+    // The domain: in the address of the site and in the email.
+    new URL(site.url).hostname.replace(/^www\./, ""),
     ...site.socials.map((social) => social.url),
     ...site.featuredPosts.map((post) => post.url),
     "carpinterialdb",

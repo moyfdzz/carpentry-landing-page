@@ -21,8 +21,10 @@ const socials = site.socials.map((social) => ({
   ...social,
   Icon: socialIcons[social.icon],
 }));
-// Null until the domain and its email exist (CLB-25): the link stays hidden until then.
+// Hidden if the site config has no email.
 const mailto = emailUrl();
+// The long address may break after its @.
+const emailParts = site.email?.split(/(?<=@)/) ?? [];
 ---
 
 <!-- Footer -->
@@ -53,7 +55,16 @@ const mailto = emailUrl();
         </p>
         {mailto && (
           <p>
-            <a href={mailto}>{site.email}</a>
+            <a href={mailto} class="footer__email">
+              <span>
+                {emailParts.map((part) => (
+                  <Fragment>
+                    {part}
+                    <wbr />
+                  </Fragment>
+                ))}
+              </span>
+            </a>
           </p>
         )}
         <p>{hoursSentence()}</p>

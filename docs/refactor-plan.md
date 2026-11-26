@@ -21,6 +21,7 @@ The goal is to repeat the refactor of `holistic-spa-landing-page` (same stack, s
 ## Owner decisions
 
 - Hosting: **Cloudflare Workers** (Workers Builds). Vercel stays live until launch.
+- Domain (2026-11-26, CLB-25): **carpinterialagosdelbosque.com**, bought in Cloudflare; the main address has `www`. A `contacto@` address forwards to the owner's inbox (added to the launch). The phone menu says "Enviar correo" because the address is too long for it. HSTS stays without `includeSubDomains` or `preload` for now. Whether Lighthouse becomes a required check and the `main` ruleset are decided at the end of the launch.
 - **Spanish only**, with copy centralized so English can be added later.
 - **Photorealistic** AI images made with Gemini.
 - Palette: **one brand hue, walnut brown, plus cream and beige** (changed on 2026-11-23 in CLB-8; it was Nogal + salvia with a green primary and a copper accent). Background `#F7F3EC`, surface `#EFE6D8`, text `#2B2118`, primary `#5B4230`, hover `#3F2D20`, border `#8A7A68`. Same visual language as masajesrelaxmty.com (light header with a beige pill on the active and hovered link, brand-colored buttons, a rounded dark callout card, a dark footer), in brown. The logo prompts of the plan (green `#3F5A45` on cream) must use the brown instead (CLB-27). One exception (owner, 2026-11-24, CLB-16): the floating WhatsApp button is WhatsApp green, `#1DA851` (WhatsApp's `#25D366` is too light for a white icon), and nothing else uses it. A second exception (owner, 2026-11-24, CLB-13): the Facebook and Instagram logos of the footer use each network's own colors (`--color-facebook`, `--color-instagram-*`).
@@ -94,12 +95,12 @@ Status as of 2026-11-26. Keep this table up to date in each PR.
 | CLB-22 | Security headers                                         | M3 · Features         | Done      |
 | CLB-23 | Accessibility and responsive QA                          | M4 · QA & Launch      | Done      |
 | CLB-24 | Lighthouse CI with budgets                               | M4 · QA & Launch      | Done      |
-| CLB-25 | Launch on the custom domain                              | M4 · QA & Launch      | Todo      |
+| CLB-25 | Launch on the custom domain                              | M4 · QA & Launch      | In review |
 | CLB-26 | CHANGELOG 2.0.0                                          | M4 · QA & Launch      | Todo      |
 | CLB-30 | Owner checks in production (pinned)                      | M4 · QA & Launch      | Todo      |
 | CLB-31 | Dependabot ignore rules for plan majors                  | M1 · Foundation       | Done      |
 | CLB-32 | Dependabot alerts: remove simple-parallax-js             | M3 · Features         | Done      |
-| CLB-33 | Keep the state of the day in the memory note             | M1 · Foundation       | In review |
+| CLB-33 | Keep the state of the day in the memory note             | M1 · Foundation       | Done      |
 
 ## Order and dependencies
 

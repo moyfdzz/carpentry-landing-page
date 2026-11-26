@@ -63,3 +63,15 @@
 .privacy__section a:hover {
   color: var(--color-primary-hover);
 }
+
+/* The long email of the domain must fit a 320 px screen. */
+.privacy__contacts a {
+  overflow-wrap: anywhere;
+}
+
+/* The narrowest phones: small enough for the domain to fit in one line. */
+@media screen and (max-width: 359px) {
+  .privacy__section .privacy__contacts a[href^="mailto:"] {
+    font-size: var(--text-sm);
+  }
+}

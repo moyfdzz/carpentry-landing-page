@@ -13,7 +13,7 @@ The site had no security headers. Astro writes a few inline scripts and styles o
 - `security.csp` in `astro.config.mjs` writes the page policy: `default-src 'self'`, images, fonts and the manifest from the site itself, `connect-src` for the site and `https://api.web3forms.com` (the contact form), `object-src 'none'`, `base-uri` and `form-action` limited to the site, and `script-src`/`style-src` with the hashes of Astro's inline code. No `'unsafe-inline'` and no `'unsafe-eval'`.
 - `public/_headers` sends, for every response: a second CSP with `frame-ancestors 'none'` and the fetch rules that do not touch scripts or styles (so tags before the `<meta>`, and responses without it, are covered too), HSTS, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin` and a `Permissions-Policy` that turns off device features the site does not use. Browsers enforce both policies.
 - The header policy has no `default-src`, `script-src` or `style-src`: without the hashes, those would block Astro's inline code.
-- HSTS has no `includeSubDomains` or `preload` until the domain is decided (CLB-25); `preload` is hard to undo.
+- HSTS has no `includeSubDomains` or `preload`; `preload` is hard to undo. With the domain in place the owner kept it that way for now (2026-11-26, CLB-25).
 - Markdown syntax highlighting (Shiki) is off: the site has no code blocks, and Shiki's inline styles break the policy.
 - `tests/e2e/security-headers.spec.js` checks the headers, rejects `'unsafe-inline'` in the page policy, fails on any CSP violation of each page, and sends the contact form to make sure Web3Forms stays allowed.
 

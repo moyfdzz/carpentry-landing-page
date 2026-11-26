@@ -14,7 +14,7 @@ The owner speaks Spanish: reply in Spanish, in simple language, and keep code, c
 
 ## Decided with the owner (do not reopen)
 
-- Hosting on **Cloudflare Workers** (Workers Builds); Vercel stays live until launch (CLB-25).
+- Hosting on **Cloudflare Workers** (Workers Builds). The site is **`https://www.carpinterialagosdelbosque.com`** (2026-11-26, CLB-25): `www` is the main address and `contacto@` forwards to the owner (receives only). The dashboard settings are in [deploy.md](deploy.md). HSTS stays without `includeSubDomains` or `preload`. Vercel stays up until the owner shuts it down.
 - The site is in **Spanish only**, with the copy centralized so English can be added later.
 - Photorealistic AI images made with Gemini; the prompts and licence notes live in `docs/ai-images.md`.
 - Palette: **one brand hue, walnut brown, plus cream and beige** (no green and no copper on screen; decided 2026-11-23 after trying five variants, in the style of masajesrelaxmty.com; one exception, 2026-11-24: the floating WhatsApp button is WhatsApp green, `--color-whatsapp`, and nothing else uses it; and the footer Facebook and Instagram logos keep their own colors, CLB-13), fonts **Fraunces** (headings, logo) and **Inter** (body), a new logo and a social media kit.
@@ -66,6 +66,9 @@ Say what was verified, what was not and why, and never claim something works tha
 - **A new browser test must fail without its fix:** one passed on `main` because it looked for an attribute that only the new markup had. Run new specs against a copy of `main` (`git archive` into the job's temporary folder, then `npm ci`).
 - **simple-icons SVGs keep their `<title>`**, so a check of the page title uses `head > title`.
 - **The header row is tight from 1024 to 1279 px:** check anything added to it at those widths.
+- **A grid or flex column grows to fit a long word** (the email of the domain pushed footer columns off screen), and the sideways-scroll checks did not see it. Compare the boxes with the screen, as `contact-links.spec.js` does.
+- **A lazy image has no size until it loads:** a test of where it sits loads it first (`image.loading = "eager"`, `await image.decode()`), or it passes on an empty box. Full-page screenshots miss it too.
+- **Ask DNS for a new name only once it exists:** a lookup before that is remembered as "not found" for a while on this machine. Test with `curl --resolve` meanwhile.
 - **Other agents test on this machine too** (owner, 2026-11-26). If port 4321 is taken, look whose process it is and wait; never stop another project's. If e2e tests fail by timeout, run `npm run test:e2e -- --workers=2` and report both runs.
 - **Two `astro preview` servers collide** on the inspector port 9229, even on different ports: run one at a time.
 - **securityheaders.com:** paste only the site address in the scan box. Pasting a full `securityheaders.com/?q=…` link scans securityheaders.com itself and shows its A+, not ours.

@@ -8,7 +8,7 @@ The site is being rebuilt in small tickets: the plan, the owner's decisions and 
 
 - [Astro](https://astro.build) 7, static output, with one React 19 island for the contact form (from CLB-15)
 - JavaScript with JSDoc and type checking (`checkJs`), plain CSS with design tokens
-- Deployed on Cloudflare Workers through `@astrojs/cloudflare` (the migration from Vercel is CLB-7 and CLB-25)
+- Deployed on Cloudflare Workers through `@astrojs/cloudflare`, live at <https://www.carpinterialagosdelbosque.com>
 - Vitest, Playwright with axe, ESLint 9, Prettier, Husky, commitlint, GitHub Actions
 
 ## Development

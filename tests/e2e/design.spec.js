@@ -60,6 +60,45 @@ test.describe("keyboard focus", () => {
   });
 });
 
+test.describe("footer", () => {
+  test("the logo is centered over the contact details", async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, "the widths are set here, so one project is enough");
+    for (const width of [320, 390, 768, 1024, 1280, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto("/");
+      // The logo loads lazily: until it does, it has no size and would pass.
+      const drawn = await page
+        .locator(".footer__logo img")
+        .evaluate(async (/** @type {HTMLImageElement} */ image) => {
+          image.loading = "eager";
+          await image.decode();
+          return image.getBoundingClientRect().width;
+        });
+      expect(drawn, `${width} px`).toBeGreaterThan(100);
+      const offset = await page
+        .locator(".footer__contacts")
+        .evaluate((column) => {
+          /**
+           * Horizontal middle of an element.
+           * @param {Element | null} element The element.
+           * @returns {number} Distance from the left of the screen.
+           */
+          const middle = (element) => {
+            const box = element?.getBoundingClientRect();
+            return box ? box.left + box.width / 2 : Number.NaN;
+          };
+          return (
+            middle(column.querySelector(".footer__logo img")) - middle(column)
+          );
+        });
+      expect(Math.abs(offset), `${width} px`).toBeLessThanOrEqual(1);
+    }
+  });
+});
+
 test.describe("menu", () => {
   test("highlights the link of the page you are on", async ({
     page,

@@ -1,7 +1,37 @@
 import { expect, test } from "@playwright/test";
 import { sampleServicePath } from "./service-paths.js";
 
+const EMAIL = "contacto@carpinterialagosdelbosque.com";
 const pages = ["/", "/contacto", "/aviso-de-privacidad", sampleServicePath];
+
+/**
+ * Elements that stick out sideways of an area or of the screen.
+ * @param {import("@playwright/test").Page} page The page.
+ * @param {string} area Selector of the box they belong to.
+ * @param {string} selector Selector of the elements to check.
+ * @returns {Promise<string[]>} The text of each element that does not fit.
+ */
+function outside(page, area, selector) {
+  return page.evaluate(
+    ([areaSelector, itemSelector]) => {
+      const box = document.querySelector(areaSelector)?.getBoundingClientRect();
+      if (!box) return [`no ${areaSelector}`];
+      const left = Math.max(box.left, 0) - 1;
+      const right =
+        Math.min(box.right, document.documentElement.clientWidth) + 1;
+      return [...document.querySelectorAll(itemSelector)].flatMap((element) => {
+        const item = element.getBoundingClientRect();
+        if (!item.width) return [];
+        return item.left < left ||
+          item.right > right ||
+          element.scrollWidth > element.clientWidth + 1
+          ? [(element.textContent ?? "").trim().slice(0, 40)]
+          : [];
+      });
+    },
+    [area, selector],
+  );
+}
 
 test.describe("WhatsApp button and contact links", () => {
   for (const path of pages) {
@@ -72,6 +102,10 @@ test.describe("WhatsApp button and contact links", () => {
     const phone = menu.getByRole("link", { name: "+52 81 8162 1059" });
     await phone.scrollIntoViewIfNeeded();
     await expect(phone).toBeInViewport();
+    // The email is the last item of the menu.
+    const email = menu.getByRole("link", { name: "Enviar correo" });
+    await email.scrollIntoViewIfNeeded();
+    await expect(email).toBeInViewport();
   });
 
   test("both WhatsApp links with the same name open the same chat", async ({
@@ -89,10 +123,49 @@ test.describe("WhatsApp button and contact links", () => {
     expect(hrefs[0]).toBe(hrefs[1]);
   });
 
-  test("there is no email link until the site has an email", async ({
+  test("the footer and the privacy notice link the email of the domain", async ({
     page,
   }) => {
-    await page.goto("/");
-    await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
+    for (const [path, area] of [
+      ["/", "footer"],
+      ["/aviso-de-privacidad", ".privacy__contacts"],
+    ]) {
+      await page.goto(path);
+      const link = page.locator(area).getByRole("link", { name: EMAIL });
+      await expect(link, path).toBeVisible();
+      await expect(link).toHaveAttribute("href", `mailto:${EMAIL}`);
+    }
+  });
+
+  test("the long email pushes nothing off the footer or the phone menu", async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, "the widths are set here, so one project is enough");
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    for (const width of [
+      320, 360, 390, 414, 768, 1024, 1279, 1280, 1440, 1920,
+    ]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto("/");
+      await page.waitForLoadState("networkidle");
+      expect(
+        await outside(page, "footer", "footer a, footer h2, footer p"),
+        `footer at ${width} px`,
+      ).toEqual([]);
+      // Below 1024 px the header keeps its contacts inside the menu.
+      if (width < 1024) {
+        await page.getByRole("button", { name: "Abrir menú" }).click();
+        const email = page.locator(".nav__panel").getByRole("link", {
+          name: "Enviar correo",
+        });
+        await expect(email).toHaveAttribute("href", `mailto:${EMAIL}`);
+        await expect
+          .poll(() => outside(page, ".nav__panel", ".nav__panel a"), {
+            message: `menu at ${width} px`,
+          })
+          .toEqual([]);
+      }
+    }
   });
 });
