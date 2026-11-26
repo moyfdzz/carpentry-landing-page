@@ -2,11 +2,12 @@
 
 Each file records one decision: what was decided, why, and what was rejected. They are short on purpose. When a decision changes, write a new record that replaces the old one and mark the old one as `Superseded`, instead of editing history.
 
-| ADR                                 | Decision                                | Status   |
-| ----------------------------------- | --------------------------------------- | -------- |
-| [001](001-astro-cloudflare.md)      | Astro static site on Cloudflare Workers | Accepted |
-| [002](002-tickets-github-issues.md) | Tickets in a private GitHub repository  | Accepted |
-| [003](003-inline-svg-icons.md)      | Icons as inline SVG components          | Accepted |
+| ADR                                   | Decision                                            | Status   |
+| ------------------------------------- | --------------------------------------------------- | -------- |
+| [001](001-astro-cloudflare.md)        | Astro static site on Cloudflare Workers             | Accepted |
+| [002](002-tickets-github-issues.md)   | Tickets in a private GitHub repository              | Accepted |
+| [003](003-inline-svg-icons.md)        | Icons as inline SVG components                      | Accepted |
+| [004](004-content-security-policy.md) | Content Security Policy as a meta tag plus a header | Accepted |
 
 How the pieces fit together is in [../architecture.md](../architecture.md). How an agent works on a ticket is in [../agent-notes.md](../agent-notes.md).
 
