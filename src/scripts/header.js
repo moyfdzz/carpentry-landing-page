@@ -16,11 +16,20 @@ export function initHeader(root = document) {
   window.addEventListener("scroll", update, { passive: true });
   update();
 
-  const links = header.querySelectorAll(".nav__link");
+  const links = /** @type {NodeListOf<HTMLAnchorElement>} */ (
+    header.querySelectorAll(".nav__link")
+  );
   for (const link of links) {
-    link.addEventListener("click", () => {
-      for (const other of links) other.classList.remove(ACTIVE_CLASS);
+    link.addEventListener("click", (event) => {
+      // Ctrl, Cmd or Shift open the link elsewhere: this page stays where it is.
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+      for (const other of links) {
+        other.classList.remove(ACTIVE_CLASS);
+        other.removeAttribute("aria-current");
+      }
       link.classList.add(ACTIVE_CLASS);
+      // Screen readers hear what the highlight shows: a section of this page, or the page.
+      link.setAttribute("aria-current", link.hash ? "location" : "page");
     });
   }
 }

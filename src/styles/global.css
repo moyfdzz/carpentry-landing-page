@@ -110,7 +110,9 @@ a {
   *:after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    /* Zero, not "almost zero": even a tiny transition delays a change of `visibility` by a
+       frame, and the phone menu could not take the focus when it opens. */
+    transition-duration: 0s !important;
     transition-delay: 0s !important;
     scroll-behavior: auto !important;
   }

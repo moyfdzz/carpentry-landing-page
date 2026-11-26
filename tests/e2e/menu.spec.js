@@ -50,6 +50,36 @@ test.describe("phone menu", () => {
     await expect(opener).toBeFocused();
   });
 
+  test("takes the focus with reduced motion too", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const { opener, closer } = parts(page);
+    await opener.focus();
+    await page.keyboard.press("Enter");
+    await expect(closer).toBeFocused();
+  });
+
+  test("keeps the page behind it still", async ({ page }) => {
+    const { opener, menu } = parts(page);
+    await opener.click();
+    await expect(menu).toBeInViewport();
+    // Over the strip left of the panel, then over the panel past the end of its list.
+    for (const x of [15, 250]) {
+      await page.mouse.move(x, 400);
+      await page.mouse.wheel(0, 600);
+    }
+    await page.waitForTimeout(500);
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+
+    // Closed again, the page scrolls as always.
+    await page.keyboard.press("Escape");
+    // Wait until the panel has slid out from under the pointer.
+    await expect(menu).toBeHidden();
+    await page.mouse.wheel(0, 600);
+    await expect
+      .poll(() => page.evaluate(() => window.scrollY))
+      .toBeGreaterThan(0);
+  });
+
   test("keeps the focus inside while it is open", async ({ page }) => {
     const { opener, closer } = parts(page);
     await opener.click();

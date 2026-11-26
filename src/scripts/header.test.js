@@ -3,7 +3,7 @@ import { initHeader } from "./header.js";
 
 const markup = `
   <header class="header">
-    <a id="home" class="nav__link nav__link--active" href="#top">Inicio</a>
+    <a id="home" class="nav__link nav__link--active" href="/" aria-current="page">Inicio</a>
     <a id="about" class="nav__link" href="#about">Nosotros</a>
   </header>
 `;
@@ -36,6 +36,20 @@ describe("header", () => {
     document.getElementById("about")?.click();
     const active = [...document.querySelectorAll(".nav__link--active")];
     expect(active.map((link) => link.id)).toEqual(["about"]);
+    const current = [...document.querySelectorAll("[aria-current]")];
+    expect(
+      current.map((link) => [link.id, link.getAttribute("aria-current")]),
+    ).toEqual([["about", "location"]]);
+  });
+
+  it("keeps the highlight when a link is opened elsewhere", () => {
+    document
+      .getElementById("about")
+      ?.dispatchEvent(
+        new MouseEvent("click", { ctrlKey: true, bubbles: true }),
+      );
+    const active = [...document.querySelectorAll(".nav__link--active")];
+    expect(active.map((link) => link.id)).toEqual(["home"]);
   });
 
   it("does nothing on a page without the header", () => {

@@ -61,8 +61,7 @@ const { title, description, jsonLd } = Astro.props;
       {es.nav.skip}
     </a>
     <Header />
-    <!-- tabindex: the skip link moves the keyboard focus here in every browser. -->
-    <main id="main" tabindex="-1">
+    <main id="main">
       <slot />
     </main>
     <Callout />
@@ -72,9 +71,11 @@ const { title, description, jsonLd } = Astro.props;
     <script>
       import { initHeader } from "../scripts/header.js";
       import { initMenu } from "../scripts/menu.js";
+      import { initSkipLink } from "../scripts/skipLink.js";
 
       initHeader();
       initMenu();
+      initSkipLink();
     </script>
   </body>
 </html>

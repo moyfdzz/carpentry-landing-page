@@ -127,6 +127,18 @@ test.describe("headings", () => {
 });
 
 test.describe("keyboard", () => {
+  test("a click on the content draws no focus ring around it", async ({
+    page,
+  }) => {
+    await page.goto("/aviso-de-privacidad");
+    await page.locator(".privacy__section p").first().click();
+    await page.keyboard.press("ArrowDown");
+    const ring = await page
+      .locator("main")
+      .evaluate((el) => getComputedStyle(el).outlineStyle);
+    expect(ring).toBe("none");
+  });
+
   for (const { name, path } of pages) {
     test(`the first Tab of the ${name} page skips to the content`, async ({
       page,

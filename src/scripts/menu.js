@@ -90,7 +90,8 @@ export function initMenu(root = document) {
 
   panel.addEventListener("click", (event) => {
     const link = /** @type {Element} */ (event.target).closest("a");
-    if (!link) return;
+    // The same links are the menu of the wide header row, where there is nothing to close.
+    if (!link || !isOpen()) return;
     const url = new URL(link.href, window.location.href);
     const samePage = url.pathname === window.location.pathname && url.hash;
     // A link to a section of this page moves the reader there: the focus must not jump back.

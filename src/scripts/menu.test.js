@@ -140,6 +140,12 @@ describe("phone menu", () => {
     expect(document.activeElement).not.toBe(byId("open"));
   });
 
+  it("leaves the focus of a link alone while the menu is closed", () => {
+    byId("last").focus();
+    byId("last").click();
+    expect(document.activeElement).toBe(byId("last"));
+  });
+
   it("closes on a link to another page", () => {
     byId("open").click();
     // jsdom cannot navigate.

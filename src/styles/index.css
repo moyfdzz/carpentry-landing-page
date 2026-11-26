@@ -148,9 +148,14 @@
   display: none;
 }
 
+/* The page behind the open menu does not scroll. */
+html:has(.nav__panel--open) {
+  overflow: hidden;
+}
+
 .nav__close {
   align-self: flex-end;
-  margin: 0.5rem 0.5rem 0 0;
+  margin: var(--space-3) var(--space-1) 0 0;
 }
 
 .nav__links {
@@ -162,10 +167,11 @@
      the top and scrolls, so no link is cut off out of reach. */
   justify-content: safe center;
   overflow-y: auto;
+  overscroll-behavior: contain;
   align-items: center;
   gap: 5rem;
   /* The larger bottom space puts the centered list a little above the middle. */
-  padding: 2rem 5rem 12rem;
+  padding: var(--space-4) var(--space-7) var(--space-10);
 }
 
 @media screen and (min-width: 1024px) {
@@ -879,7 +885,7 @@
 .footer__links h2 {
   font-weight: 400;
   /* The links under it have their own space above the text. */
-  margin-bottom: 1.2rem;
+  margin-bottom: var(--space-3);
 }
 
 .footer__link {
