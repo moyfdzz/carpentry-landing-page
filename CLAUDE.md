@@ -31,6 +31,7 @@ Astro 7 (static, prerendered) with one React 19 island (the contact form, from C
 - `src/utils/seo.js`, `robots.js`, `security.js`: structured data, robots.txt and security.txt, built from `site.js`; the `Seo` component and the endpoints in `src/pages` use them. Page titles and descriptions are in `es.seo`
 - `src/data/services.js`: the services catalog (id, slug, icon, image, in the order the site shows them), merged with each service's texts from `es.services.items`; the cards, the About count and the future service pages read it
 - `src/layouts`, `src/components`: `BaseLayout`, header, footer, section components
+- `src/islands`: the React contact form and its success dialog (CLB-15); the validation is in `src/utils/contactValidation.js`, and the texts reach it as a prop from `es.contact.form`
 - `src/scripts/main.js`: the legacy browser script, ported 1:1 and replaced piece by piece (excluded from type checks until then)
 - `src/styles`: `tokens.css` (the only place with color, size and timing values), `global.css` (base styles, focus ring, reduced motion) and the page stylesheets
 - `src/assets/images/ai/`: the site images (WebP, under 200 KB each), used with `<Image>` of `astro:assets` through the `@assets` alias; `docs/ai-images.md` says how they are made
