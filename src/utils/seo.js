@@ -63,6 +63,20 @@ export function toSafeJson(data) {
 }
 
 /**
+ * The address of the workshop for structured data: the city only, since it has no shop front.
+ * @param {import("@config/site.js").SiteConfig} site The site config.
+ * @returns {Record<string, string>} The schema.org `PostalAddress`.
+ */
+function postalAddress(site) {
+  return {
+    "@type": "PostalAddress",
+    addressLocality: site.city,
+    addressRegion: site.region,
+    addressCountry: site.countryCode,
+  };
+}
+
+/**
  * @typedef {object} BusinessService
  * @property {string} name Name of the service.
  * @property {string} summary One sentence about it.
@@ -98,12 +112,7 @@ export function buildBusiness({
     telephone: site.phone,
     ...(site.email ? { email: site.email } : {}),
     foundingDate: String(site.foundedYear),
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: site.city,
-      addressRegion: site.region,
-      addressCountry: site.countryCode,
-    },
+    address: postalAddress(site),
     // Place, not City: the list mixes towns with parts of Monterrey (Cumbres).
     areaServed: site.cities.map((name) => ({ "@type": "Place", name })),
     openingHoursSpecification: {
@@ -155,6 +164,8 @@ export function buildService({ site, service, path }) {
       name: site.name,
       url: home,
       telephone: site.phone,
+      // A page is read on its own, and a local business without an address is incomplete.
+      address: postalAddress(site),
     },
     areaServed: site.cities.map((name) => ({ "@type": "Place", name })),
   };

@@ -9,6 +9,11 @@ import type { Service } from "@data/services.js";
 import { buildBreadcrumbs, buildService } from "@utils/seo.js";
 import "../../styles/service.css";
 
+/**
+ * Tells Astro which pages to build: one per service of the catalog.
+ * @returns {{ params: { slug: string }, props: { service: Service } }[]} The address and the
+ *   service of each page.
+ */
 export function getStaticPaths() {
   return services.map((service) => ({
     params: { slug: service.slug },

@@ -38,6 +38,7 @@ describe("buildService", () => {
       "@type": business["@type"],
       name: site.name,
       telephone: site.phone,
+      address: business.address,
     });
     expect(data.areaServed).toEqual(business.areaServed);
   });
