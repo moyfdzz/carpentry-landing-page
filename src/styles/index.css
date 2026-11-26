@@ -610,6 +610,19 @@ html:has(.nav__panel--open) {
   margin-top: var(--space-2);
 }
 
+/* The name opens the service page: underlined so it reads as a link, and tall enough to tap. */
+.service-card__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-size);
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+
+.service-card__link:hover {
+  color: var(--color-primary);
+}
+
 .service-card__summary {
   font-size: var(--text-base);
   color: var(--color-text-muted);

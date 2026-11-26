@@ -1,0 +1,44 @@
+---
+// One page per service of the catalog, at /servicios/<slug>, built ahead of time.
+import BaseLayout from "@layouts/BaseLayout.astro";
+import ServiceDetail from "@components/ServiceDetail.astro";
+import { site } from "@config/site.js";
+import { es } from "@copy/es.js";
+import { servicePath, services } from "@data/services.js";
+import type { Service } from "@data/services.js";
+import { buildBreadcrumbs, buildService } from "@utils/seo.js";
+import "../../styles/service.css";
+
+export function getStaticPaths() {
+  return services.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+interface Props {
+  service: Service;
+}
+
+const { service } = Astro.props;
+const path = servicePath(service.slug);
+
+const jsonLd = [
+  buildService({ site, service, path }),
+  buildBreadcrumbs(
+    [
+      { name: es.nav.home, path: "/" },
+      { name: service.name, path },
+    ],
+    site.url,
+  ),
+];
+---
+
+<BaseLayout
+  title={es.seo.service.title(service.name)}
+  description={es.seo.service.description(service.summary)}
+  jsonLd={jsonLd}
+>
+  <ServiceDetail service={service} />
+</BaseLayout>

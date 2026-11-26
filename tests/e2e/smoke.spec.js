@@ -1,9 +1,11 @@
 import { expect, test } from "@playwright/test";
+import { sampleServicePath } from "./service-paths.js";
 
 const pages = [
   { name: "home", path: "/" },
   { name: "contact", path: "/contacto" },
   { name: "privacy", path: "/aviso-de-privacidad" },
+  { name: "service", path: sampleServicePath },
 ];
 
 for (const { name, path } of pages) {

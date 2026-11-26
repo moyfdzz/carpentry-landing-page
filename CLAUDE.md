@@ -26,11 +26,11 @@ Astro 7 (static, prerendered) with one React 19 island (the contact form, from C
 
 ## Folder map
 
-- `src/pages`: one file per route (`index.astro`, `contacto.astro`)
+- `src/pages`: one file per route (`index.astro`, `contacto.astro`, and `servicios/[slug].astro`, one page per service of the catalog)
 - `src/config/site.js`: **every fact about the business** (name, phone, WhatsApp, email, area, hours, founding year, social profiles, featured posts). Components read it with `import { site } from "@config/site.js"`; a test fails if a component or script repeats the name, the phone or WhatsApp number, a social profile or a featured post. `null` means "not decided yet" (the email waits for the domain) and the site hides what depends on it. `src/utils/experience.js` computes the "25+ years" (rounded down to a multiple of five) and the footer year; both are fixed when the site is built, so a build after New Year keeps them current.
 - `src/copy/es.js`: **every visible text** of the site, read with `import { es } from "@copy/es.js"`. Sentences that mention a business fact (hours, cities, payment methods) are built from `site.js` there. A test fails if a component writes text in its markup or if a text is in capitals.
 - `src/utils/seo.js`, `robots.js`, `security.js`: structured data, robots.txt and security.txt, built from `site.js`; the `Seo` component and the endpoints in `src/pages` use them. Page titles and descriptions are in `es.seo`
-- `src/data/services.js`: the services catalog (id, slug, icon, image, in the order the site shows them), merged with each service's texts from `es.services.items`; the cards, the About count and the future service pages read it
+- `src/data/services.js`: the services catalog (id, slug, icon, image, in the order the site shows them), merged with each service's texts from `es.services.items`; the cards, the About count and the service pages read it
 - `src/layouts`, `src/components`: `BaseLayout`, header, footer, section components
 - `src/islands`: the React contact form and its success dialog (CLB-15); the validation is in `src/utils/contactValidation.js`, and the texts reach it as a prop from `es.contact.form`
 - `src/scripts`: the browser scripts, each with its tests: `menu.js` (the phone menu, a modal dialog while open), `header.js` (slim header after scrolling and menu highlight), `skipLink.js` (moves the focus to the content) and `carousel.js` (service cards). The site has no scroll animations (owner decision, CLB-23)

@@ -2,9 +2,25 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { es } from "@copy/es.js";
-import { services } from "./services.js";
+import { servicePath, services } from "./services.js";
 
 describe("services catalog", () => {
+  it("gives each service the address of its page", () => {
+    expect(servicePath("pintura-y-acabados")).toBe(
+      "/servicios/pintura-y-acabados",
+    );
+  });
+
+  it.each(services)(
+    "$id has a page title and description that search engines show whole",
+    (service) => {
+      expect(es.seo.service.title(service.name).length).toBeLessThanOrEqual(60);
+      const { length } = es.seo.service.description(service.summary);
+      expect(length).toBeGreaterThanOrEqual(70);
+      expect(length).toBeLessThanOrEqual(160);
+    },
+  );
+
   it("has the seven services the owner confirmed, in order", () => {
     expect(services.map((service) => service.id)).toEqual([
       "custom",

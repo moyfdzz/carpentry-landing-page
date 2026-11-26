@@ -130,6 +130,37 @@ export function buildBusiness({
 }
 
 /**
+ * Builds the structured data of one service of the workshop, for its own page. The provider has the
+ * same `@id` as the business of the home page, so search engines read them as one.
+ * @param {object} options What to describe.
+ * @param {import("@config/site.js").SiteConfig} options.site The site config.
+ * @param {{ name: string, description: string }} options.service The service.
+ * @param {string} options.path Path of the service page.
+ * @returns {Record<string, unknown>} The JSON-LD object.
+ */
+export function buildService({ site, service, path }) {
+  const home = absoluteUrl("/", site.url);
+  const url = absoluteUrl(path, site.url);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${url}#service`,
+    name: service.name,
+    serviceType: service.name,
+    description: service.description,
+    url,
+    provider: {
+      "@type": "HomeAndConstructionBusiness",
+      "@id": `${home}#business`,
+      name: site.name,
+      url: home,
+      telephone: site.phone,
+    },
+    areaServed: site.cities.map((name) => ({ "@type": "Place", name })),
+  };
+}
+
+/**
  * Builds the structured data of a list of questions and answers.
  * @param {{ question: string, answer: string }[]} questions The questions, with plain-text answers.
  * @returns {Record<string, unknown>} The JSON-LD object.

@@ -1,8 +1,9 @@
 import { expect, test } from "@playwright/test";
+import { servicePaths } from "./service-paths.js";
 
 // Phones from the narrowest still in use to large desktop screens.
 const WIDTHS = [320, 360, 390, 414, 768, 1024, 1280, 1440, 1920];
-const pages = ["/", "/contacto", "/aviso-de-privacidad"];
+const pages = ["/", "/contacto", "/aviso-de-privacidad", ...servicePaths];
 
 test.describe("nine screen widths", () => {
   // The widths are set here, so one browser project is enough.
