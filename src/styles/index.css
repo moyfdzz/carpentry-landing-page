@@ -1,25 +1,5 @@
 /* Page styles of the home page. Values come from tokens.css; base styles are in global.css. */
 
-/* -------------------- Legacy menu toggles -------------------- */
-/* The two menu toggles are still <div class="button"> until CLB-23 makes them real buttons. */
-.button {
-  padding: 1rem 2rem;
-  border-radius: var(--radius-pill);
-  border: none;
-  cursor: pointer;
-  font-size: var(--text-sm);
-  font-weight: 500;
-  user-select: none;
-  -webkit-user-select: none;
-  touch-action: manipulation;
-}
-
-@media screen and (min-width: 768px) {
-  .button {
-    padding: 2rem 2.5rem;
-  }
-}
-
 /* -------------------- Utilities -------------------- */
 [class$="container"] {
   width: var(--container-width);
@@ -40,16 +20,32 @@
   }
 }
 
-.header__button--close-menu,
-.header__button--show-menu {
+/* The two buttons of the phone menu: open (header) and close (inside the panel). */
+.menu-toggle {
+  flex: none;
+  min-width: var(--target-size);
+  min-height: var(--target-size);
+  padding: 1rem 2rem;
   color: var(--color-ink);
   font-size: var(--text-lg);
+  line-height: 1.2;
+  background-color: transparent;
+  border: none;
+  border-radius: var(--radius-pill);
   cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+@media screen and (min-width: 768px) {
+  .menu-toggle {
+    padding: 2rem 2.5rem;
+  }
 }
 
 @media screen and (min-width: 1024px) {
-  .header__button--close-menu,
-  .header__button--show-menu {
+  .menu-toggle {
     display: none;
   }
 }
@@ -111,50 +107,99 @@
 
 /* -------------------- NAVBAR -------------------- */
 
-/* Menu */
-.nav__links {
+/* Menu: a side panel below 1024 px. Closed, it is also hidden, so the keyboard and screen
+   readers do not reach links that are off screen; it hides once it has slid out. */
+.nav__panel {
   position: absolute;
   top: 0;
   right: -100%;
   width: min(90%, 50rem);
   height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg);
+  box-shadow: var(--shadow-card);
+  visibility: hidden;
+  transition:
+    right var(--duration-slow) var(--ease),
+    visibility 0s linear var(--duration-slow);
+}
+
+.nav__panel--open {
+  right: 0;
+  visibility: visible;
+  transition:
+    right var(--duration-slow) var(--ease),
+    visibility 0s;
+}
+
+/* Invisible layer over the page while the menu is open: a tap on it closes the menu. */
+.nav__backdrop {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+}
+
+.nav__backdrop[hidden] {
+  display: none;
+}
+
+/* The page behind the open menu does not scroll. */
+html:has(.nav__panel--open) {
+  overflow: hidden;
+}
+
+.nav__close {
+  align-self: flex-end;
+  margin: var(--space-3) var(--space-1) 0 0;
+}
+
+.nav__links {
+  flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   /* Centered, but on a short screen (a small phone, or one turned sideways) the list starts at
      the top and scrolls, so no link is cut off out of reach. */
   justify-content: safe center;
   overflow-y: auto;
+  overscroll-behavior: contain;
   align-items: center;
   gap: 5rem;
-  padding: 5rem 5rem;
-  background-color: var(--color-bg);
-  box-shadow: var(--shadow-card);
-  transition: right var(--duration-slow) var(--ease);
+  /* The larger bottom space puts the centered list a little above the middle. */
+  padding: var(--space-4) var(--space-7) var(--space-10);
 }
 
 @media screen and (min-width: 1024px) {
-  .nav__links {
+  .nav__panel {
     position: static;
     width: initial;
     height: auto;
     flex-direction: row;
+    background-color: unset;
+    box-shadow: none;
+    visibility: visible;
+  }
+
+  .nav__links {
+    flex-direction: row;
     overflow-y: visible;
     gap: unset;
     color: var(--color-text);
-    background-color: unset;
-    box-shadow: none;
     padding: initial;
   }
 }
 
-/* -------------------- Show menu -------------------- */
-.active {
-  right: 0;
-}
-
 /* A soft beige pill shows the page you are on and the link under the pointer. */
 .nav__link {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--target-size);
   margin: 0 0.2rem;
   padding: 1rem 1.6rem;
   border-radius: var(--radius-pill);
@@ -180,15 +225,6 @@
 
 .nav__link--active {
   font-weight: 600;
-}
-
-.close-menu {
-  position: absolute;
-  top: 0;
-  right: 0;
-  margin: 2.5rem;
-  color: var(--color-ink);
-  z-index: 1;
 }
 
 /* The header button is a Button component; it only shows on large screens. */
@@ -406,7 +442,7 @@
   }
 }
 
-.about__reason h2 {
+.about__reason h3 {
   font-size: var(--text-2xl);
   color: var(--color-primary);
 }
@@ -447,10 +483,10 @@
   }
 }
 
-.about__services-diversity div h4 {
+.about__services-diversity div h3 {
+  font-family: var(--font-body);
   font-size: var(--text-2xl);
   font-weight: 400;
-  white-space: nowrap;
 }
 
 .about__services-diversity div hr {
@@ -458,15 +494,17 @@
   border: 0.1rem solid var(--color-border);
 }
 
-.about__services-diversity h5 {
-  font-size: var(--text-2xl);
-  font-weight: 600;
-  color: var(--color-primary);
-}
-
 .about__services-diversity p {
   font-size: var(--text-md);
   color: var(--color-text-muted);
+}
+
+/* The big number of services. Two classes, to win over the paragraph styles above. */
+.about__services-diversity .about__services-count {
+  margin-bottom: 0;
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  color: var(--color-primary);
 }
 
 /* The about button is a Button component. */
@@ -754,6 +792,8 @@
 }
 
 .callout__title {
+  font-family: var(--font-body);
+  color: inherit;
   font-size: var(--text-xl);
   text-align: center;
   margin-bottom: 1rem;
@@ -802,6 +842,8 @@
 
 .footer__logo {
   display: inline-flex;
+  align-items: center;
+  min-height: var(--target-size);
   margin-bottom: 3rem;
   transition: opacity var(--duration-base) var(--ease);
 }
@@ -833,25 +875,32 @@
   color: var(--color-on-ink-muted);
 }
 
-.footer__links h4 {
+.footer__links h2,
+.socials__section h2 {
+  font-family: var(--font-body);
+  color: inherit;
   font-size: var(--text-lg);
+}
+
+.footer__links h2 {
   font-weight: 400;
-  margin-bottom: 2.2rem;
+  /* The links under it have their own space above the text. */
+  margin-bottom: var(--space-3);
 }
 
 .footer__link {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
 }
 
-@media screen and (min-width: 768px) {
-  .footer__link {
-    gap: 2rem;
-  }
-}
-
+/* Tall enough to tap on a phone, so they need no gap between them. */
 .footer__link a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--target-size);
+  /* Keeps two links apart when their text takes two lines. */
+  padding-block: var(--space-2);
   font-size: var(--text-base);
   color: var(--color-on-ink-muted);
   transition: all var(--duration-base) var(--ease);
@@ -863,8 +912,7 @@
   transform: translateX(0.3rem);
 }
 
-.socials__section h4 {
-  font-size: var(--text-lg);
+.socials__section h2 {
   margin-bottom: 1.6rem;
 }
 

@@ -135,10 +135,17 @@ export const es = {
     faq: "Preguntas",
     contact: "Contacto",
     cta: "Contáctanos",
+    // Read or shown to people who use a keyboard or a screen reader.
+    skip: "Saltar al contenido",
+    menu: "Menú",
+    openMenu: "Abrir menú",
+    closeMenu: "Cerrar menú",
   },
 
   // The floating WhatsApp button of every page.
   whatsappButton: {
+    // Name of the page area that holds the button, for screen readers.
+    region: "WhatsApp",
     label: "Escríbenos por WhatsApp",
     message: "Hola, vi su página y me gustaría cotizar un proyecto.",
   },

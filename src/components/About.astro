@@ -19,7 +19,7 @@ const reasons = [
 
 <!-- About Section -->
 <section class="about" id="about">
-  <h1 class="about__title">{copy.title}</h1>
+  <h2 class="about__title">{copy.title}</h2>
   <div class="about__container">
     <div class="about__imgs">
       <Image
@@ -37,7 +37,7 @@ const reasons = [
         {reasons.map((reason) => (
           <li class="about__reason">
             <div>
-              <h2>{reason.title}</h2>
+              <h3>{reason.title}</h3>
               <hr />
             </div>
             <p>{reason.text}</p>
@@ -48,12 +48,12 @@ const reasons = [
       <!-- Services Diversity: the number is the size of the services catalog -->
       <div class="about__services-diversity">
         <div>
-          <h4>
+          <h3>
             <b>{copy.servicesTitle}</b>
-          </h4>
+          </h3>
           <hr />
         </div>
-        <h5>{services.length}</h5>
+        <p class="about__services-count">{services.length}</p>
         <p>{copy.servicesText}</p>
       </div>
 

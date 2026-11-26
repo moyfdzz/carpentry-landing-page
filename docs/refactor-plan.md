@@ -37,7 +37,7 @@ The goal is to repeat the refactor of `holistic-spa-landing-page` (same stack, s
 - **Styles:** plain CSS with tokens (`src/styles/tokens.css`, `global.css`, scoped `<style>`). No Tailwind.
 - **Quality:** ESLint 9 flat config (astro, jsx-a11y, react, jsdoc), Prettier, Husky + lint-staged, commitlint, `.editorconfig`, `.nvmrc` (Node 22 LTS).
 - **Tests:** Vitest (jsdom, Testing Library), Playwright (desktop and Pixel 7) with axe, Lighthouse CI.
-- **Removed:** Swiper, ScrollReveal, simpleParallax, Font Awesome CDN. Replaced by a CSS `scroll-snap` carousel, an own `reveal.js` that respects `prefers-reduced-motion`, and Lucide icons.
+- **Removed:** Swiper, ScrollReveal, simpleParallax, Font Awesome CDN. Replaced by a CSS `scroll-snap` carousel and Lucide icons. The scroll fade-in is removed and nothing replaces it (owner, 2026-11-25, CLB-23; the plan first asked for an own `reveal.js`).
 
 Structure: `public/`, `src/{assets, pages, views, layouts, components, islands, data, config, utils, scripts, styles}`, `tests/e2e`, `docs/`. Files from holistic-spa are adapted, not copied blindly.
 
@@ -91,8 +91,8 @@ Status as of 2026-11-25. Keep this table up to date in each PR.
 | CLB-19 | Service pages (optional)                                 | M3 · Features         | Todo      |
 | CLB-20 | Real work gallery and testimonials (optional)            | M3 · Features         | Todo      |
 | CLB-21 | Privacy notice                                           | M3 · Features         | Done      |
-| CLB-22 | Security headers                                         | M3 · Features         | In review |
-| CLB-23 | Accessibility and responsive QA                          | M4 · QA & Launch      | Todo      |
+| CLB-22 | Security headers                                         | M3 · Features         | Done      |
+| CLB-23 | Accessibility and responsive QA                          | M4 · QA & Launch      | In review |
 | CLB-24 | Lighthouse CI with budgets                               | M4 · QA & Launch      | Todo      |
 | CLB-25 | Launch on the custom domain                              | M4 · QA & Launch      | Todo      |
 | CLB-26 | CHANGELOG 2.0.0                                          | M4 · QA & Launch      | Todo      |
@@ -131,6 +131,6 @@ Status as of 2026-11-25. Keep this table up to date in each PR.
 - Per ticket: lint, format check, type check, unit tests, build, e2e, and Lighthouse when layout or performance changes. Review the Cloudflare preview on desktop and mobile.
 - CLB-2: visual comparison of the port against the current site at 1440 px and 390 px.
 - CLB-18: e2e tests for title, description (70 to 175 characters), canonical, Open Graph, JSON-LD, robots and sitemap.
-- CLB-23: axe with no serious or critical violations on all pages and states.
+- CLB-23: axe with no violations on all pages and states; keyboard, tap targets and nine screen widths.
 - CLB-15: unit tests for validation plus a real submission from the preview, done by the owner.
 - CLB-25: Lighthouse on production, sitemap in Search Console, 301 redirects verified.

@@ -61,7 +61,7 @@ const mailto = emailUrl();
     </div>
 
     <div class="footer__links">
-      <h4>{copy.companyTitle}</h4>
+      <h2>{copy.companyTitle}</h2>
       <div class="footer__link">
         <a href="/">{es.nav.home}</a>
         <a href="/#about">{es.nav.about}</a>
@@ -71,7 +71,7 @@ const mailto = emailUrl();
     </div>
 
     <div class="footer__links">
-      <h4>{copy.workTitle}</h4>
+      <h2>{copy.workTitle}</h2>
       <div class="footer__link">
         {site.featuredPosts.map((post) => (
           <a href={post.url} target="_blank" rel="noopener noreferrer">
@@ -82,7 +82,7 @@ const mailto = emailUrl();
     </div>
 
     <div class="footer__links">
-      <h4>{copy.supportTitle}</h4>
+      <h2>{copy.supportTitle}</h2>
       <div class="footer__link">
         <a href="/#FAQ">{copy.faq}</a>
         <a href="/#services">{es.nav.services}</a>
@@ -91,7 +91,7 @@ const mailto = emailUrl();
       </div>
     </div>
     <div class="socials__section">
-      <h4>{copy.socialTitle}</h4>
+      <h2>{copy.socialTitle}</h2>
       <div class="socials">
         {socials.map(({ label, url, icon, Icon }) => (
           <a

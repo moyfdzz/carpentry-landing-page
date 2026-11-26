@@ -114,6 +114,23 @@ test.describe("motion", () => {
     expect(seconds).toBeLessThan(0.001);
   });
 
+  for (const path of ["/", "/contacto"]) {
+    test(`${path} shows its content at once, with no scroll animation`, async ({
+      page,
+    }) => {
+      await page.emulateMedia({ reducedMotion: "no-preference" });
+      await page.goto(path);
+      await page.waitForLoadState("networkidle");
+      // Nothing waits, see-through, for the visitor to scroll to it.
+      const faded = await page.evaluate(() =>
+        [...document.querySelectorAll("main *")]
+          .filter((el) => Number(getComputedStyle(el).opacity) === 0)
+          .map((el) => el.className),
+      );
+      expect(faded).toEqual([]);
+    });
+  }
+
   test("transitions run normally otherwise", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto("/");

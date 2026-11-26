@@ -32,7 +32,6 @@
     "lucide-static": "1.79.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "scrollreveal": "4.0.9",
     "simple-icons": "16.38.1",
     "wrangler": "4.167.0"
   },

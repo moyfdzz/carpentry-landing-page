@@ -45,7 +45,7 @@ test.describe("WhatsApp button and contact links", () => {
       .getByRole("link", { name: "+52 81 8162 1059" });
     if (isMobile) {
       // On a phone it is inside the menu.
-      await page.locator(".show-menu").click();
+      await page.getByRole("button", { name: "Abrir menú" }).click();
       await expect(phone).toBeVisible();
       await expect(phone).toHaveAttribute("href", "tel:+528181621059");
     } else {
@@ -64,7 +64,7 @@ test.describe("WhatsApp button and contact links", () => {
     test.skip(!isMobile, "the menu is a side panel only on phones");
     await page.setViewportSize({ width: 390, height: 560 });
     await page.goto("/");
-    await page.locator(".show-menu").click();
+    await page.getByRole("button", { name: "Abrir menú" }).click();
     const menu = page.locator(".nav__links");
     const first = menu.getByRole("link", { name: "Inicio" });
     await expect(first).toBeInViewport();
