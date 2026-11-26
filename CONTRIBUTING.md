@@ -38,7 +38,7 @@ npm run test:e2e   # first time: npx playwright install chromium
 
 `npm run lint:fix` and `npm run format` fix most problems automatically.
 
-If the change can affect speed or layout, also run `npm run build` and then `npm run test:lighthouse` (it needs Chrome). The budgets are in `lighthouserc.json`; a change that breaks one is fixed, and a budget is only lowered with the owner's OK.
+If the change can affect speed or layout, also run `npm run build` and then `npm run test:lighthouse` (it needs Chrome). The budgets are in `lighthouserc.json`; a change that breaks one is fixed, and a budget is only loosened (a lower score or a higher maximum) with the owner's OK.
 
 ## Code standards
 

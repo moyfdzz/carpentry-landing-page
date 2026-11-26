@@ -2,6 +2,7 @@
 // scores should be measured on compressed files, as visitors get them. Addresses work as in
 // production (/contacto is contacto.html). It does not apply _headers or _redirects; the e2e
 // tests check those on `astro preview`. It listens on this computer only.
+import { existsSync, realpathSync } from "node:fs";
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, resolve, sep } from "node:path";
@@ -118,8 +119,17 @@ export function createStaticServer(directory) {
   });
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+// Run directly, not imported by a test. Node gives import.meta.url the real path of this file,
+// so the path in argv is resolved too: the folder may be reached through a link.
+if (
+  process.argv[1] &&
+  realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)
+) {
   const directory = fileURLToPath(new URL("../dist/client", import.meta.url));
+  if (!existsSync(resolve(directory, "index.html"))) {
+    console.error(`No build in ${directory}: run "npm run build" first.`);
+    process.exit(1);
+  }
   createStaticServer(directory).listen(PORT, HOST, () => {
     // lighthouserc.json waits for the word "Serving".
     console.log(`Serving ${directory} at http://${HOST}:${PORT}`);
