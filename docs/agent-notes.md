@@ -78,6 +78,7 @@ Say what was verified, what was not and why, and never claim something works tha
 - Do not edit a file by line number after another edit added lines to it: match on text. Prettier realigns Markdown tables, so a `sed` on a table row must match the new spacing.
 - The Bash tool has no `jq`: filter JSON with `gh ... --jq`.
 - **Memory of Claude Code** lives under `~/.claude/projects/<the project folder with dashes>/memory/`; copy the folder name from an existing path, a wrong dash creates a stray folder.
+- **Workers Builds fails right at the start** naming the build token: not a code problem. The owner picks or creates a token in the Worker, Settings, Build, API token, then retries the build.
 
 ## CI and deploys
 

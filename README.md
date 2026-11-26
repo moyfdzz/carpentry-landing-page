@@ -43,9 +43,10 @@ Git hooks (Husky) run lint-staged on commit and commitlint on the message. Commi
 | `src/scripts`, `src/styles`     | The browser script and the CSS                                     |
 | `src/assets/images/ai/`         | Site images, optimized at build time by `astro:assets`             |
 | `public/`                       | Files served as they are (favicon, sharing image)                  |
-| `scripts/`                      | The static server that Lighthouse CI measures                      |
+| `scripts/`                      | The static server that Lighthouse CI measures, and unit tests      |
 | `tests/e2e`                     | Playwright tests (unit tests sit next to the code)                 |
 | `docs/`                         | Plan, architecture, decision records (`adr/`) and notes for agents |
+| `docs/brand/`                   | Scripts that draw the logo, icons and social media images          |
 | `.github/`                      | Workflows, Dependabot and the PR template                          |
 | `.claude/`                      | Claude Code settings, slash commands and the format hook           |
 
