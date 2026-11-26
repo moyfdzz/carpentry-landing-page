@@ -140,6 +140,16 @@
   font-size: var(--text-xs);
 }
 
+.cf__note a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+
+.cf__note a:hover {
+  color: var(--color-primary-hover);
+}
+
 .cf__error {
   margin-top: var(--space-2);
   color: var(--color-danger);

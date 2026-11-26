@@ -3,10 +3,12 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { site } from "@config/site.js";
 import {
+  addressLine,
   emailUrl,
   es,
   hoursSentence,
   listJoin,
+  longDate,
   phoneUrl,
   whatsappUrl,
 } from "./es.js";
@@ -116,6 +118,57 @@ describe("copy built from the site config", () => {
     expect(emailUrl()).toBe(site.email ? `mailto:${site.email}` : null);
   });
 
+  it("writes the address with every part, once the city when it is the municipio", () => {
+    const address = {
+      street: "Avenida Uno",
+      number: "100",
+      neighborhood: "Centro",
+      postalCode: "64000",
+      city: "Monterrey",
+      municipality: "Monterrey",
+      state: "Nuevo León",
+    };
+    expect(addressLine(address)).toBe(
+      "Avenida Uno 100, col. Centro, C. P. 64000, Monterrey, Nuevo León, México",
+    );
+    expect(
+      addressLine({ ...address, city: "Cumbres", municipality: "Monterrey" }),
+    ).toContain("C. P. 64000, Cumbres, Monterrey, Nuevo León");
+    expect(addressLine(null)).toBe("");
+  });
+
+  it("writes a date the Spanish way, without moving it a day", () => {
+    expect(longDate("2026-11-25")).toBe("25 de noviembre de 2026");
+    expect(longDate("2027-01-01")).toBe("1 de enero de 2027");
+  });
+
+  it("gives the privacy notice every element the law asks for", () => {
+    const text = JSON.stringify(es.privacy);
+    // LFPDPPP, article 15: identity and address, data, purposes, how to limit them, ARCO rights,
+    // and how changes are announced; and the authority to go to.
+    expect(text).toContain(site.privacy.responsible);
+    expect(text).toContain(site.name);
+    if (site.privacy.address) expect(text).toContain(addressLine());
+    for (const words of [
+      "Qué datos personales",
+      "sensibles",
+      "Para qué usamos",
+      "limitar el uso",
+      "derechos ARCO",
+      "revocar tu consentimiento",
+      "Cambios a este aviso",
+      "Cookies",
+      "Secretaría Anticorrupción y Buen Gobierno",
+    ]) {
+      expect(text).toContain(words);
+    }
+    // Next to the form: one line and a link; the name and address stay on the full notice.
+    const form = es.contact.form;
+    const line = `${form.privacyNote} ${form.privacyLink}`;
+    expect(line).toBe("Al enviar, aceptas nuestro aviso de privacidad");
+    expect(line).not.toContain(site.privacy.responsible);
+  });
+
   it("puts the experience in the hero and the first reason", () => {
     expect(es.hero.subtitle(25)).toContain("Más de 25 años");
     expect(es.about.experienceTitle(25)).toBe("25+ años de oficio");
@@ -188,6 +241,7 @@ describe("copy style", () => {
     ["es.hero.subtitle(25)", es.hero.subtitle(25)],
     ["es.about.experienceTitle(25)", es.about.experienceTitle(25)],
     ["es.footer.socialLabel()", es.footer.socialLabel("Facebook")],
+    ["es.privacy.updated()", es.privacy.updated("2026-11-25")],
     ["es.services.whatsappLabel()", es.services.whatsappLabel("Reparación")],
     [
       "es.services.whatsappMessage()",

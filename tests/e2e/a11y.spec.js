@@ -4,6 +4,7 @@ import { expect, test } from "@playwright/test";
 const pages = [
   { name: "home", path: "/" },
   { name: "contact", path: "/contacto" },
+  { name: "privacy", path: "/aviso-de-privacidad" },
 ];
 
 // The gate is "no serious or critical violations" on the ported pages. The open FAQ has its own

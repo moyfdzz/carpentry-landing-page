@@ -331,7 +331,18 @@ export default function ContactForm({
         {error("message")}
       </div>
 
-      <p className="cf__note">{copy.privacyNote}</p>
+      {/* The privacy notice is at hand before sending, so sending is tacit consent to it
+          (LFPDPPP, article 7). */}
+      <p className="cf__note">
+        {copy.privacyNote}{" "}
+        <a
+          href="/aviso-de-privacidad"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {copy.privacyLink} {copy.privacyLinkNewTab}
+        </a>
+      </p>
 
       <button
         type="submit"

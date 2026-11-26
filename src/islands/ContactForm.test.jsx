@@ -161,6 +161,22 @@ describe("ContactForm", () => {
     expect(screen.getByLabelText(copy.name)).toHaveValue("");
   });
 
+  it("links the privacy notice before the send button, in a new tab that it announces", () => {
+    renderForm();
+    const link = screen.getByRole("link", {
+      name: `${copy.privacyLink} ${copy.privacyLinkNewTab}`,
+    });
+    expect(link).toHaveAttribute("href", "/aviso-de-privacidad");
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link.closest("p")).toHaveTextContent(copy.privacyNote);
+    const button = screen.getByRole("button", { name: copy.submit });
+    // Before the button in reading order, so the notice is at hand when the form is sent.
+    expect(
+      link.compareDocumentPosition(button) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(screen.queryByRole("checkbox")).toBeNull();
+  });
+
   it("does not send an invalid form", () => {
     const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);

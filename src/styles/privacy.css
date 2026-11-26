@@ -1,0 +1,65 @@
+@import url("index.css");
+
+/* -------------------- Privacy notice -------------------- */
+/* A long text to read: one column at a comfortable line length. */
+.privacy__container {
+  max-width: 80rem;
+  margin-bottom: var(--space-9);
+}
+
+.privacy__title {
+  font-size: var(--text-2xl);
+  margin-bottom: var(--space-2);
+}
+
+.privacy__updated {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-6);
+}
+
+.privacy__intro,
+.privacy__section p,
+.privacy__section li {
+  font-size: var(--text-base);
+  line-height: 1.6;
+}
+
+.privacy__section {
+  margin-top: var(--space-7);
+}
+
+.privacy__section h2 {
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-4);
+}
+
+.privacy__section p + p,
+.privacy__section ul + p,
+.privacy__section p + ul,
+.privacy__section ul + ul {
+  margin-top: var(--space-4);
+}
+
+.privacy__section ul {
+  padding-left: var(--space-6);
+}
+
+/* global.css removes list markers from every element, so they go back on the items. */
+.privacy__section li {
+  list-style: disc;
+}
+
+.privacy__section li + li {
+  margin-top: var(--space-2);
+}
+
+.privacy__section a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+
+.privacy__section a:hover {
+  color: var(--color-primary-hover);
+}

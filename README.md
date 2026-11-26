@@ -49,9 +49,10 @@ More detail: [`docs/architecture.md`](docs/architecture.md) for how it fits toge
 
 ## Routes
 
-| Path        | Page         |
-| ----------- | ------------ |
-| `/`         | Home         |
-| `/contacto` | Contact form |
+| Path                   | Page                                                          |
+| ---------------------- | ------------------------------------------------------------- |
+| `/`                    | Home                                                          |
+| `/contacto`            | Contact form                                                  |
+| `/aviso-de-privacidad` | Privacy notice (LFPDPPP), linked above the form's send button |
 
 `/index.html` and `/contact.html` redirect to `/` and `/contacto` with a 301.

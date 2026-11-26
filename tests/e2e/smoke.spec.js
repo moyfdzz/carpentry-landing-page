@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test";
 const pages = [
   { name: "home", path: "/" },
   { name: "contact", path: "/contacto" },
+  { name: "privacy", path: "/aviso-de-privacidad" },
 ];
 
 for (const { name, path } of pages) {

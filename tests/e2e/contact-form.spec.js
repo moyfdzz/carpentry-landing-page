@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { site } from "../../src/config/site.js";
 
 const WEB3FORMS = "https://api.web3forms.com/submit";
 
@@ -129,4 +130,46 @@ test("a failed send offers WhatsApp", async ({ page }) => {
   await expect(
     page.getByRole("status").getByRole("link", { name: /WhatsApp/ }),
   ).toHaveAttribute("href", /^https:\/\/wa\.me\//);
+});
+
+test("the form links the privacy notice right above the send button", async ({
+  page,
+}) => {
+  await open(page);
+  const note = page.locator("#contact-form .cf__note");
+  await expect(note).toHaveText(
+    /^Al enviar, aceptas nuestro aviso de privacidad/,
+  );
+  const link = note.getByRole("link", { name: /aviso de privacidad/ });
+  await expect(link).toHaveAttribute("href", "/aviso-de-privacidad");
+  // The line sits above the button, so the notice is at hand when the form is sent.
+  const lineBox = await note.boundingBox();
+  const buttonBox = await page
+    .getByRole("button", { name: "Enviar" })
+    .boundingBox();
+  expect(lineBox && buttonBox && lineBox.y < buttonBox.y).toBe(true);
+
+  const [notice] = await Promise.all([
+    page.context().waitForEvent("page"),
+    link.click(),
+  ]);
+  await expect(notice).toHaveURL(/\/aviso-de-privacidad$/);
+});
+
+test("the privacy notice page is linked from the footer and names the responsible", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page
+    .getByRole("contentinfo")
+    .getByRole("link", { name: "Aviso de privacidad" })
+    .click();
+  await expect(page).toHaveURL(/\/aviso-de-privacidad$/);
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Aviso de privacidad" }),
+  ).toBeVisible();
+  await expect(page.getByText(site.privacy.responsible).first()).toBeVisible();
+  await expect(
+    page.getByRole("heading", { level: 2, name: "Tus derechos ARCO" }),
+  ).toBeVisible();
 });

@@ -11,6 +11,11 @@ const pages = [
     types: ["HomeAndConstructionBusiness", "FAQPage"],
   },
   { name: "contact", path: "/contacto", types: ["BreadcrumbList"] },
+  {
+    name: "privacy",
+    path: "/aviso-de-privacidad",
+    types: ["BreadcrumbList"],
+  },
 ];
 
 /**
@@ -96,7 +101,11 @@ test.describe("files for crawlers", () => {
     const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
       (match) => match[1],
     );
-    expect(urls).toEqual([`${siteUrl}/`, `${siteUrl}/contacto`]);
+    expect(urls).toEqual([
+      `${siteUrl}/`,
+      `${siteUrl}/aviso-de-privacidad`,
+      `${siteUrl}/contacto`,
+    ]);
   });
 
   test("robots.txt lets search engines in and points to the sitemap", async ({

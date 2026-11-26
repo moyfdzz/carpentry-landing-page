@@ -48,6 +48,24 @@ describe("site config", () => {
     expect(site.googleSiteVerification).toBeNull();
   });
 
+  it("names the person responsible for the data and dates the privacy notice", () => {
+    expect(site.privacy.responsible).toBe("Adán Fernández Aguilar");
+    expect(site.privacy.updated).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(Number.isNaN(Date.parse(site.privacy.updated))).toBe(false);
+  });
+
+  it("has every part of the address the privacy notice must state", () => {
+    // The Lineamientos del Aviso de Privacidad ask for street, number, colonia, postal code,
+    // city, municipio and state: a missing one fails here, before the notice is published.
+    const address = site.privacy.address;
+    expect(address, "the privacy notice needs the address").not.toBeNull();
+    expect(address?.postalCode).toBe("64890");
+    for (const value of Object.values(address ?? {})) {
+      expect(value.trim()).not.toBe("");
+    }
+    expect(address?.postalCode).toMatch(/^\d{5}$/);
+  });
+
   it("has absolute https addresses and no trailing slash on the site url", () => {
     expect(site.url).toMatch(/^https:\/\/[^/]+$/);
     for (const { url } of [...site.socials, ...site.featuredPosts]) {
@@ -81,6 +99,7 @@ describe("business facts live only in the config", () => {
     ...site.socials.map((social) => social.url),
     ...site.featuredPosts.map((post) => post.url),
     "carpinterialdb",
+    site.privacy.responsible,
   ];
   const files = listFiles(srcDir).filter(
     (file) =>
