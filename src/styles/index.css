@@ -880,8 +880,10 @@ html:has(.nav__panel--open) {
   opacity: 0.85;
 }
 
+/* A definite width: with a percentage, the link kept the image's natural width and the smaller
+   logo sat to the left of its middle. global.css still shrinks it in a narrow column. */
 .footer__logo img {
-  width: min(100%, 22rem);
+  width: 22rem;
   height: auto;
 }
 

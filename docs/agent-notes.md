@@ -67,6 +67,7 @@ Say what was verified, what was not and why, and never claim something works tha
 - **simple-icons SVGs keep their `<title>`**, so a check of the page title uses `head > title`.
 - **The header row is tight from 1024 to 1279 px:** check anything added to it at those widths.
 - **A grid or flex column grows to fit a long word** (the email of the domain pushed footer columns off screen), and the sideways-scroll checks did not see it. Compare the boxes with the screen, as `contact-links.spec.js` does.
+- **A lazy image has no size until it loads:** a test of where it sits loads it first (`image.loading = "eager"`, `await image.decode()`), or it passes on an empty box. Full-page screenshots miss it too.
 - **Ask DNS for a new name only once it exists:** a lookup before that is remembered as "not found" for a while on this machine. Test with `curl --resolve` meanwhile.
 - **Other agents test on this machine too** (owner, 2026-11-26). If port 4321 is taken, look whose process it is and wait; never stop another project's. If e2e tests fail by timeout, run `npm run test:e2e -- --workers=2` and report both runs.
 - **Two `astro preview` servers collide** on the inspector port 9229, even on different ports: run one at a time.
