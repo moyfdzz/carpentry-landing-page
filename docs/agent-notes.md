@@ -2,7 +2,7 @@
 
 What does not change from one session to the next. Read this before writing code.
 
-- **The state of the day** is not here: it is in `CLAUDE.local.md` (ignored by git, rewritten by `/handoff`) or, for a background session, in the `refactor-state` memory note of Claude Code; and in the ticket In Progress or In Review.
+- **The state of the day** is not here: it is in the `refactor-state` memory note of Claude Code (outside the repository, rewritten by `/handoff`; read it before saying where things stand) and in the ticket In Progress or In Review. `CLAUDE.local.md` never holds it (CLB-33).
 - **What the owner still has to check in production** is the pinned ticket CLB-30 of `moyfdzz/carpentry-tickets`.
 - The plan, the owner's decisions and the index of tickets are in [refactor-plan.md](refactor-plan.md). How to contribute is in [../CONTRIBUTING.md](../CONTRIBUTING.md). Public project facts and commands are in [../CLAUDE.md](../CLAUDE.md).
 
@@ -56,7 +56,7 @@ Say what was verified, what was not and why, and never claim something works tha
 
 ## Traps of the tools on this machine
 
-- **Worktrees.** This project works in worktrees (`EnterWorktree`, one per ticket). The Bash tool there refuses compound commands that mention `git` (even `git` inside an API path such as `repos/x/git/ref`): one plain command per call, a script file for anything longer, and Write or Edit for files. A new worktree has no `node_modules`: `npm install` (it also installs Husky). A worktree is removed with `ExitWorktree`. A background session cannot edit any file of the main checkout (the guard refuses, ignored files too), so its handoff goes to the `refactor-state` memory note instead of `CLAUDE.local.md` (see `/handoff`).
+- **Worktrees.** This project works in worktrees (`EnterWorktree`, one per ticket). The Bash tool there refuses compound commands that mention `git` (even `git` inside an API path such as `repos/x/git/ref`): one plain command per call, a script file for anything longer, and Write or Edit for files. A new worktree has no `node_modules`: `npm install` (it also installs Husky). A worktree is removed with `ExitWorktree`. A background session cannot edit any file of the main checkout (the guard refuses, ignored files too), which is why the state of the day lives in a memory note (see `/handoff`). Do not switch the guard off (`worktree.bgIsolation`) to get around it: the owner chose to keep it (2026-11-26).
 - **Long commands.** A command with several heredocs, quotes or accents can fail and run nothing: write scripts and long texts with the Write tool into the job's temporary folder and run them with `node`; use `--body-file` with a literal path for PR bodies. Never chain `sleep`: use `Monitor` with an `until` loop to wait.
 - **Never write a regular expression inside `node -e` or a shell command**: the backslashes disappear (`\b`, `\(`, `\s`) and the code still runs, wrongly. Write the file with the Write tool.
 - **In tests, never strip `<script>`, `<style>` or comments with a regular expression**: CodeQL fails the PR (it reads it as an incomplete HTML sanitizer). Cut them with `indexOf`.
@@ -64,6 +64,9 @@ Say what was verified, what was not and why, and never claim something works tha
 - **Content Security Policy:** the page policy is a `<meta>` tag that Astro writes from `security.csp` in `astro.config.mjs`, with the hashes of its inline scripts and styles; `public/_headers` adds `frame-ancestors` and the other headers. A new outside service the browser calls (an API, an embed, a font) goes in `security.csp.directives` (`connect-src`, `frame-src`…) and, for `img-src`, `font-src`, `connect-src` or `manifest-src`, in the header of `public/_headers` too, or the browser blocks it ([ADR-004](adr/004-content-security-policy.md)). Never add `'unsafe-inline'`: Astro hashes its inline scripts by itself, and inline `style=""` attributes are blocked (set styles through `element.style`). `security-headers.spec.js` fails on any violation.
 - **axe and transitions:** axe measures colors halfway through a transition (false contrast failures). Emulate reduced motion and wait until `document.getAnimations()` has nothing finite left, as `a11y.spec.js` does.
 - **A new browser test must fail without its fix:** one passed on `main` because it looked for an attribute that only the new markup had. Run new specs against a copy of `main` (`git archive` into the job's temporary folder, then `npm ci`).
+- **simple-icons SVGs keep their `<title>`**, so a check of the page title uses `head > title`.
+- **The header row is tight from 1024 to 1279 px:** check anything added to it at those widths.
+- **Other agents test on this machine too** (owner, 2026-11-26). If port 4321 is taken, look whose process it is and wait; never stop another project's. If e2e tests fail by timeout, run `npm run test:e2e -- --workers=2` and report both runs.
 - **Two `astro preview` servers collide** on the inspector port 9229, even on different ports: run one at a time.
 - **securityheaders.com:** paste only the site address in the scan box. Pasting a full `securityheaders.com/?q=…` link scans securityheaders.com itself and shows its A+, not ours.
 - **`ExitWorktree` after a squash merge** refuses because the branch commit is not on `main`. Check with `git diff --stat HEAD <merge commit>` that nothing differs, then remove with `discard_changes`.
