@@ -33,66 +33,87 @@ const onContact = path === "/contacto";
       />
     </a>
     <nav class="nav">
-      <ul class="nav__links">
-        <li>
-          <a
-            href="/"
-            class:list={["nav__link", { "nav__link--active": onHome }]}
-            id="home-link"
-            aria-current={onHome ? "page" : undefined}
-          >
-            {es.nav.home}
-          </a>
-        </li>
-        <li>
-          <a href="/#about" class="nav__link" id="about-link">
-            {es.nav.about}
-          </a>
-        </li>
-        <li>
-          <a href="/#services" class="nav__link" id="services-link">
-            {es.nav.services}
-          </a>
-        </li>
-        <li>
-          <a href="/#FAQ" class="nav__link" id="faq-link">
-            {es.nav.faq}
-          </a>
-        </li>
-        <li>
-          <a
-            href="/contacto"
-            class:list={["nav__link", { "nav__link--active": onContact }]}
-            id="contact-link"
-            aria-current={onContact ? "page" : undefined}
-          >
-            {es.nav.contact}
-          </a>
-        </li>
-        <!-- Call and write from the phone menu; wide screens show the phone next to the button. -->
-        <li class="nav__contact">
-          <a href={phoneUrl()} class="nav__contact-link">
-            <Phone class="icon" aria-hidden="true" />
-            {site.phone}
-          </a>
-          {mailto && (
-            <a href={mailto} class="nav__contact-link">
-              <Mail class="icon" aria-hidden="true" />
-              {site.email}
+      <!-- A tap here closes the phone menu (src/scripts/menu.js). -->
+      <div class="nav__backdrop" data-menu-backdrop hidden></div>
+      <div
+        class="nav__panel"
+        id="site-menu"
+        data-menu
+        data-menu-label={es.nav.menu}
+      >
+        <button
+          type="button"
+          class="menu-toggle nav__close"
+          aria-label={es.nav.closeMenu}
+          data-menu-close
+        >
+          <X class="icon" aria-hidden="true" />
+        </button>
+        <ul class="nav__links">
+          <li>
+            <a
+              href="/"
+              class:list={["nav__link", { "nav__link--active": onHome }]}
+              id="home-link"
+              aria-current={onHome ? "page" : undefined}
+            >
+              {es.nav.home}
             </a>
-          )}
-        </li>
-        <div class="button header__button--close-menu">
-          <X class="icon close-menu" aria-hidden="true" />
-        </div>
-      </ul>
+          </li>
+          <li>
+            <a href="/#about" class="nav__link" id="about-link">
+              {es.nav.about}
+            </a>
+          </li>
+          <li>
+            <a href="/#services" class="nav__link" id="services-link">
+              {es.nav.services}
+            </a>
+          </li>
+          <li>
+            <a href="/#FAQ" class="nav__link" id="faq-link">
+              {es.nav.faq}
+            </a>
+          </li>
+          <li>
+            <a
+              href="/contacto"
+              class:list={["nav__link", { "nav__link--active": onContact }]}
+              id="contact-link"
+              aria-current={onContact ? "page" : undefined}
+            >
+              {es.nav.contact}
+            </a>
+          </li>
+          <!-- Call and write from the phone menu; wide screens have them in the footer. -->
+          <li class="nav__contact">
+            <a href={phoneUrl()} class="nav__contact-link">
+              <Phone class="icon" aria-hidden="true" />
+              {site.phone}
+            </a>
+            {mailto && (
+              <a href={mailto} class="nav__contact-link">
+                <Mail class="icon" aria-hidden="true" />
+                {site.email}
+              </a>
+            )}
+          </li>
+        </ul>
+      </div>
     </nav>
     <Button href="/contacto" class="header__button">
       {es.nav.cta}
     </Button>
-    <div class="button header__button--show-menu">
-      <Menu class="icon show-menu" aria-hidden="true" />
-    </div>
+    <button
+      type="button"
+      class="menu-toggle header__menu-open"
+      aria-label={es.nav.openMenu}
+      aria-expanded="false"
+      aria-controls="site-menu"
+      data-menu-open
+    >
+      <Menu class="icon" aria-hidden="true" />
+    </button>
   </div>
 </header>
 <!-- Navbar End -->

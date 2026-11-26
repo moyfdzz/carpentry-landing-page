@@ -107,6 +107,8 @@
   --target-size: 4.4rem; /* minimum height of a tap target */
   --logo-size: 4.4rem; /* height of the logo in the header */
   --float-size: 5.6rem; /* the floating WhatsApp button */
+  --header-offset: 11rem; /* a little more than the scrolled (slimmer) header is tall */
   --z-float: 900; /* under the header, so the open menu covers it */
   --z-header: 1000;
+  --z-skip: 1100; /* the "skip to content" link, over the header */
 }

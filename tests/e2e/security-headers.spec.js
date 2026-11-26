@@ -57,8 +57,7 @@ for (const path of PAGES) {
     expect(policy).toMatch(/script-src 'self'( 'sha256-[^']+')*;/);
     expect(policy).not.toContain("unsafe-inline");
     expect(policy).not.toContain("unsafe-eval");
-    // Scroll down step by step so every lazy image, the carousel and each ScrollReveal section
-    // come into view and run.
+    // Scroll down step by step so every lazy image and the carousel come into view and run.
     const height = await page.evaluate(() => document.body.scrollHeight);
     for (let y = 0; y < height; y += 500) {
       await page.mouse.wheel(0, 500);

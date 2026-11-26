@@ -1,54 +1,178 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
+const WEB3FORMS = "https://api.web3forms.com/**";
+// WCAG 2.2 AA, plus the axe best practices (heading order, landmarks…).
+const TAGS = [
+  "wcag2a",
+  "wcag2aa",
+  "wcag21a",
+  "wcag21aa",
+  "wcag22aa",
+  "best-practice",
+];
 const pages = [
   { name: "home", path: "/" },
   { name: "contact", path: "/contacto" },
   { name: "privacy", path: "/aviso-de-privacidad" },
 ];
 
-// The gate is "no serious or critical violations" on the ported pages. The open FAQ has its own
-// check in faq.spec.js. CLB-23 widens it to every page and state (open menu, form errors) and
-// removes the exception below.
-for (const { name, path } of pages) {
-  test(`axe finds no serious or critical violations on the ${name} page`, async ({
-    page,
-  }) => {
-    await page.goto(path);
-    await page.waitForLoadState("networkidle");
-    // ScrollReveal keeps sections hidden until they scroll into view and fades them in; axe would
-    // skip them or measure colors halfway through the fade. Scroll through the whole page first.
-    await page.evaluate(async () => {
-      for (let y = 0; y < document.body.scrollHeight; y += 400) {
-        window.scrollTo(0, y);
-        await new Promise((resolve) => setTimeout(resolve, 80));
-      }
-      window.scrollTo(0, 0);
-    });
-    // Wait until no fade or transition is still running, however slow the machine is.
-    // (Only finite ones count, so a future looping animation cannot block this check.)
-    await page
-      .waitForFunction(
-        () =>
-          document
-            .getAnimations()
-            .every(
-              (a) => a.effect?.getComputedTiming().iterations === Infinity,
-            ),
-        { timeout: 15_000 },
-      )
-      .catch(() => {});
-    await page.waitForTimeout(500);
-    const results = await new AxeBuilder({ page })
-      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
-      // The menu list holds a <div> (the close button) until CLB-23 rebuilds the menu.
-      .disableRules(["list"])
-      .analyze();
-    const blocking = results.violations.filter((v) =>
-      ["serious", "critical"].includes(v.impact ?? ""),
-    );
-    expect(
-      blocking.map((v) => `${v.id} (${v.impact}): ${v.nodes.length} node(s)`),
-    ).toEqual([]);
-  });
+/**
+ * Fails on any axe violation of any impact, naming the elements.
+ * @param {import("@playwright/test").Page} page The page in the state to check.
+ * @returns {Promise<void>}
+ */
+async function expectNoViolations(page) {
+  // With reduced motion every transition ends at once; wait for the last frame of any of them,
+  // so no color is measured halfway.
+  await page.waitForFunction(() =>
+    document
+      .getAnimations()
+      .every((a) => a.effect?.getComputedTiming().iterations === Infinity),
+  );
+  const results = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+  expect(
+    results.violations.flatMap((violation) =>
+      violation.nodes.map(
+        (node) =>
+          `${violation.id} (${violation.impact}): ${node.target.join(" ")}`,
+      ),
+    ),
+  ).toEqual([]);
 }
+
+/**
+ * Opens a page with reduced motion and waits until it is ready.
+ * @param {import("@playwright/test").Page} page The page.
+ * @param {string} path Address to open.
+ * @returns {Promise<void>}
+ */
+async function open(page, path) {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(path);
+  await page.waitForLoadState("networkidle");
+}
+
+test.describe("axe finds no violations", () => {
+  for (const { name, path } of pages) {
+    test(`on the ${name} page`, async ({ page }) => {
+      await open(page, path);
+      await expectNoViolations(page);
+    });
+  }
+
+  test("with the phone menu open", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 800 });
+    await open(page, "/");
+    await page.getByRole("button", { name: "Abrir menú" }).click();
+    await expect(page.getByRole("dialog", { name: "Menú" })).toBeVisible();
+    await expectNoViolations(page);
+  });
+
+  test("with every question of the FAQ open", async ({ page }) => {
+    await open(page, "/");
+    await page
+      .locator("#FAQ details")
+      .evaluateAll((items) =>
+        items.forEach((item) => item.setAttribute("open", "")),
+      );
+    await expect(page.locator("#FAQ .answer__text").last()).toBeVisible();
+    await expectNoViolations(page);
+  });
+
+  test("on the form with errors", async ({ page }) => {
+    await open(page, "/contacto");
+    await page.getByRole("button", { name: "Enviar" }).click();
+    await expect(page.locator("#name-error")).toBeVisible();
+    await expectNoViolations(page);
+  });
+
+  for (const { state, status, success } of [
+    { state: "after a failed send", status: 500, success: false },
+    { state: "with the success dialog", status: 200, success: true },
+  ]) {
+    test(`on the form ${state}`, async ({ page }) => {
+      // No test ever sends a real message.
+      await page.route(WEB3FORMS, (route) =>
+        route.fulfill({ status, json: { success } }),
+      );
+      await open(page, "/contacto");
+      await page.getByLabel("Nombre").fill("Prueba automática");
+      await page.getByLabel("Correo electrónico").fill("prueba@example.com");
+      await page.getByRole("button", { name: "Enviar" }).click();
+      await expect(
+        success
+          ? page.getByRole("dialog", { name: "¡Mensaje enviado!" })
+          : page.getByRole("status").getByRole("link", { name: /WhatsApp/ }),
+      ).toBeVisible();
+      await expectNoViolations(page);
+    });
+  }
+});
+
+test.describe("headings", () => {
+  for (const { name, path } of pages) {
+    test(`the ${name} page never skips a level`, async ({ page }) => {
+      await page.goto(path);
+      const levels = await page
+        .locator("h1, h2, h3, h4, h5, h6")
+        .evaluateAll((all) => all.map((h) => Number(h.tagName[1])));
+      expect(levels[0]).toBe(1);
+      const jumps = levels.filter(
+        (level, index) => index > 0 && level > levels[index - 1] + 1,
+      );
+      expect(jumps).toEqual([]);
+    });
+  }
+});
+
+test.describe("keyboard", () => {
+  for (const { name, path } of pages) {
+    test(`the first Tab of the ${name} page skips to the content`, async ({
+      page,
+    }) => {
+      await page.goto(path);
+      const skip = page.getByRole("link", { name: "Saltar al contenido" });
+      await expect(skip).not.toBeInViewport();
+      await page.keyboard.press("Tab");
+      await expect(skip).toBeFocused();
+      await expect(skip).toBeInViewport();
+      await page.keyboard.press("Enter");
+      await expect(page.locator("main")).toBeFocused();
+      // The next stop is inside the content, past the whole header.
+      await page.keyboard.press("Tab");
+      expect(
+        await page.evaluate(
+          () => !!document.activeElement?.closest("main, .callout"),
+        ),
+      ).toBe(true);
+    });
+
+    test(`no focused element of the ${name} page hides under the header`, async ({
+      page,
+    }) => {
+      await open(page, path);
+      await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+      /** @type {string[]} */
+      const hidden = [];
+      // Backwards from the end: the browser scrolls each element in from the top.
+      for (let step = 0; step < 80; step += 1) {
+        await page.keyboard.press("Shift+Tab");
+        const covered = await page.evaluate(() => {
+          const element = document.activeElement;
+          const header = document.querySelector("header");
+          if (!element || element === document.body || !header) return null;
+          if (header.contains(element) || element.matches(".skip-link")) {
+            return null;
+          }
+          return element.getBoundingClientRect().top <
+            header.getBoundingClientRect().bottom - 1
+            ? `${element.tagName} ${(element.textContent ?? "").trim().slice(0, 40)}`
+            : null;
+        });
+        if (covered) hidden.push(covered);
+      }
+      expect(hidden).toEqual([]);
+    });
+  }
+});

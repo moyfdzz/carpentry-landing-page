@@ -11,8 +11,7 @@ export default getViteConfig({
       provider: "v8",
       reporter: ["text", "html"],
       include: ["src/**/*.{js,jsx}"],
-      // Legacy browser script, replaced by later tickets.
-      exclude: ["src/scripts/**", "src/**/*.test.{js,jsx}"],
+      exclude: ["src/**/*.test.{js,jsx}"],
     },
   },
 });

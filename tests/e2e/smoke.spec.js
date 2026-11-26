@@ -34,11 +34,6 @@ for (const { name, path } of pages) {
     });
 
     test("has a single h1", async ({ page }) => {
-      // The home page has four h1 (one per section), fixed in CLB-23.
-      test.fail(
-        name === "home",
-        "Several h1 on the home page, fixed in CLB-23",
-      );
       await page.goto(path);
       await expect(page.locator("h1")).toHaveCount(1);
     });

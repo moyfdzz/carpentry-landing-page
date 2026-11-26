@@ -1,4 +1,3 @@
-import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { site } from "../../src/config/site.js";
 
@@ -44,35 +43,6 @@ test("an empty form shows inline errors and focuses the first one", async ({
   await expect(name).toHaveAttribute("aria-invalid", "true");
   await expect(page.locator("#name-error")).toHaveText("Escribe tu nombre.");
   await expect(page.locator("#email-error")).toBeVisible();
-});
-
-test("the form with errors has no serious or critical axe violations", async ({
-  page,
-}) => {
-  await open(page);
-  await page.getByRole("button", { name: "Enviar" }).click();
-  await expect(page.locator("#name-error")).toBeVisible();
-  // ScrollReveal fades the form in; axe would measure colors halfway through the fade.
-  await page.waitForFunction(
-    () =>
-      document
-        .getAnimations()
-        .every((a) => a.effect?.getComputedTiming().iterations === Infinity),
-    { timeout: 15_000 },
-  );
-  const results = await new AxeBuilder({ page })
-    .include("#contact-form")
-    .analyze();
-  const serious = results.violations.filter((violation) =>
-    ["serious", "critical"].includes(violation.impact ?? ""),
-  );
-  expect(
-    serious.flatMap((violation) =>
-      violation.nodes.map(
-        (node) => `${violation.id}: ${node.target.join(" ")}`,
-      ),
-    ),
-  ).toEqual([]);
 });
 
 test("a service card opens the form with that service picked", async ({

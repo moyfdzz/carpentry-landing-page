@@ -6,9 +6,11 @@ const copy = es.callout;
 ---
 
 <!-- Contact Callout -->
-<section class="callout">
+<section class="callout" aria-labelledby="callout-title">
   <div class="callout__container">
-    <h4 class="callout__title">{copy.title}</h4>
+    <h2 class="callout__title" id="callout-title">
+      {copy.title}
+    </h2>
     <p class="callout__description">{copy.text}</p>
     <div class="callout__buttons">
       <Button href="/contacto" variant="light">

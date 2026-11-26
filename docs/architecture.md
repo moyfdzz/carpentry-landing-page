@@ -4,7 +4,7 @@ How the site is built and how a change reaches production. Decisions and their r
 
 ## The site
 
-A static site: Astro renders every page to HTML at build time, so there is no server code and no database. The only code that runs in the browser is a small script (menu, carousel, accordion, scroll effects) and, from CLB-15, one React island for the contact form (`src/islands/ContactForm.jsx`, loaded with `client:load`), which validates in the browser (`src/utils/contactValidation.js`) and sends the message as JSON to Web3Forms with `fetch`, so the visitor never leaves the site. The public access key comes from `PUBLIC_WEB3FORMS_ACCESS_KEY` at build time; without it the form offers WhatsApp instead. `/contacto?servicio=<slug>` picks a service in the form; the quote links of the service cards use it.
+A static site: Astro renders every page to HTML at build time, so there is no server code and no database. The only code that runs in the browser is a few small scripts (`src/scripts`: phone menu, header and carousel; the FAQ is native `<details>` and there are no scroll animations) and, from CLB-15, one React island for the contact form (`src/islands/ContactForm.jsx`, loaded with `client:load`), which validates in the browser (`src/utils/contactValidation.js`) and sends the message as JSON to Web3Forms with `fetch`, so the visitor never leaves the site. The public access key comes from `PUBLIC_WEB3FORMS_ACCESS_KEY` at build time; without it the form offers WhatsApp instead. `/contacto?servicio=<slug>` picks a service in the form; the quote links of the service cards use it.
 
 ```mermaid
 flowchart LR
@@ -14,7 +14,7 @@ flowchart LR
   W3F -->|email| O[Owner's inbox]
 ```
 
-- Pages: `/` (home) and `/contacto`. `/index.html` and `/contact.html` redirect with a 301.
+- Pages: `/` (home), `/contacto` and `/aviso-de-privacidad` (the privacy notice). `/index.html` and `/contact.html` redirect with a 301.
 - `build.format: "file"` emits `contacto.html`, which Cloudflare serves at `/contacto` without a trailing-slash redirect.
 - `@astrojs/cloudflare` turns the Astro `redirects` into a `_redirects` file and adds immutable cache headers for `/_astro/*`.
 - Security headers: Astro's `security.csp` writes a Content Security Policy `<meta>` tag on every page (only the site itself, plus `https://api.web3forms.com` for the contact form, with hashes for Astro's inline scripts and styles and no `'unsafe-inline'`). The Cloudflare adapter cannot send those hashes as a header, so `public/_headers` sends the rest for every response ([ADR-004](adr/004-content-security-policy.md)): a CSP with `frame-ancestors 'none'` and the fetch rules that do not touch scripts, HSTS (no `includeSubDomains` or `preload` until the domain, CLB-25), `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy` and `Permissions-Policy`. Browsers enforce both policies.
@@ -42,7 +42,8 @@ flowchart LR
 ## Tests
 
 - Unit tests (Vitest, jsdom, Testing Library) sit next to the code.
-- End-to-end tests (`tests/e2e`) run against a fresh production build served by `astro preview`. Known problems of the ported site are marked with `test.fail()` and the ticket that fixes them.
+- End-to-end tests (`tests/e2e`) run against a fresh production build served by `astro preview`. A known problem that waits for another ticket is marked with `test.fail()` and that ticket.
+- Accessibility: axe (WCAG 2.2 AA and best practices, zero violations) runs on every page and state (menu open, FAQ open, form errors, failed send, success dialog), with tests for the skip link, the phone menu with the keyboard, tap targets, and no sideways scroll at nine widths from 320 to 1920 px. No test replaces a try with a real screen reader.
 - Visual changes are compared against `main` at 390, 768, 1024, 1440 and 1920 px.
 
 ## Tracking

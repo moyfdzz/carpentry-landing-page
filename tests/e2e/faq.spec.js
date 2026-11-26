@@ -1,4 +1,3 @@
-import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 test.describe("FAQ", () => {
@@ -48,42 +47,5 @@ test.describe("FAQ", () => {
 
     await page.keyboard.press("Space");
     await expect(question).not.toHaveAttribute("open");
-  });
-
-  test("axe finds no serious or critical violations with every question open", async ({
-    page,
-  }) => {
-    // ScrollReveal fades the questions in and the answers slide open; axe would measure colors
-    // halfway through. With reduced motion every transition ends at once, so the wait below is
-    // short, and a timeout there is a real failure.
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.reload();
-    await page.waitForLoadState("networkidle");
-    await page
-      .locator("#FAQ .accordion__item")
-      .evaluateAll((items) =>
-        items.forEach((item) => item.setAttribute("open", "")),
-      );
-    for (const item of await page.locator("#FAQ .accordion__item").all()) {
-      await item.scrollIntoViewIfNeeded();
-    }
-    await page.waitForFunction(
-      () =>
-        document
-          .getAnimations()
-          .every((a) => a.effect?.getComputedTiming().iterations === Infinity),
-      { timeout: 15_000 },
-    );
-
-    const results = await new AxeBuilder({ page })
-      .include("#FAQ")
-      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
-      .analyze();
-    const blocking = results.violations.filter((v) =>
-      ["serious", "critical"].includes(v.impact ?? ""),
-    );
-    expect(
-      blocking.map((v) => `${v.id} (${v.impact}): ${v.nodes.length} node(s)`),
-    ).toEqual([]);
   });
 });

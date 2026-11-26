@@ -11,7 +11,7 @@ test.describe("services catalog", () => {
   }) => {
     const cards = page.locator("#services .service-card");
     for (const card of await cards.all()) {
-      const name = (await card.locator("h2").innerText()).toLowerCase();
+      const name = (await card.locator("h3").innerText()).toLowerCase();
       const link = card.getByRole("link", {
         name: `Cotizar por WhatsApp: ${name}`,
         exact: true,
@@ -33,13 +33,13 @@ test.describe("services catalog", () => {
     const cards = page.locator("#services .service-card");
     await expect(cards).toHaveCount(7);
     for (const card of await cards.all()) {
-      await expect(card.locator("h2")).not.toBeEmpty();
+      await expect(card.locator("h3")).not.toBeEmpty();
       await expect(card.locator(".service-card__summary")).not.toBeEmpty();
       expect(
         await card.locator(".service-card__includes li").count(),
       ).toBeGreaterThanOrEqual(2);
       await expect(card.locator("img")).toHaveAttribute("alt", /\S{3,}/);
-      const name = await card.locator("h2").innerText();
+      const name = await card.locator("h3").innerText();
       const link = card.getByRole("link", {
         name: `Cotizar ${name.toLowerCase()}`,
       });
@@ -54,7 +54,7 @@ test.describe("services catalog", () => {
   test("the about section counts the services of the catalog", async ({
     page,
   }) => {
-    await expect(page.locator(".about__services-diversity h5")).toHaveText("7");
+    await expect(page.locator(".about__services-count")).toHaveText("7");
   });
 
   test("the arrows are real buttons that move the list one card at a time", async ({

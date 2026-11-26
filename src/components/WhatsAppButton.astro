@@ -8,19 +8,22 @@ import WhatsAppLogo from "simple-icons/icons/whatsapp.svg";
 const copy = es.whatsappButton;
 ---
 
-<a
-  href={whatsappUrl(copy.message)}
-  class="whatsapp-button"
-  target="_blank"
-  rel="noopener noreferrer"
-  aria-label={copy.label}
->
-  <WhatsAppLogo
-    class="whatsapp-button__icon"
-    aria-hidden="true"
-    focusable="false"
-  />
-</a>
+<!-- A landmark of its own, so screen readers can find it among the areas of the page. -->
+<aside aria-label={copy.region}>
+  <a
+    href={whatsappUrl(copy.message)}
+    class="whatsapp-button"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label={copy.label}
+  >
+    <WhatsAppLogo
+      class="whatsapp-button__icon"
+      aria-hidden="true"
+      focusable="false"
+    />
+  </a>
+</aside>
 
 <style>
   .whatsapp-button {

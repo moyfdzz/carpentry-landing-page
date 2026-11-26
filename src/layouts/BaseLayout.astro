@@ -6,6 +6,7 @@ import "../styles/global.css";
 // The file the heading font downloads first (Spanish text is Latin), so it can be preloaded.
 import headingFont from "@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2?url";
 import { site } from "@config/site.js";
+import { es } from "@copy/es.js";
 import Header from "@components/Header.astro";
 import Callout from "@components/Callout.astro";
 import Footer from "@components/Footer.astro";
@@ -56,8 +57,12 @@ const { title, description, jsonLd } = Astro.props;
     )}
   </head>
   <body>
+    <a href="#main" class="skip-link">
+      {es.nav.skip}
+    </a>
     <Header />
-    <main>
+    <!-- tabindex: the skip link moves the keyboard focus here in every browser. -->
+    <main id="main" tabindex="-1">
       <slot />
     </main>
     <Callout />
@@ -65,7 +70,11 @@ const { title, description, jsonLd } = Astro.props;
     <WhatsAppButton />
 
     <script>
-      import "../scripts/main.js";
+      import { initHeader } from "../scripts/header.js";
+      import { initMenu } from "../scripts/menu.js";
+
+      initHeader();
+      initMenu();
     </script>
   </body>
 </html>

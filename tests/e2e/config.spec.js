@@ -6,7 +6,7 @@ test.describe("business facts from the site config", () => {
   }) => {
     await page.goto("/");
     const years = Math.floor((new Date().getFullYear() - 1999) / 5) * 5;
-    await expect(page.locator(".about__reason h2").first()).toHaveText(
+    await expect(page.locator(".about__reason h3").first()).toHaveText(
       `${years}+ años de oficio`,
     );
     await expect(page.locator(".hero__description")).toContainText(
