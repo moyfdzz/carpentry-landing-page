@@ -527,8 +527,8 @@ export const es = {
       {
         title: "Cuánto tiempo guardamos tus datos",
         body: [
-          "Si tu mensaje no termina en un trabajo, borramos tus datos a más tardar 12 meses después de nuestro último contacto.",
-          "Si nos contratas, los guardamos mientras dure el trabajo y, después, solo el tiempo que exijan las leyes, como las fiscales. Al terminar ese plazo los bloqueamos y luego los borramos.",
+          "Guardamos tus datos solo mientras los necesitemos para las finalidades de este aviso. Si nos contratas, los guardamos mientras dure el trabajo y, después, solo el tiempo que exijan las leyes, como las fiscales.",
+          "Cuando ya no los necesitamos, los bloqueamos y luego los borramos. También puedes pedirnos que los borremos antes, con tu derecho de cancelación.",
         ],
       },
       {

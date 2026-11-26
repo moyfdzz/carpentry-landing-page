@@ -58,7 +58,8 @@ describe("site config", () => {
     // The Lineamientos del Aviso de Privacidad ask for street, number, colonia, postal code,
     // city, municipio and state: a missing one fails here, before the notice is published.
     const address = site.privacy.address;
-    expect(address, "the owner still has to give the address").not.toBeNull();
+    expect(address, "the privacy notice needs the address").not.toBeNull();
+    expect(address?.postalCode).toBe("64890");
     for (const value of Object.values(address ?? {})) {
       expect(value.trim()).not.toBe("");
     }

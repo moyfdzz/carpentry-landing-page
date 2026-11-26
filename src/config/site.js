@@ -33,7 +33,7 @@
  * @typedef {object} PrivacyConfig
  * @property {string} responsible Full name of the person responsible for the personal data.
  * @property {PostalAddress | null} address Address where the responsible receives legal notices;
- *   null until the owner gives it, and a test fails while it is missing.
+ *   a test fails if it is ever left out.
  * @property {string} updated Date of the last change to the privacy notice, `YYYY-MM-DD`.
  */
 
@@ -137,7 +137,15 @@ export const site = {
   // (street, number, colonia, postal code, city, municipio and state) where they receive notices.
   privacy: {
     responsible: "Adán Fernández Aguilar",
-    address: null,
+    address: {
+      street: "Lago de Chapala",
+      number: "6740",
+      neighborhood: "Lagos del Bosque",
+      postalCode: "64890",
+      city: "Monterrey",
+      municipality: "Monterrey",
+      state: "Nuevo León",
+    },
     updated: "2026-11-25",
   },
 };
