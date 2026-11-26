@@ -13,7 +13,7 @@ How changes get from an idea to production on this project. Every change follows
    - `fix(CLB-15): validate the phone number`
    - Husky checks your message (a commit without a `CLB-N` scope is rejected) and runs ESLint and Prettier on the files you commit.
 4. **Open a pull request** into `main`, using the template. The PR title must also follow Conventional Commits with the ticket scope, because it becomes the commit message when the PR is squash-merged. Write `Ticket: CLB-N` in the summary, and never write close, closes or fixes next to a ticket number: the ticket is closed by hand after the merge.
-5. **Wait for the checks.** GitHub Actions runs lint, formatting, type check, unit tests, build, end-to-end tests, the PR title check and the security checks. Check visual changes on a phone, a tablet, a laptop and a desktop (390, 768, 1024, 1440 and 1920 px).
+5. **Wait for the checks.** GitHub Actions runs lint, formatting, type check, unit tests, build, end-to-end tests, Lighthouse, the PR title check and the security checks. Check visual changes on a phone, a tablet, a laptop and a desktop (390, 768, 1024, 1440 and 1920 px).
 6. **Squash and merge** once everything is green (only the owner merges). The branch is deleted afterwards. Then close the ticket and move it to Done.
 7. **Production deploys automatically** from `main` through Cloudflare Workers Builds (from CLB-7).
 
@@ -37,6 +37,8 @@ npm run test:e2e   # first time: npx playwright install chromium
 ```
 
 `npm run lint:fix` and `npm run format` fix most problems automatically.
+
+If the change can affect speed or layout, also run `npm run build` and then `npm run test:lighthouse` (it needs Chrome). The budgets are in `lighthouserc.json`; a change that breaks one is fixed, and a budget is only lowered with the owner's OK.
 
 ## Code standards
 

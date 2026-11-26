@@ -6,7 +6,7 @@ export default getViteConfig({
   test: {
     environment: "jsdom",
     setupFiles: ["./vitest.setup.js"],
-    include: ["src/**/*.test.{js,jsx}"],
+    include: ["src/**/*.test.{js,jsx}", "scripts/**/*.test.js"],
     coverage: {
       provider: "v8",
       reporter: ["text", "html"],

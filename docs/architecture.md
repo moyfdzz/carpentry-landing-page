@@ -31,12 +31,12 @@ flowchart LR
   T[Ticket CLB-N in carpentry-tickets] --> B[Branch type/CLB-N-slug in a worktree]
   B --> C[Commit with CLB-N scope: Husky, lint-staged, commitlint]
   C --> R[Review with code-review, then PR]
-  R --> CI[GitHub Actions: checks, e2e, PR title, security]
+  R --> CI[GitHub Actions: checks, e2e, Lighthouse, PR title, security]
   CI --> M[Owner squash-merges into main]
   M --> D[Cloudflare Workers Builds deploys main]
 ```
 
-- Every PR is checked by GitHub Actions: Quality checks (lint, format, types, unit tests, build), End-to-end tests (Playwright on a desktop and a Pixel 7 profile, with axe), the PR title, and Security (gitleaks, CodeQL, dependency review).
+- Every PR is checked by GitHub Actions: Quality checks (lint, format, types, unit tests, build), End-to-end tests (Playwright on a desktop and a Pixel 7 profile, with axe), Lighthouse, the PR title, and Security (gitleaks, CodeQL, dependency review).
 - Only the owner merges, and only with squash. Production deploys from `main` through Cloudflare Workers Builds; other branches get a preview URL (CLB-7).
 
 ## Tests
@@ -45,6 +45,7 @@ flowchart LR
 - End-to-end tests (`tests/e2e`) run against a fresh production build served by `astro preview`. A known problem that waits for another ticket is marked with `test.fail()` and that ticket.
 - Accessibility: axe (WCAG 2.2 AA and best practices, zero violations) runs on every page and state (menu open, FAQ open, form errors, failed send, success dialog), with tests for the skip link, the phone menu with the keyboard, tap targets, and no sideways scroll at nine widths from 320 to 1920 px. No test replaces a try with a real screen reader.
 - Visual changes are compared against `main` at 390, 768, 1024, 1440 and 1920 px.
+- Performance: Lighthouse CI measures the three pages on every PR with the phone profile (simulated slow network and processor), three runs each, against the build served with gzip by `scripts/serve-dist.mjs`, which does not send the headers of `_headers`. The budgets are in `lighthouserc.json`. These are lab numbers from the CI machine and its Chrome, not what real visitors get; production is measured at launch (CLB-25).
 
 ## Tracking
 
