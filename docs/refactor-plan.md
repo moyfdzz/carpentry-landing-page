@@ -90,8 +90,8 @@ Status as of 2026-11-25. Keep this table up to date in each PR.
 | CLB-18 | SEO: meta, structured data, sitemap and robots           | M3 · Features         | Done      |
 | CLB-19 | Service pages (optional)                                 | M3 · Features         | Todo      |
 | CLB-20 | Real work gallery and testimonials (optional)            | M3 · Features         | Todo      |
-| CLB-21 | Privacy notice                                           | M3 · Features         | In review |
-| CLB-22 | Security headers                                         | M3 · Features         | Todo      |
+| CLB-21 | Privacy notice                                           | M3 · Features         | Done      |
+| CLB-22 | Security headers                                         | M3 · Features         | In review |
 | CLB-23 | Accessibility and responsive QA                          | M4 · QA & Launch      | Todo      |
 | CLB-24 | Lighthouse CI with budgets                               | M4 · QA & Launch      | Todo      |
 | CLB-25 | Launch on the custom domain                              | M4 · QA & Launch      | Todo      |

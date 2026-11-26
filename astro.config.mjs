@@ -21,6 +21,26 @@ export default defineConfig({
   ],
   // Emit contacto.html so /contacto is served directly, with no trailing-slash redirect
   build: { format: "file" },
+  // Content Security Policy as a <meta> tag on every page, with the hashes of the inline scripts
+  // and styles Astro writes (the Cloudflare adapter cannot put them in a header). public/_headers
+  // sends the directives a <meta> tag cannot carry (frame-ancestors) and the other headers.
+  security: {
+    csp: {
+      directives: [
+        "default-src 'self'",
+        "img-src 'self'",
+        "font-src 'self'",
+        // The contact form posts to Web3Forms from the browser.
+        "connect-src 'self' https://api.web3forms.com",
+        "manifest-src 'self'",
+        "object-src 'none'",
+        "base-uri 'self'",
+        "form-action 'self'",
+      ],
+    },
+  },
+  // The site has no Markdown code blocks; Shiki's inline styles would break the CSP above.
+  markdown: { syntaxHighlight: false },
   // No sessions are needed (static site); this avoids provisioning a KV namespace.
   session: false,
   // Vitest runs the unit tests in jsdom, where the adapter's workerd runtime cannot start.
