@@ -63,6 +63,20 @@ export function toSafeJson(data) {
 }
 
 /**
+ * The address of the workshop for structured data: the city only, since it has no shop front.
+ * @param {import("@config/site.js").SiteConfig} site The site config.
+ * @returns {Record<string, string>} The schema.org `PostalAddress`.
+ */
+function postalAddress(site) {
+  return {
+    "@type": "PostalAddress",
+    addressLocality: site.city,
+    addressRegion: site.region,
+    addressCountry: site.countryCode,
+  };
+}
+
+/**
  * @typedef {object} BusinessService
  * @property {string} name Name of the service.
  * @property {string} summary One sentence about it.
@@ -98,12 +112,7 @@ export function buildBusiness({
     telephone: site.phone,
     ...(site.email ? { email: site.email } : {}),
     foundingDate: String(site.foundedYear),
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: site.city,
-      addressRegion: site.region,
-      addressCountry: site.countryCode,
-    },
+    address: postalAddress(site),
     // Place, not City: the list mixes towns with parts of Monterrey (Cumbres).
     areaServed: site.cities.map((name) => ({ "@type": "Place", name })),
     openingHoursSpecification: {
@@ -126,6 +135,39 @@ export function buildBusiness({
         },
       })),
     },
+  };
+}
+
+/**
+ * Builds the structured data of one service of the workshop, for its own page. The provider has the
+ * same `@id` as the business of the home page, so search engines read them as one.
+ * @param {object} options What to describe.
+ * @param {import("@config/site.js").SiteConfig} options.site The site config.
+ * @param {{ name: string, description: string }} options.service The service.
+ * @param {string} options.path Path of the service page.
+ * @returns {Record<string, unknown>} The JSON-LD object.
+ */
+export function buildService({ site, service, path }) {
+  const home = absoluteUrl("/", site.url);
+  const url = absoluteUrl(path, site.url);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${url}#service`,
+    name: service.name,
+    serviceType: service.name,
+    description: service.description,
+    url,
+    provider: {
+      "@type": "HomeAndConstructionBusiness",
+      "@id": `${home}#business`,
+      name: site.name,
+      url: home,
+      telephone: site.phone,
+      // A page is read on its own, and a local business without an address is incomplete.
+      address: postalAddress(site),
+    },
+    areaServed: site.cities.map((name) => ({ "@type": "Place", name })),
   };
 }
 

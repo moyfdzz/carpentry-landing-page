@@ -243,6 +243,8 @@ describe("copy style", () => {
     ["es.footer.socialLabel()", es.footer.socialLabel("Facebook")],
     ["es.privacy.updated()", es.privacy.updated("2026-11-25")],
     ["es.services.whatsappLabel()", es.services.whatsappLabel("Reparación")],
+    ["es.seo.service.title()", es.seo.service.title("Reparación")],
+    ["es.seo.service.description()", es.seo.service.description("Resumen.")],
     [
       "es.services.whatsappMessage()",
       es.services.whatsappMessage("Reparación"),

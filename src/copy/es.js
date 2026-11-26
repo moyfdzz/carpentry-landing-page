@@ -124,6 +124,21 @@ export const es = {
       title: `Aviso de privacidad | ${site.name}`,
       description: `Cómo ${site.name} usa los datos personales que le compartes, con quién los comparte y cómo ejercer tus derechos ARCO.`,
     },
+    // The service pages: the title is the search it answers, without the name of the workshop,
+    // which would not fit.
+    service: {
+      /**
+       * @param {string} name Name of the service.
+       * @returns {string} The title of its page.
+       */
+      title: (name) => `${name} en ${site.city}`,
+      /**
+       * @param {string} summary The service's one-sentence summary.
+       * @returns {string} The description of its page.
+       */
+      description: (summary) =>
+        `${summary} Cotización gratuita en ${site.area}.`,
+    },
     business: `Taller de carpintería en ${site.city} desde ${site.foundedYear}: muebles de madera a medida, restauración, pintura, reparación e instalación.`,
     catalogName: "Servicios de carpintería",
   },
@@ -226,6 +241,12 @@ export const es = {
      */
     whatsappMessage: (name) =>
       `Hola, me interesa cotizar un trabajo de ${name.toLowerCase()}.`,
+    // The texts of a service page that are not about one service.
+    page: {
+      allServices: "Ver todos los servicios",
+      idealForTitle: "Ideal para",
+      othersTitle: "Otros servicios",
+    },
     // One entry per service of src/data/services.js, by id.
     items: {
       custom: {

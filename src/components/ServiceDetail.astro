@@ -1,0 +1,90 @@
+---
+// The content of a service page: name, summary and the two ways to ask for a quote, its image, the
+// longer description, what it includes, who it is for, and links to the other services. Every
+// service text is the catalog's (src/data/services.js); its styles live in service.css.
+import { es, whatsappUrl } from "@copy/es.js";
+import { Image } from "astro:assets";
+import Button from "@components/Button.astro";
+import { serviceImage } from "@data/serviceImages.js";
+import { servicePath, services } from "@data/services.js";
+import type { Service } from "@data/services.js";
+
+interface Props {
+  service: Service;
+}
+
+const { service } = Astro.props;
+const copy = es.services;
+const image = serviceImage(service.image);
+const others = services.filter((other) => other.id !== service.id);
+---
+
+<article class="service">
+  <div class="service__container">
+    <p class="service__back">
+      <a href="/#services">{copy.page.allServices}</a>
+    </p>
+
+    <div class="service__intro">
+      <div class="service__heading">
+        <h1 class="service__title">{service.name}</h1>
+        <p class="service__summary">{service.summary}</p>
+        <div class="service__actions">
+          <Button
+            href={`/contacto?servicio=${service.slug}`}
+            aria-label={copy.quoteLabel(service.name)}
+          >
+            {copy.quoteCta}
+          </Button>
+          <Button
+            href={whatsappUrl(copy.whatsappMessage(service.name))}
+            target="_blank"
+            variant="secondary"
+            aria-label={copy.whatsappLabel(service.name)}
+          >
+            {copy.whatsappCta}
+          </Button>
+        </div>
+      </div>
+      <!-- The largest thing on the first screen, so it is not lazy. -->
+      <Image
+        src={image}
+        alt={service.alt}
+        widths={[480, 960]}
+        sizes="(min-width: 1024px) 40vw, 85vw"
+        format="webp"
+        loading="eager"
+        fetchpriority="high"
+        class="service__img"
+      />
+    </div>
+
+    <p class="service__description">{service.description}</p>
+
+    <div class="service__details">
+      <section class="service__block">
+        <h2>{copy.includesTitle}</h2>
+        <ul class="service__includes">
+          {service.includes.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </section>
+      <section class="service__block">
+        <h2>{copy.page.idealForTitle}</h2>
+        <p>{service.idealFor}</p>
+      </section>
+    </div>
+
+    <nav class="service__others" aria-labelledby="other-services">
+      <h2 id="other-services">{copy.page.othersTitle}</h2>
+      <ul>
+        {others.map((other) => (
+          <li>
+            <a href={servicePath(other.slug)}>{other.name}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</article>

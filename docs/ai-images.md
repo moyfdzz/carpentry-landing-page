@@ -176,7 +176,7 @@ Esto lo hace Claude en CLB-12, y queda aquí como regla:
 
 1. **Recorte** a la proporción de la tabla y **exportación a WebP, calidad 80**, con menos de **200 KB** por archivo (JPG calidad 80 para `og-image.jpg`). Se puede hacer con Squoosh (squoosh.app), que trabaja en el navegador sin subir la imagen a ningún servidor.
 2. **Texto alternativo (`alt`) en español**, descriptivo y distinto en cada imagen (ver la tabla abajo). Describe lo que se ve, no dice "imagen de" ni promete un trabajo real.
-3. En el sitio se usan con `<Image>` de `astro:assets`, con varios anchos (`widths`) y `sizes`; el hero lleva `<picture>` con la versión de escritorio y la de celular, y se carga primero (`eager`, `fetchpriority="high"`). Las demás se cargan al acercarse (`lazy`).
+3. En el sitio se usan con `<Image>` de `astro:assets`, con varios anchos (`widths`) y `sizes`; el hero lleva `<picture>` con la versión de escritorio y la de celular, y se carga primero (`eager`, `fetchpriority="high"`), igual que la imagen de cada página de servicio. Las demás se cargan al acercarse (`lazy`).
 4. Se borran las imágenes anteriores (`public/assets/images/*.jpg`). Peso total de las imágenes del inicio: **menos de 1 MB**.
 
 ### Texto alternativo final

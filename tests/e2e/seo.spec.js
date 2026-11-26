@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { site } from "../../src/config/site.js";
+import { servicePaths } from "./service-paths.js";
 
 // The production address the build writes in canonical links, the sitemap and robots.txt.
 const siteUrl = site.url;
@@ -16,6 +17,11 @@ const pages = [
     path: "/aviso-de-privacidad",
     types: ["BreadcrumbList"],
   },
+  ...servicePaths.map((path) => ({
+    name: "service",
+    path,
+    types: ["Service", "BreadcrumbList"],
+  })),
 ];
 
 /**
@@ -101,11 +107,26 @@ test.describe("files for crawlers", () => {
     const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
       (match) => match[1],
     );
-    expect(urls).toEqual([
-      `${siteUrl}/`,
-      `${siteUrl}/aviso-de-privacidad`,
-      `${siteUrl}/contacto`,
-    ]);
+    // In any order: the sitemap does not promise one.
+    expect(urls.sort()).toEqual(
+      ["/", "/aviso-de-privacidad", "/contacto", ...servicePaths]
+        .map((path) => `${siteUrl}${path}`)
+        .sort(),
+    );
+  });
+
+  test("no two pages share a title or a description", async ({ page }) => {
+    /** @type {string[]} */
+    const titles = [];
+    /** @type {(string | null)[]} */
+    const descriptions = [];
+    for (const { path } of pages) {
+      await page.goto(path);
+      titles.push(await page.title());
+      descriptions.push(await meta(page, 'meta[name="description"]'));
+    }
+    expect(new Set(titles).size).toBe(pages.length);
+    expect(new Set(descriptions).size).toBe(pages.length);
   });
 
   test("robots.txt lets search engines in and points to the sitemap", async ({

@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { sampleServicePath, servicePaths } from "./service-paths.js";
 
 const WEB3FORMS = "https://api.web3forms.com/**";
 // WCAG 2.2 AA, plus the axe best practices (heading order, landmarks…).
@@ -15,6 +16,8 @@ const pages = [
   { name: "home", path: "/" },
   { name: "contact", path: "/contacto" },
   { name: "privacy", path: "/aviso-de-privacidad" },
+  // The keyboard and heading checks are about the template; axe also reads every one below.
+  { name: "service", path: sampleServicePath },
 ];
 
 /**
@@ -56,6 +59,13 @@ async function open(page, path) {
 test.describe("axe finds no violations", () => {
   for (const { name, path } of pages) {
     test(`on the ${name} page`, async ({ page }) => {
+      await open(page, path);
+      await expectNoViolations(page);
+    });
+  }
+
+  for (const path of servicePaths.filter((p) => p !== sampleServicePath)) {
+    test(`on ${path}`, async ({ page }) => {
       await open(page, path);
       await expectNoViolations(page);
     });

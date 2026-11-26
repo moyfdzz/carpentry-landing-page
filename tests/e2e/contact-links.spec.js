@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
+import { sampleServicePath } from "./service-paths.js";
 
-const pages = ["/", "/contacto", "/aviso-de-privacidad"];
+const pages = ["/", "/contacto", "/aviso-de-privacidad", sampleServicePath];
 
 test.describe("WhatsApp button and contact links", () => {
   for (const path of pages) {

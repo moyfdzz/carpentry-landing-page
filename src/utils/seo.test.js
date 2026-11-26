@@ -7,10 +7,42 @@ import {
   buildBreadcrumbs,
   buildBusiness,
   buildFaqPage,
+  buildService,
   publicPath,
   schemaDay,
   toSafeJson,
 } from "./seo.js";
+
+describe("buildService", () => {
+  const [service] = services;
+  const data = buildService({ site, service, path: "/servicios/uno" });
+
+  it("describes the service at the address of its page", () => {
+    expect(data["@type"]).toBe("Service");
+    expect(data.name).toBe(service.name);
+    expect(data.description).toBe(service.description);
+    expect(data.url).toBe(absoluteUrl("/servicios/uno", site.url));
+    expect(data["@id"]).toBe(`${data.url}#service`);
+  });
+
+  it("names the same business as the home page as its provider", () => {
+    const business = buildBusiness({
+      site,
+      services,
+      description: es.seo.business,
+      catalogName: es.seo.catalogName,
+      image: "/og-image.jpg",
+    });
+    expect(data.provider).toMatchObject({
+      "@id": business["@id"],
+      "@type": business["@type"],
+      name: site.name,
+      telephone: site.phone,
+      address: business.address,
+    });
+    expect(data.areaServed).toEqual(business.areaServed);
+  });
+});
 
 describe("schemaDay", () => {
   it("names every day of the week the schema.org way", () => {

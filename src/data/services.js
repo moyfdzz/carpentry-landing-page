@@ -4,7 +4,7 @@ import { es } from "@copy/es.js";
  * A service of the workshop: its structure lives here, its texts in the copy file.
  * @typedef {object} Service
  * @property {string} id Key of its texts in `es.services.items`.
- * @property {string} slug URL-safe name, for links and the service pages of CLB-19.
+ * @property {string} slug URL-safe name, for links and the address of its page.
  * @property {string} icon Lucide icon name (drawn from CLB-13).
  * @property {string} image File name in `src/assets/images/ai`, without the extension.
  * @property {string} name Name shown on the card.
@@ -62,6 +62,15 @@ const catalog = [
     image: "servicio-instalacion",
   },
 ];
+
+/**
+ * Address of the page of a service.
+ * @param {string} slug The service's slug.
+ * @returns {string} The path, such as `/servicios/restauracion-de-muebles`.
+ */
+export function servicePath(slug) {
+  return `/servicios/${slug}`;
+}
 
 /**
  * The services in the order the site shows them, with their texts.

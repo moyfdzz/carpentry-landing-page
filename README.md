@@ -30,7 +30,7 @@ npm run test:lighthouse  # Lighthouse CI budgets on dist/ (run npm run build fir
 
 The first time, install the Playwright browser with `npx playwright install chromium`. To use a Chrome or Chromium you already have, set `PLAYWRIGHT_CHROMIUM_PATH` to its executable instead. The e2e tests run on a desktop and a Pixel 7 profile.
 
-Lighthouse CI measures `/`, `/contacto` and `/aviso-de-privacidad` three times each with the phone profile, served with gzip by `scripts/serve-dist.mjs`, and fails below these budgets (`lighthouserc.json`, median of the three runs): performance 90, accessibility, best practices and SEO 95, LCP 2.5 s, CLS 0.1, and 100 KB of JavaScript files on the home page. The reports are written to `.lighthouseci/reports/`; on a pull request they are the `lighthouse-reports` file of the CI run.
+Lighthouse CI measures `/`, `/contacto`, `/aviso-de-privacidad` and one service page (they share a template) three times each with the phone profile, served with gzip by `scripts/serve-dist.mjs`, and fails below these budgets (`lighthouserc.json`, median of the three runs): performance 90, accessibility, best practices and SEO 95, LCP 2.5 s, CLS 0.1, and 100 KB of JavaScript files on the home page. The reports are written to `.lighthouseci/reports/`; on a pull request they are the `lighthouse-reports` file of the CI run.
 
 Git hooks (Husky) run lint-staged on commit and commitlint on the message. Commits use Conventional Commits with the ticket as scope, for example `feat(CLB-14): add services catalog`; a commit without a `CLB-N` scope is rejected. Copy `.env.example` to `.env` for local variables (never commit `.env`); the contact form needs `PUBLIC_WEB3FORMS_ACCESS_KEY` to send, and without it offers WhatsApp instead.
 
@@ -57,6 +57,7 @@ More detail: [`docs/architecture.md`](docs/architecture.md) for how it fits toge
 | Path                   | Page                                                          |
 | ---------------------- | ------------------------------------------------------------- |
 | `/`                    | Home                                                          |
+| `/servicios/<slug>`    | One page per service of `src/data/services.js`                |
 | `/contacto`            | Contact form                                                  |
 | `/aviso-de-privacidad` | Privacy notice (LFPDPPP), linked above the form's send button |
 

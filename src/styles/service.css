@@ -1,0 +1,117 @@
+@import url("index.css");
+
+/* -------------------- Service pages -------------------- */
+.service__container {
+  margin-bottom: var(--space-9);
+}
+
+.service__back a,
+.service__others a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-size);
+  color: var(--color-primary);
+  font-size: var(--text-base);
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+
+.service__back a:hover,
+.service__others a:hover {
+  color: var(--color-primary-hover);
+}
+
+/* On a phone: name, summary and buttons first, then the image. */
+.service__intro {
+  display: grid;
+  gap: var(--space-6);
+  margin-top: var(--space-4);
+}
+
+@media screen and (min-width: 1024px) {
+  .service__intro {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: var(--space-7);
+  }
+}
+
+.service__title {
+  font-size: var(--text-3xl);
+}
+
+.service__summary {
+  margin-top: var(--space-4);
+  font-size: var(--text-md);
+  line-height: 1.4;
+  color: var(--color-text-muted);
+}
+
+.service__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.service__img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+}
+
+.service__description,
+.service__block p,
+.service__block li {
+  font-size: var(--text-base);
+  line-height: 1.6;
+}
+
+.service__description {
+  max-width: 80rem;
+  margin-top: var(--space-7);
+}
+
+.service__details {
+  display: grid;
+  gap: var(--space-7);
+  margin-top: var(--space-7);
+}
+
+@media screen and (min-width: 768px) {
+  .service__details {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.service__block h2,
+.service__others h2 {
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-4);
+}
+
+.service__includes {
+  padding-left: var(--space-6);
+}
+
+/* global.css removes list markers from every element, so they go back on the items. */
+.service__includes li {
+  list-style: disc;
+}
+
+.service__includes li + li {
+  margin-top: var(--space-2);
+}
+
+.service__others {
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
+  border-top: 0.1rem solid var(--color-surface);
+}
+
+.service__others ul {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-6);
+}
