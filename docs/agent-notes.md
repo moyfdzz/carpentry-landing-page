@@ -14,7 +14,7 @@ The owner speaks Spanish: reply in Spanish, in simple language, and keep code, c
 
 ## Decided with the owner (do not reopen)
 
-- Hosting on **Cloudflare Workers** (Workers Builds). The site is **`https://www.carpinterialagosdelbosque.com`** (2026-11-26, CLB-25): `www` is the main address and `contacto@` forwards to the owner (receives only). The dashboard settings are in [deploy.md](deploy.md). HSTS stays without `includeSubDomains` or `preload`. Vercel stays up until the owner shuts it down.
+- Hosting on **Cloudflare Workers** (Workers Builds). The site is **`https://www.carpinterialagosdelbosque.com`** (2026-11-26, CLB-25): `www` is the main address and `contacto@` forwards to the owner (receives only). The dashboard settings are in [deploy.md](deploy.md). HSTS stays without `includeSubDomains` or `preload`. The old Vercel project was deleted by the owner on 2026-11-26.
 - **Visit statistics: Cloudflare Web Analytics stays on** (2026-11-26, [ADR-005](adr/005-visit-statistics.md)). It is the only tracking tool; the privacy notice describes it.
 - The site is in **Spanish only**, with the copy centralized so English can be added later.
 - Photorealistic AI images made with Gemini; the prompts and licence notes live in `docs/ai-images.md`.
@@ -90,9 +90,9 @@ Say what was verified, what was not and why, and never claim something works tha
 
 ## CI and deploys
 
-- **Lighthouse** runs on pull requests only (and by hand), with the Chrome of the runner, and is not a required check yet (owner, 2026-11-26): read its result before saying a PR is green. Its reports are the `lighthouse-reports` artifact. One run on a CI machine can be much slower than the others (a first home run scored 78 for performance on 2026-11-26, the next two 100): keep three runs and the median.
+- **Lighthouse** runs on pull requests only (and by hand), with the Chrome of the runner, and is not a required check (owner, 2026-11-26): read its result before saying a PR is green. Its reports are the `lighthouse-reports` artifact. One run on a CI machine can be much slower than the others (a first home run scored 78 for performance on 2026-11-26, the next two 100): keep three runs and the median.
 - The workflows run on pull requests and on `main`: Quality checks, End-to-end tests, PR title (its own workflow so it re-runs when the title is edited), and Security (gitleaks, CodeQL, dependency review, weekly). Dependency review needs the **Dependency graph** enabled in the repository settings.
-- The required checks of the ruleset for `main` are **Quality checks**, **End-to-end tests** and **PR title**.
+- The ruleset `main` (created 2026-11-26; until then the branch had no protection) asks for a pull request, squash merge only, and the checks **Quality checks**, **End-to-end tests** and **PR title**, and blocks force pushes and deletion. Lighthouse is not required (owner).
 - `robots.txt` blocks the crawlers that train AI models (list in `src/utils/robots.js`) and never search engines or AI answer crawlers (CLB-18). `/.well-known/security.txt` expires 360 days after the build that wrote it: if nothing is deployed for about eleven months, redeploy `main` so it does not go stale.
 - **The e2e run installs its own Chromium** in CI (`npx playwright install --with-deps chromium`); the local `PLAYWRIGHT_CHROMIUM_PATH` is never set there.
 - Dependabot PR titles use the scope `chore(CLB-5)` so they pass commitlint; confirm the first one stays under 100 characters.

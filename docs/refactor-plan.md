@@ -20,8 +20,8 @@ The goal is to repeat the refactor of `holistic-spa-landing-page` (same stack, s
 
 ## Owner decisions
 
-- Hosting: **Cloudflare Workers** (Workers Builds). Vercel stays live until launch.
-- Domain (2026-11-26, CLB-25): **carpinterialagosdelbosque.com**, bought in Cloudflare; the main address has `www`. A `contacto@` address forwards to the owner's inbox (added to the launch). The phone menu says "Enviar correo" because the address is too long for it. HSTS stays without `includeSubDomains` or `preload` for now. Whether Lighthouse becomes a required check and the `main` ruleset are decided at the end of the launch.
+- Hosting: **Cloudflare Workers** (Workers Builds). Vercel stayed live until launch; the owner deleted that project on 2026-11-26.
+- Domain (2026-11-26, CLB-25): **carpinterialagosdelbosque.com**, bought in Cloudflare; the main address has `www`. A `contacto@` address forwards to the owner's inbox (added to the launch). The phone menu says "Enviar correo" because the address is too long for it. HSTS stays without `includeSubDomains` or `preload` for now. At the end of the launch the `main` ruleset was created (it had been missing) and Lighthouse stays a check that is not required. The Web3Forms key is not restricted to the domain, a paid feature; if spam arrives, add their captcha.
 - Visit statistics (2026-11-26, CLB-25): keep **Cloudflare Web Analytics**, which Cloudflare turns on for the domain; the policy allows its script and the privacy notice describes it ([ADR-005](adr/005-visit-statistics.md)).
 - **Spanish only**, with copy centralized so English can be added later.
 - **Photorealistic** AI images made with Gemini.
@@ -59,7 +59,7 @@ Structure: `public/`, `src/{assets, pages, views, layouts, components, islands, 
 
 1. GitHub Issues + Projects instead of Linear (free, enforced issue form).
 2. CLAUDE.md, slash commands, CONTRIBUTING and ADRs written in M1, not at the end.
-3. Web3Forms key read from `PUBLIC_WEB3FORMS_ACCESS_KEY`, rotated and restricted to the domain; honeypot `botcheck`; `fetch` with a success dialog.
+3. Web3Forms key read from `PUBLIC_WEB3FORMS_ACCESS_KEY`, rotated (restricting it to the domain is paid and not in use); honeypot `botcheck`; `fetch` with a success dialog.
 4. Three CDN libraries replaced by CSS and a small script (home JS budget at most 100 KB).
 5. Optional per-service pages for local SEO (CLB-19) and a real-work gallery (CLB-20).
 
@@ -67,41 +67,41 @@ Structure: `public/`, `src/{assets, pages, views, layouts, components, islands, 
 
 Status as of 2026-11-26. Keep this table up to date in each PR.
 
-| Ticket | Title                                                    | Milestone             | Status    |
-| ------ | -------------------------------------------------------- | --------------------- | --------- |
-| CLB-1  | Ticket infrastructure, refactor plan and PR template     | M1 · Foundation       | Done      |
-| CLB-2  | Scaffold Astro and port the site 1:1                     | M1 · Foundation       | Done      |
-| CLB-3  | Quality tooling: ESLint, Prettier, Husky, commitlint     | M1 · Foundation       | Done      |
-| CLB-4  | Testing setup: Vitest, Playwright and axe                | M1 · Foundation       | Done      |
-| CLB-5  | CI, security workflow, Dependabot and CONTRIBUTING       | M1 · Foundation       | Done      |
-| CLB-6  | Agent docs: CLAUDE.md, agent notes, slash commands, ADRs | M1 · Foundation       | Done      |
-| CLB-7  | Deploy on Cloudflare Workers Builds                      | M1 · Foundation       | Done      |
-| CLB-8  | Design system: tokens and base components                | M2 · Design & Content | Done      |
-| CLB-9  | Central site config                                      | M2 · Design & Content | Done      |
-| CLB-10 | Rewrite site copy                                        | M2 · Design & Content | Done      |
-| CLB-11 | AI images guide                                          | M2 · Design & Content | Done      |
-| CLB-12 | Generate and integrate AI images                         | M2 · Design & Content | Done      |
-| CLB-13 | Icons, favicon and web manifest                          | M2 · Design & Content | Done      |
-| CLB-27 | New logo                                                 | M2 · Design & Content | Done      |
-| CLB-28 | New typography: Fraunces and Inter                       | M2 · Design & Content | Done      |
-| CLB-29 | Social media kit                                         | M2 · Design & Content | Done      |
-| CLB-14 | Services catalog with descriptions                       | M3 · Features         | Done      |
-| CLB-15 | Contact form island                                      | M3 · Features         | Done      |
-| CLB-16 | WhatsApp button and contact links                        | M3 · Features         | Done      |
-| CLB-17 | Accessible FAQ                                           | M3 · Features         | Done      |
-| CLB-18 | SEO: meta, structured data, sitemap and robots           | M3 · Features         | Done      |
-| CLB-19 | Service pages (optional)                                 | M3 · Features         | Done      |
-| CLB-20 | Real work gallery and testimonials (optional)            | M3 · Features         | Todo      |
-| CLB-21 | Privacy notice                                           | M3 · Features         | Done      |
-| CLB-22 | Security headers                                         | M3 · Features         | Done      |
-| CLB-23 | Accessibility and responsive QA                          | M4 · QA & Launch      | Done      |
-| CLB-24 | Lighthouse CI with budgets                               | M4 · QA & Launch      | Done      |
-| CLB-25 | Launch on the custom domain                              | M4 · QA & Launch      | In review |
-| CLB-26 | CHANGELOG 2.0.0                                          | M4 · QA & Launch      | Todo      |
-| CLB-30 | Owner checks in production (pinned)                      | M4 · QA & Launch      | Todo      |
-| CLB-31 | Dependabot ignore rules for plan majors                  | M1 · Foundation       | Done      |
-| CLB-32 | Dependabot alerts: remove simple-parallax-js             | M3 · Features         | Done      |
-| CLB-33 | Keep the state of the day in the memory note             | M1 · Foundation       | Done      |
+| Ticket | Title                                                    | Milestone             | Status |
+| ------ | -------------------------------------------------------- | --------------------- | ------ |
+| CLB-1  | Ticket infrastructure, refactor plan and PR template     | M1 · Foundation       | Done   |
+| CLB-2  | Scaffold Astro and port the site 1:1                     | M1 · Foundation       | Done   |
+| CLB-3  | Quality tooling: ESLint, Prettier, Husky, commitlint     | M1 · Foundation       | Done   |
+| CLB-4  | Testing setup: Vitest, Playwright and axe                | M1 · Foundation       | Done   |
+| CLB-5  | CI, security workflow, Dependabot and CONTRIBUTING       | M1 · Foundation       | Done   |
+| CLB-6  | Agent docs: CLAUDE.md, agent notes, slash commands, ADRs | M1 · Foundation       | Done   |
+| CLB-7  | Deploy on Cloudflare Workers Builds                      | M1 · Foundation       | Done   |
+| CLB-8  | Design system: tokens and base components                | M2 · Design & Content | Done   |
+| CLB-9  | Central site config                                      | M2 · Design & Content | Done   |
+| CLB-10 | Rewrite site copy                                        | M2 · Design & Content | Done   |
+| CLB-11 | AI images guide                                          | M2 · Design & Content | Done   |
+| CLB-12 | Generate and integrate AI images                         | M2 · Design & Content | Done   |
+| CLB-13 | Icons, favicon and web manifest                          | M2 · Design & Content | Done   |
+| CLB-27 | New logo                                                 | M2 · Design & Content | Done   |
+| CLB-28 | New typography: Fraunces and Inter                       | M2 · Design & Content | Done   |
+| CLB-29 | Social media kit                                         | M2 · Design & Content | Done   |
+| CLB-14 | Services catalog with descriptions                       | M3 · Features         | Done   |
+| CLB-15 | Contact form island                                      | M3 · Features         | Done   |
+| CLB-16 | WhatsApp button and contact links                        | M3 · Features         | Done   |
+| CLB-17 | Accessible FAQ                                           | M3 · Features         | Done   |
+| CLB-18 | SEO: meta, structured data, sitemap and robots           | M3 · Features         | Done   |
+| CLB-19 | Service pages (optional)                                 | M3 · Features         | Done   |
+| CLB-20 | Real work gallery and testimonials (optional)            | M3 · Features         | Todo   |
+| CLB-21 | Privacy notice                                           | M3 · Features         | Done   |
+| CLB-22 | Security headers                                         | M3 · Features         | Done   |
+| CLB-23 | Accessibility and responsive QA                          | M4 · QA & Launch      | Done   |
+| CLB-24 | Lighthouse CI with budgets                               | M4 · QA & Launch      | Done   |
+| CLB-25 | Launch on the custom domain                              | M4 · QA & Launch      | Done   |
+| CLB-26 | CHANGELOG 2.0.0                                          | M4 · QA & Launch      | Todo   |
+| CLB-30 | Owner checks in production (pinned)                      | M4 · QA & Launch      | Todo   |
+| CLB-31 | Dependabot ignore rules for plan majors                  | M1 · Foundation       | Done   |
+| CLB-32 | Dependabot alerts: remove simple-parallax-js             | M3 · Features         | Done   |
+| CLB-33 | Keep the state of the day in the memory note             | M1 · Foundation       | Done   |
 
 ## Order and dependencies
 
