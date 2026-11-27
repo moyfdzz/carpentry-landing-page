@@ -55,7 +55,10 @@ for (const path of PAGES) {
       .locator('meta[http-equiv="content-security-policy"]')
       .getAttribute("content");
     expect(policy).toContain("default-src 'self'");
-    expect(policy).toMatch(/script-src 'self'( 'sha256-[^']+')*;/);
+    // The site itself, Cloudflare Web Analytics and the hashes of Astro's inline code only.
+    expect(policy).toMatch(
+      /script-src 'self' https:\/\/static\.cloudflareinsights\.com( 'sha256-[^']+')*;/,
+    );
     expect(policy).not.toContain("unsafe-inline");
     expect(policy).not.toContain("unsafe-eval");
     // Scroll down step by step so every lazy image and the carousel come into view and run.
@@ -68,6 +71,35 @@ for (const path of PAGES) {
     expect(await violations(page)).toEqual([]);
   });
 }
+
+test("the CSP lets Cloudflare Web Analytics run and report", async ({
+  page,
+}) => {
+  // Cloudflare adds the script only on the live domain, so the test adds it the same way and
+  // answers for it: nothing leaves this computer.
+  await page.route("https://static.cloudflareinsights.com/**", (route) =>
+    route.fulfill({
+      contentType: "text/javascript",
+      headers: { "access-control-allow-origin": "*" },
+      body: 'fetch("/cdn-cgi/rum", { method: "POST" });',
+    }),
+  );
+  await page.route("**/cdn-cgi/rum", (route) => route.fulfill({ status: 204 }));
+  await page.goto("/");
+  // A request the CSP blocks never reaches the network, so this would time out.
+  const report = page.waitForRequest("**/cdn-cgi/rum");
+  await page.evaluate(() => {
+    const script = document.createElement("script");
+    script.type = "module";
+    script.crossOrigin = "anonymous";
+    // The address Cloudflare uses has the version after the file name.
+    script.src =
+      "https://static.cloudflareinsights.com/beacon.min.js/vtest0123";
+    document.body.append(script);
+  });
+  await report;
+  expect(await violations(page)).toEqual([]);
+});
 
 test("the CSP lets the contact form reach Web3Forms", async ({ page }) => {
   await page.route(WEB3FORMS, (route) =>

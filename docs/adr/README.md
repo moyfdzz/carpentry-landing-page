@@ -8,6 +8,7 @@ Each file records one decision: what was decided, why, and what was rejected. Th
 | [002](002-tickets-github-issues.md)   | Tickets in a private GitHub repository              | Accepted |
 | [003](003-inline-svg-icons.md)        | Icons as inline SVG components                      | Accepted |
 | [004](004-content-security-policy.md) | Content Security Policy as a meta tag plus a header | Accepted |
+| [005](005-visit-statistics.md)        | Visit statistics with Cloudflare Web Analytics      | Accepted |
 
 How the pieces fit together is in [../architecture.md](../architecture.md). How an agent works on a ticket is in [../agent-notes.md](../agent-notes.md).
 
