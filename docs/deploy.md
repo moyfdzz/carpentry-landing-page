@@ -8,7 +8,7 @@ The site is static: `npm run build` writes everything to `dist/client`, and Clou
 - `npm run build` runs `astro build`. The Cloudflare adapter writes `dist/client/wrangler.json` and `.wrangler/deploy/config.json`, which tells `wrangler deploy` to use the generated configuration, so no `main` or `assets` entry is needed in `wrangler.jsonc`.
 - `npx wrangler deploy --dry-run` after a build shows what would be uploaded without sending anything.
 - `main` deploys to production. Any other branch is uploaded as a **version** with its own preview URL (`npx wrangler versions upload`), and Workers Builds comments the link on the pull request.
-- The site is served at `https://www.carpinterialagosdelbosque.com` (CLB-25). The old Vercel project stays up until the owner shuts it down, after the launch checks.
+- The site is served at `https://www.carpinterialagosdelbosque.com` (CLB-25). The old Vercel project was deleted on 2026-11-26.
 
 ## Settings of the build (owner, once)
 

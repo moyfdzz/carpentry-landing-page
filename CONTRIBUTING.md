@@ -62,7 +62,7 @@ Every GitHub Action is pinned to a full commit SHA with its version in a comment
 
 ## Repository settings (owner only)
 
-These are set once in GitHub (Settings, Rules, Rulesets, for `main`):
+These are set once in GitHub (Settings, Rules, Rulesets, for `main`; in place since 2026-11-26, with Lighthouse not required):
 
 - Require a pull request before merging (0 required approvals is fine for a solo project)
 - Require status checks to pass: **Quality checks**, **End-to-end tests**, **PR title**

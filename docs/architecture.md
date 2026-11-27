@@ -1,6 +1,6 @@
 # Architecture
 
-How the site is built and how a change reaches production. Decisions and their reasons are in [adr/](adr/README.md). Status: the site is live at `https://www.carpinterialagosdelbosque.com` on Cloudflare Workers (CLB-7, CLB-25); the old Vercel project stays up until the owner shuts it down.
+How the site is built and how a change reaches production. Decisions and their reasons are in [adr/](adr/README.md). Status: the site is live at `https://www.carpinterialagosdelbosque.com` on Cloudflare Workers (CLB-7, CLB-25); the old Vercel project was deleted on 2026-11-26.
 
 ## The site
 
@@ -48,7 +48,7 @@ flowchart LR
 - End-to-end tests (`tests/e2e`) run against a fresh production build served by `astro preview`. A known problem that waits for another ticket is marked with `test.fail()` and that ticket.
 - Accessibility: axe (WCAG 2.2 AA and best practices, zero violations) runs on every page and state (menu open, FAQ open, form errors, failed send, success dialog), with tests for the skip link, the phone menu with the keyboard, tap targets, and no sideways scroll at nine widths from 320 to 1920 px. No test replaces a try with a real screen reader.
 - Visual changes are compared against `main` at 390, 768, 1024, 1440 and 1920 px.
-- Performance: Lighthouse CI measures the home, contact and privacy pages and one service page on every PR with the phone profile (simulated slow network and processor), three runs each, against the build served with gzip by `scripts/serve-dist.mjs`, which does not send the headers of `_headers`. The budgets are in `lighthouserc.json`. These are lab numbers from the CI machine and its Chrome, not what real visitors get; production is measured at launch (CLB-25).
+- Performance: Lighthouse CI measures the home, contact and privacy pages and one service page on every PR with the phone profile (simulated slow network and processor), three runs each, against the build served with gzip by `scripts/serve-dist.mjs`, which does not send the headers of `_headers`. The budgets are in `lighthouserc.json`. These are lab numbers from the CI machine and its Chrome, not what real visitors get; production was measured once at launch, from a developer machine (CLB-25, 2026-11-26).
 
 ## Tracking
 
