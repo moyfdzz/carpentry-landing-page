@@ -506,7 +506,7 @@ export const es = {
       {
         title: "Qué datos personales usamos",
         body: [
-          "Usamos solo los datos que tú nos das:",
+          "Para atenderte usamos solo los datos que tú nos das:",
           [
             "Si nos escribes por el formulario de este sitio: tu nombre, tu correo electrónico o tu teléfono (según cómo prefieras que te contactemos), el servicio que te interesa, tu mensaje y el medio de contacto que elegiste.",
             "Si nos escribes por correo, WhatsApp o en redes sociales, o si nos llamas: tu nombre, tu correo, tu número de teléfono o tu perfil, y lo que nos cuentes sobre tu proyecto.",
@@ -514,13 +514,13 @@ export const es = {
           ],
           "No pedimos datos personales sensibles, como los de salud, religión, origen étnico u opiniones políticas, ni datos financieros o patrimoniales. Por favor no los incluyas en tu mensaje.",
           "Cuando visitas el sitio, el servicio que lo aloja (Cloudflare) registra de forma automática datos técnicos de la conexión: la dirección IP, el navegador y la página que se pide. Los usa para mostrar las páginas y protegerlas de ataques; nosotros no los usamos para identificarte.",
-          "Además, para medir las visitas, Cloudflare Web Analytics recoge qué página ves y desde cuál llegaste, tu país, el tipo de dispositivo, el navegador y el sistema operativo, cómo se cargó la página y cuánto tardó.",
+          "Además, para medir las visitas, Cloudflare Web Analytics recoge qué página ves y desde cuál llegaste, tu país, el tipo de dispositivo, el navegador y el sistema operativo, cómo se cargó la página y cuánto tardó, y cómo respondió mientras la usabas, incluidas las partes que tardaron o se movieron.",
         ],
       },
       {
         title: "Para qué usamos tus datos",
         body: [
-          "Usamos tus datos solo para estas finalidades, todas necesarias para atenderte:",
+          "Los datos que nos das los usamos solo para estas finalidades, todas necesarias para atenderte:",
           [
             "Responder tu mensaje y tus preguntas por el medio que elegiste.",
             "Preparar y enviarte una cotización.",
@@ -535,6 +535,7 @@ export const es = {
         title: "Tu consentimiento",
         body: [
           "El formulario tiene un enlace a este aviso junto al botón de enviar. Al enviarlo, o al contactarnos por otro medio, aceptas que usemos tus datos como dice este aviso: es un consentimiento tácito, válido mientras no nos digas lo contrario.",
+          "La medición de visitas funciona al abrir cualquier página. Si no quieres que se haga, usa las opciones de la sección «Cookies y tecnologías de rastreo».",
           "Puedes revocar tu consentimiento en cualquier momento, sin efectos hacia atrás, con el mismo procedimiento de los derechos ARCO que se describe abajo. Ten en cuenta que, sin tus datos, quizá no podamos responderte o terminar un trabajo pendiente.",
         ],
       },
@@ -600,7 +601,7 @@ export const es = {
         title: "Cookies y tecnologías de rastreo",
         body: [
           "Para medir las visitas, este sitio usa Cloudflare Web Analytics, una herramienta de analítica que funciona con un pequeño programa (web beacon) en cada página. Según Cloudflare, no usa cookies ni el almacenamiento de tu navegador para medir, y no sigue a las personas de un sitio a otro. Nosotros vemos cifras de conjunto, no quién eres.",
-          "Puedes impedir esta medición con un bloqueador de anuncios o de rastreadores, o desactivando JavaScript en tu navegador. Sin JavaScript el formulario de contacto no funciona, pero puedes escribirnos por WhatsApp o por correo, o llamarnos.",
+          "Puedes impedir esta medición con un bloqueador de anuncios o de rastreadores, o desactivando JavaScript en tu navegador. Sin JavaScript no funcionan el formulario de contacto ni el menú en el celular, pero sí los enlaces del final de cada página, y puedes escribirnos por WhatsApp o por correo, o llamarnos.",
           "El sitio no usa cookies de publicidad ni otras tecnologías para rastrearte. Si Cloudflare detecta tráfico sospechoso, puede guardar una cookie técnica, necesaria para proteger el sitio, que no sirve para rastrearte. Los enlaces a WhatsApp, Facebook e Instagram te llevan a esos sitios, que tienen sus propias políticas.",
         ],
       },
