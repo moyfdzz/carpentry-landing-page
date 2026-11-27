@@ -37,6 +37,11 @@ export default defineConfig({
         "base-uri 'self'",
         "form-action 'self'",
       ],
+      // Cloudflare Web Analytics (ADR-005): Cloudflare adds its script to the pages of the
+      // domain, and it reports to /cdn-cgi/rum of the site itself (connect-src 'self').
+      scriptDirective: {
+        resources: ["'self'", "https://static.cloudflareinsights.com"],
+      },
     },
   },
   // The site has no Markdown code blocks; Shiki's inline styles would break the CSP above.

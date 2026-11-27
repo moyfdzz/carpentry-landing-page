@@ -159,9 +159,16 @@ describe("copy built from the site config", () => {
       "Cambios a este aviso",
       "Cookies",
       "Secretaría Anticorrupción y Buen Gobierno",
+      // Visit statistics (ADR-005): the tool, how it works, why, and how to refuse it.
+      "Cloudflare Web Analytics",
+      "web beacon",
+      "finalidad secundaria",
+      "Puedes impedir esta medición",
     ]) {
       expect(text).toContain(words);
     }
+    // The old promise of no analytics must not come back while the tool is on.
+    expect(text).not.toContain("no usa cookies, web beacons");
     // Next to the form: one line and a link; the name and address stay on the full notice.
     const form = es.contact.form;
     const line = `${form.privacyNote} ${form.privacyLink}`;

@@ -34,13 +34,14 @@ Public values that the browser needs are build variables (Settings, Build, Varia
 
 `carpinterialagosdelbosque.com` is registered with Cloudflare Registrar, in the same account as the Worker, and renews every year. The main address has `www`; `site.url` in `src/config/site.js` holds it. These settings live only in the dashboard, not in the repository:
 
-| Where                           | Setting                                                                                                                             |
-| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Worker, Domains                 | Custom domain `www.carpinterialagosdelbosque.com`, for production                                                                   |
-| DNS, Records                    | `A` record `@` to `192.0.2.1`, proxied: a placeholder, so Cloudflare receives the visits it redirects                               |
-| Rules, Redirect Rule            | `https://carpinterialagosdelbosque.com/*` to `https://www.carpinterialagosdelbosque.com/${1}`, 301, keeping the query string        |
-| SSL/TLS                         | Encryption mode Full (strict); Edge Certificates, Always Use HTTPS on                                                               |
-| Compute, Email Service, Routing | `contacto@` forwards to the owner's inbox (verified destination). It only receives: sending from that address needs another service |
+| Where                           | Setting                                                                                                                                 |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Worker, Domains                 | Custom domain `www.carpinterialagosdelbosque.com`, for production                                                                       |
+| DNS, Records                    | `A` record `@` to `192.0.2.1`, proxied: a placeholder, so Cloudflare receives the visits it redirects                                   |
+| Rules, Redirect Rule            | `https://carpinterialagosdelbosque.com/*` to `https://www.carpinterialagosdelbosque.com/${1}`, 301, keeping the query string            |
+| SSL/TLS                         | Encryption mode Full (strict); Edge Certificates, Always Use HTTPS on                                                                   |
+| Compute, Email Service, Routing | `contacto@` forwards to the owner's inbox (verified destination). It only receives: sending from that address needs another service     |
+| Web Analytics                   | On, automatic setup (the default of a proxied domain): Cloudflare adds its script to the pages ([ADR-005](adr/005-visit-statistics.md)) |
 
 ## Checking a deploy
 
