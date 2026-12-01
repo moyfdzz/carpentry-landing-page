@@ -102,6 +102,7 @@ Status as of 2026-11-26. Keep this table up to date in each PR.
 | CLB-31 | Dependabot ignore rules for plan majors                  | M1 · Foundation       | Done   |
 | CLB-32 | Dependabot alerts: remove simple-parallax-js             | M3 · Features         | Done   |
 | CLB-33 | Keep the state of the day in the memory note             | M1 · Foundation       | Done   |
+| CLB-34 | Run npm ci in the main checkout after a pull             | M1 · Foundation       | Done   |
 
 ## Order and dependencies
 
