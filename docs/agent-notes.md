@@ -14,7 +14,7 @@ The owner speaks Spanish: reply in Spanish, in simple language, and keep code, c
 
 ## Decided with the owner (do not reopen)
 
-- Hosting on **Cloudflare Workers** (Workers Builds). The site is **`https://www.carpinterialagosdelbosque.com`** (2026-11-26, CLB-25): `www` is the main address and `contacto@` forwards to the owner (receives only). The dashboard settings are in [deploy.md](deploy.md). HSTS stays without `includeSubDomains` or `preload`. The old Vercel project was deleted by the owner on 2026-11-26.
+- Hosting on **Cloudflare Workers** (Workers Builds). The site is **`https://www.carpinterialagosdelbosque.com`** (2026-11-26, CLB-25): `www` is the main address and `contacto@` forwards to the owner, who can also send as it from Gmail through Resend (2026-12-14). The dashboard settings are in [deploy.md](deploy.md). HSTS stays without `includeSubDomains` or `preload`. The old Vercel project was deleted by the owner on 2026-11-26.
 - **Visit statistics: Cloudflare Web Analytics stays on** (2026-11-26, [ADR-005](adr/005-visit-statistics.md)). It is the only tracking tool; the privacy notice describes it.
 - The site is in **Spanish only**, with the copy centralized so English can be added later.
 - Photorealistic AI images made with Gemini; the prompts and licence notes live in `docs/ai-images.md`.

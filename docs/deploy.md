@@ -40,8 +40,10 @@ Public values that the browser needs are build variables (Settings, Build, Varia
 | DNS, Records                    | `A` record `@` to `192.0.2.1`, proxied: a placeholder, so Cloudflare receives the visits it redirects                                   |
 | Rules, Redirect Rule            | `https://carpinterialagosdelbosque.com/*` to `https://www.carpinterialagosdelbosque.com/${1}`, 301, keeping the query string            |
 | SSL/TLS                         | Encryption mode Full (strict); Edge Certificates, Always Use HTTPS on                                                                   |
-| Compute, Email Service, Routing | `contacto@` forwards to the owner's inbox (verified destination). It only receives: sending from that address needs another service     |
+| Compute, Email Service, Routing | `contacto@` forwards to the owner's inbox (verified destination). Receiving only: sending goes through Resend, described below          |
 | Web Analytics                   | On, automatic setup (the default of a proxied domain): Cloudflare adds its script to the pages ([ADR-005](adr/005-visit-statistics.md)) |
+
+**Sending as `contacto@`** (owner, 2026-12-14): the owner's Gmail has it as a "Send mail as" address through the SMTP server of Resend (free plan, `smtp.resend.com`, port 465), with a Resend API key named `gmail-send-as` that has sending access only. Resend needs these DNS records: `send` and `rsend` (`CNAME`, DNS only), `resend._domainkey` (`TXT`) and `_dmarc` with `p=none` (`TXT`). Receiving stays off in Resend, so Email Routing keeps the `MX` records of the root domain. Cloudflare Email Sending was ruled out: on Workers Free it sends only to verified addresses.
 
 ## Checking a deploy
 
