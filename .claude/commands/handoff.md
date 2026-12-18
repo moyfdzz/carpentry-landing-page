@@ -15,6 +15,6 @@ Rewrite the memory note `refactor-state` of Claude Code with the state of the pr
    - **Watch out:** only things that are true today and not in `docs/agent-notes.md` (a flaky check, an issue left open or closed by mistake, something unverified).
 3. Leave out whatever is in `docs/agent-notes.md`, in `CLAUDE.md` or in the tickets. Point to a ticket instead of copying it.
 4. **Never write a secret**: no key, token, connection string or email. Names only.
-5. If this session taught a lesson that will still be true in a month, do **not** put it in the note: tell me, and propose the line for `docs/agent-notes.md` (a change to that file goes in a PR with a ticket).
+5. If this session taught a lesson that will still be true in a month, it belongs in `docs/agent-notes.md`, not in the note: tell me, and propose the line (a change to that file goes in a PR with a ticket). Until that PR is opened, keep it in the note as one line marked "pending for the next PR".
 6. The state lives in one place only, this note. Other notes and files point to it and never copy it.
 7. Tell me, in Spanish and in two or three lines, what the next session will find, and remind me that I can start it with "continúa".
