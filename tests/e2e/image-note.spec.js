@@ -2,7 +2,8 @@ import { expect, test } from "@playwright/test";
 import { es } from "../../src/copy/es.js";
 import { sampleServicePath } from "./service-paths.js";
 
-// The site's images are AI-made: every page that shows them says so (owner decision).
+// The site's images are AI-made: every page that shows them says they are illustrative (owner
+// decision).
 // `wide` counts the notes of images that only show from 1024 px up (About, contact).
 const pages = [
   { path: "/", notes: 2, wide: 1 },

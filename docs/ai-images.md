@@ -201,7 +201,7 @@ Si una imagen se cambia, su `alt` se ajusta a lo que realmente se ve en la nueva
 
 ## Aviso en el sitio
 
-Mientras el sitio use imágenes hechas con IA, cada página que las muestra lleva una nota visible: «Imágenes ilustrativas, creadas con inteligencia artificial.» (decisión del dueño, 2026-12-22). La nota es el componente `ImageNote` y su texto está en `src/copy/es.js` (`es.images.aiNote`). Hoy aparece en el inicio (bajo la foto principal, bajo la foto de «¿Por qué elegirnos?» y bajo las tarjetas de servicios), bajo la foto de cada página de servicio y bajo la foto de la página de contacto. Donde la foto solo se ve en pantallas anchas, la nota se oculta junto con ella (`wideOnly`).
+Mientras el sitio use imágenes hechas con IA, cada página que las muestra lleva una nota visible: «Imágenes ilustrativas.» (decisión del dueño, 2026-12-22; el dueño prefirió no mencionar la inteligencia artificial en la nota). La nota es el componente `ImageNote` y su texto está en `src/copy/es.js` (`es.images.aiNote`). Hoy aparece en el inicio (bajo la foto principal, bajo la foto de «¿Por qué elegirnos?» y bajo las tarjetas de servicios), bajo la foto de cada página de servicio y bajo la foto de la página de contacto. Donde la foto solo se ve en pantallas anchas, la nota se oculta junto con ella (`wideOnly`).
 
 - Si se agrega una página o sección con una imagen de IA, lleva la nota.
 - Cuando una foto real del taller sustituya a una imagen, se quita la nota de ese lugar. Si en la misma página quedan imágenes de IA, la nota se queda junto a ellas.

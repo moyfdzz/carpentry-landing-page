@@ -169,7 +169,7 @@ export const es = {
 
   images: {
     // Shown next to the images while they are not photos of the workshop's own work.
-    aiNote: "Imágenes ilustrativas, creadas con inteligencia artificial.",
+    aiNote: "Imágenes ilustrativas.",
   },
   hero: {
     eyebrow: `Carpintería en ${site.city}`,
