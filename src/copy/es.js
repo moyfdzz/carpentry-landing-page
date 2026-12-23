@@ -38,7 +38,7 @@ const week = [
  * Consecutive days read as a range ("de lunes a sábado"); other days are listed one by one.
  * @param {import("@config/site.js").DayHours} [hours] Opening hours; the site's by default.
  * @param {string[]} [closedDays] Days with no attention; the site's by default.
- * @returns {string} For example "De lunes a sábado, de 10:00 a 15:00. Domingo cerrado."
+ * @returns {string} For example "De lunes a sábado, de 10:00 a 16:00. Domingo cerrado."
  */
 export function hoursSentence(
   hours = site.hours,

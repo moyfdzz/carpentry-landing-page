@@ -22,7 +22,7 @@ describe("site config", () => {
   it("has the facts the owner gave", () => {
     expect(site.name).toBe("Carpintería Lagos del Bosque");
     expect(site.foundedYear).toBe(1999);
-    expect(site.hours).toMatchObject({ opens: "10:00", closes: "15:00" });
+    expect(site.hours).toMatchObject({ opens: "10:00", closes: "16:00" });
     expect(site.hours.days).toEqual([
       "lunes",
       "martes",
@@ -34,7 +34,14 @@ describe("site config", () => {
     expect(site.closedDays).toEqual(["domingo"]);
     expect(site.paymentMethods).toEqual(["efectivo", "transferencia"]);
     expect(site.cities).toEqual(
-      expect.arrayContaining(["Monterrey", "Santa Catarina", "García"]),
+      expect.arrayContaining([
+        "Monterrey",
+        "San Pedro",
+        "Guadalupe",
+        "San Nicolás",
+        "Santa Catarina",
+        "García",
+      ]),
     );
   });
 

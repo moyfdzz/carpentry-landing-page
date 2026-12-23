@@ -107,8 +107,12 @@ describe("structured data of the business", () => {
         addressRegion: site.region,
         addressCountry: "MX",
       },
-      sameAs: site.socials.map((social) => social.url),
     });
+    const shown = site.socials.filter((social) => !social.hidden);
+    expect(business.sameAs).toEqual(shown.map((social) => social.url));
+    for (const social of site.socials.filter((item) => item.hidden)) {
+      expect(business.sameAs).not.toContain(social.url);
+    }
     expect(business.areaServed).toHaveLength(site.cities.length);
   });
 

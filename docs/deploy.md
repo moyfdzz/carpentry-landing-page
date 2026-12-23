@@ -51,3 +51,7 @@ Public values that the browser needs are build variables (Settings, Build, Varia
 2. After the merge, the production build runs on `main`. Open `https://www.carpinterialagosdelbosque.com`.
 3. `/index.html` must answer with a 301 to `/`, and `/contact.html` with a 301 to `/contacto`.
 4. After a change in the dashboard: `http://` and the address without `www` must end, with 301s, at the `https://www.` address of the same page.
+
+## Search Console
+
+In Indexing → Pages, "Page with redirect" for the `http://` and the non-www home page is expected: both answer 301 to `https://www`. The `/contacto?servicio=` links of the service cards carry the canonical `/contacto`, so Google may list them for a while and then fold them into it. Do not press "Validate fix" for either.

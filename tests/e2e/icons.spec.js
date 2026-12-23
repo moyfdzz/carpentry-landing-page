@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { site } from "../../src/config/site.js";
 
 test.describe("icons, favicon and web manifest", () => {
   test("the favicon, the touch icon and the manifest load from the site", async ({
@@ -47,12 +48,16 @@ test.describe("icons, favicon and web manifest", () => {
     await expect(page.locator("i[class*='fa-']")).toHaveCount(0);
   });
 
-  test("the footer shows the Facebook and Instagram logos", async ({
+  test("the footer shows the logo of each social profile that is not hidden", async ({
     page,
   }) => {
     await page.goto("/");
-    for (const network of ["facebook", "instagram"]) {
-      const logo = page.locator(`footer .socials__icon--${network}`);
+    for (const { icon, hidden } of site.socials) {
+      const logo = page.locator(`footer .socials__icon--${icon}`);
+      if (hidden) {
+        await expect(logo).toHaveCount(0);
+        continue;
+      }
       await logo.scrollIntoViewIfNeeded();
       await expect(logo).toBeVisible();
       const box = await logo.boundingBox();

@@ -46,7 +46,7 @@ describe("listJoin", () => {
 describe("copy built from the site config", () => {
   it("says the attention hours and the closed day", () => {
     expect(hoursSentence()).toBe(
-      "De lunes a sábado, de 10:00 a 15:00. Domingo cerrado.",
+      "De lunes a sábado, de 10:00 a 16:00. Domingo cerrado.",
     );
   });
 

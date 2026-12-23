@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { site } from "../../src/config/site.js";
 
 test.describe("business facts from the site config", () => {
   test("the experience is computed from the founding year (1999)", async ({
@@ -30,10 +31,15 @@ test.describe("business facts from the site config", () => {
     const footer = page.locator("footer");
     await expect(footer).toContainText("+52 81 8162 1059");
     await expect(footer).toContainText("Monterrey");
-    for (const network of ["Facebook", "Instagram"]) {
+    // A profile marked `hidden` in the site config has no link.
+    for (const { label, hidden } of site.socials) {
       const link = footer.getByRole("link", {
-        name: `${network} de Carpintería Lagos del Bosque`,
+        name: `${label} de Carpintería Lagos del Bosque`,
       });
+      if (hidden) {
+        await expect(link).toHaveCount(0);
+        continue;
+      }
       await expect(link).toHaveAttribute("target", "_blank");
       await expect(link).toHaveAttribute("rel", /noopener/);
     }
@@ -46,7 +52,7 @@ test.describe("business facts from the site config", () => {
     await expect(
       footer.getByRole("link", { name: "WhatsApp" }),
     ).toHaveAttribute("href", "https://wa.me/528181621059");
-    await expect(footer).toContainText("De lunes a sábado, de 10:00 a 15:00");
+    await expect(footer).toContainText("De lunes a sábado, de 10:00 a 16:00");
   });
 
   test("the page title and the logo use the business name", async ({

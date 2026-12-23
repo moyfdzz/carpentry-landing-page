@@ -122,7 +122,10 @@ export function buildBusiness({
       closes: site.hours.closes,
     },
     paymentAccepted: site.paymentMethods.join(", "),
-    sameAs: site.socials.map((social) => social.url),
+    // Only the profiles the site shows: a hidden one has nothing to back the business yet.
+    sameAs: site.socials
+      .filter((social) => !social.hidden)
+      .map((social) => social.url),
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: catalogName,

@@ -17,10 +17,13 @@ import Instagram from "simple-icons/icons/instagram.svg";
 
 const copy = es.footer;
 const socialIcons = { facebook: Facebook, instagram: Instagram };
-const socials = site.socials.map((social) => ({
-  ...social,
-  Icon: socialIcons[social.icon],
-}));
+// A profile marked `hidden` in the site config is left out.
+const socials = site.socials
+  .filter((social) => !social.hidden)
+  .map((social) => ({
+    ...social,
+    Icon: socialIcons[social.icon],
+  }));
 // Hidden if the site config has no email.
 const mailto = emailUrl();
 // The long address may break after its @.
