@@ -16,12 +16,15 @@ test.describe("notice that the images are illustrative", () => {
     test(`shows next to the images of ${path}`, async ({ page }) => {
       await page.goto(path);
       const isWide = (page.viewportSize()?.width ?? 0) >= 1024;
-      const note = page.getByText(es.images.aiNote, { exact: true });
+      const note = page.locator(".image-note");
       await expect(note).toHaveCount(notes + wide);
       const shown = note.filter({ visible: true });
       await expect(shown).toHaveCount(isWide ? notes + wide : notes);
       for (const item of await shown.all()) {
         await item.scrollIntoViewIfNeeded();
+        await expect(item).toHaveText(
+          new RegExp(`^(${es.images.aiNote}|${es.images.aiNotePlural})$`),
+        );
         // Small print, but never below 14 px.
         const size = await item.evaluate((el) =>
           parseFloat(getComputedStyle(el).fontSize),
@@ -35,6 +38,6 @@ test.describe("notice that the images are illustrative", () => {
     page,
   }) => {
     await page.goto("/aviso-de-privacidad");
-    await expect(page.getByText(es.images.aiNote)).toHaveCount(0);
+    await expect(page.locator(".image-note")).toHaveCount(0);
   });
 });

@@ -169,7 +169,9 @@ export const es = {
 
   images: {
     // Shown next to the images while they are not photos of the workshop's own work.
-    aiNote: "Imágenes ilustrativas.",
+    // As captions, without a final period: one for a single image, one for a group.
+    aiNote: "Imagen ilustrativa",
+    aiNotePlural: "Imágenes ilustrativas",
   },
   hero: {
     eyebrow: `Carpintería en ${site.city}`,

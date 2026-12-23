@@ -8,14 +8,16 @@ import { es } from "@copy/es.js";
 interface Props {
   /** For an image that only shows from 1024 px up: the note hides with it. */
   wideOnly?: boolean;
+  /** For a group of images (the service cards) instead of a single one. */
+  plural?: boolean;
   class?: string;
 }
 
-const { wideOnly = false, class: className = "" } = Astro.props;
+const { wideOnly = false, plural = false, class: className = "" } = Astro.props;
 ---
 
 <p class:list={["image-note", { "image-note--wide": wideOnly }, className]}>
-  {es.images.aiNote}
+  {plural ? es.images.aiNotePlural : es.images.aiNote}
 </p>
 
 <style>
