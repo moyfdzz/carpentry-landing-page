@@ -665,6 +665,58 @@ html:has(.nav__panel--open) {
   gap: var(--space-3);
 }
 
+/* -------------------- Process Section -------------------- */
+.process__title {
+  font-size: var(--text-3xl);
+  text-align: center;
+}
+
+/* One step under the other, in a column narrow enough to read: the order is the message. */
+.process__steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  max-width: 80rem;
+  margin: var(--space-7) auto 0;
+}
+
+.process__step {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-5);
+}
+
+.process__number {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--target-size);
+  height: var(--target-size);
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+/* min-width: a long word wraps instead of pushing the step off the screen. */
+.process__text {
+  min-width: 0;
+}
+
+.process__text h3 {
+  font-size: var(--text-xl);
+  color: var(--color-primary);
+}
+
+.process__text p {
+  margin-top: var(--space-2);
+  font-size: var(--text-md);
+  line-height: 1.4;
+  color: var(--color-text-muted);
+}
+
 /* -------------------- FAQ Section -------------------- */
 .FAQ__header {
   display: flex;

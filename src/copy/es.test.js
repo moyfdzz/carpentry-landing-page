@@ -81,11 +81,34 @@ describe("copy built from the site config", () => {
   });
 
   it("never gives a number for the deposit or the warranty", () => {
-    const answer = es.faq.questions.find((item) =>
-      item.question.includes("anticipo"),
-    )?.answer;
-    expect(answer).toBeDefined();
-    expect(answer).not.toMatch(/\d/);
+    for (const word of ["anticipo", "garantía"]) {
+      const answer = es.faq.questions.find((item) =>
+        item.question.includes(word),
+      )?.answer;
+      expect(answer, word).toBeDefined();
+      expect(answer, word).not.toMatch(/\d/);
+    }
+  });
+
+  it("tells how a job goes without a price, a date or an amount", () => {
+    const steps = es.process.steps;
+    expect(steps).toHaveLength(5);
+    const text = steps.map((step) => `${step.title} ${step.text}`).join(" ");
+    // The owner's facts (2026-12-22): the visit is free, the deposit is agreed before starting.
+    expect(text).toContain("La visita es gratis");
+    expect(text).toContain("anticipo lo acordamos contigo antes de empezar");
+    expect(text).not.toMatch(/\d/);
+  });
+
+  it("says the same in the questions as in the steps", () => {
+    const answer = (/** @type {string} */ word) =>
+      es.faq.questions.find((item) => item.question.includes(word))?.answer ??
+      "";
+    expect(answer("visita para medir")).toContain("sin costo");
+    expect(answer("anticipo")).toContain("antes de empezar");
+    // Customers do not visit the workshop, so no text may invite them.
+    expect(answer("visitar el taller")).toMatch(/^No /);
+    expect(JSON.stringify(es)).not.toMatch(/vis[ií]tanos|ven al taller/i);
   });
 
   it("builds the WhatsApp and phone links from the same number", () => {
