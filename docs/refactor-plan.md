@@ -65,45 +65,46 @@ Structure: `public/`, `src/{assets, pages, views, layouts, components, islands, 
 
 ## Ticket index
 
-Status as of 2026-11-26. Keep this table up to date in each PR.
+Status as of 2026-12-22. Keep this table up to date in each PR.
 
-| Ticket | Title                                                    | Milestone             | Status |
-| ------ | -------------------------------------------------------- | --------------------- | ------ |
-| CLB-1  | Ticket infrastructure, refactor plan and PR template     | M1 · Foundation       | Done   |
-| CLB-2  | Scaffold Astro and port the site 1:1                     | M1 · Foundation       | Done   |
-| CLB-3  | Quality tooling: ESLint, Prettier, Husky, commitlint     | M1 · Foundation       | Done   |
-| CLB-4  | Testing setup: Vitest, Playwright and axe                | M1 · Foundation       | Done   |
-| CLB-5  | CI, security workflow, Dependabot and CONTRIBUTING       | M1 · Foundation       | Done   |
-| CLB-6  | Agent docs: CLAUDE.md, agent notes, slash commands, ADRs | M1 · Foundation       | Done   |
-| CLB-7  | Deploy on Cloudflare Workers Builds                      | M1 · Foundation       | Done   |
-| CLB-8  | Design system: tokens and base components                | M2 · Design & Content | Done   |
-| CLB-9  | Central site config                                      | M2 · Design & Content | Done   |
-| CLB-10 | Rewrite site copy                                        | M2 · Design & Content | Done   |
-| CLB-11 | AI images guide                                          | M2 · Design & Content | Done   |
-| CLB-12 | Generate and integrate AI images                         | M2 · Design & Content | Done   |
-| CLB-13 | Icons, favicon and web manifest                          | M2 · Design & Content | Done   |
-| CLB-27 | New logo                                                 | M2 · Design & Content | Done   |
-| CLB-28 | New typography: Fraunces and Inter                       | M2 · Design & Content | Done   |
-| CLB-29 | Social media kit                                         | M2 · Design & Content | Done   |
-| CLB-14 | Services catalog with descriptions                       | M3 · Features         | Done   |
-| CLB-15 | Contact form island                                      | M3 · Features         | Done   |
-| CLB-16 | WhatsApp button and contact links                        | M3 · Features         | Done   |
-| CLB-17 | Accessible FAQ                                           | M3 · Features         | Done   |
-| CLB-18 | SEO: meta, structured data, sitemap and robots           | M3 · Features         | Done   |
-| CLB-19 | Service pages (optional)                                 | M3 · Features         | Done   |
-| CLB-20 | Real work gallery and testimonials (optional)            | M3 · Features         | Todo   |
-| CLB-21 | Privacy notice                                           | M3 · Features         | Done   |
-| CLB-22 | Security headers                                         | M3 · Features         | Done   |
-| CLB-23 | Accessibility and responsive QA                          | M4 · QA & Launch      | Done   |
-| CLB-24 | Lighthouse CI with budgets                               | M4 · QA & Launch      | Done   |
-| CLB-25 | Launch on the custom domain                              | M4 · QA & Launch      | Done   |
-| CLB-26 | CHANGELOG 2.0.0                                          | M4 · QA & Launch      | Todo   |
-| CLB-30 | Owner checks in production (pinned)                      | M4 · QA & Launch      | Todo   |
-| CLB-31 | Dependabot ignore rules for plan majors                  | M1 · Foundation       | Done   |
-| CLB-32 | Dependabot alerts: remove simple-parallax-js             | M3 · Features         | Done   |
-| CLB-33 | Keep the state of the day in the memory note             | M1 · Foundation       | Done   |
-| CLB-34 | Run npm ci in the main checkout after a pull             | M1 · Foundation       | Done   |
-| CLB-35 | Keep a pending lesson in the state note in /handoff      | M1 · Foundation       | Done   |
+| Ticket | Title                                                    | Milestone             | Status    |
+| ------ | -------------------------------------------------------- | --------------------- | --------- |
+| CLB-1  | Ticket infrastructure, refactor plan and PR template     | M1 · Foundation       | Done      |
+| CLB-2  | Scaffold Astro and port the site 1:1                     | M1 · Foundation       | Done      |
+| CLB-3  | Quality tooling: ESLint, Prettier, Husky, commitlint     | M1 · Foundation       | Done      |
+| CLB-4  | Testing setup: Vitest, Playwright and axe                | M1 · Foundation       | Done      |
+| CLB-5  | CI, security workflow, Dependabot and CONTRIBUTING       | M1 · Foundation       | Done      |
+| CLB-6  | Agent docs: CLAUDE.md, agent notes, slash commands, ADRs | M1 · Foundation       | Done      |
+| CLB-7  | Deploy on Cloudflare Workers Builds                      | M1 · Foundation       | Done      |
+| CLB-8  | Design system: tokens and base components                | M2 · Design & Content | Done      |
+| CLB-9  | Central site config                                      | M2 · Design & Content | Done      |
+| CLB-10 | Rewrite site copy                                        | M2 · Design & Content | Done      |
+| CLB-11 | AI images guide                                          | M2 · Design & Content | Done      |
+| CLB-12 | Generate and integrate AI images                         | M2 · Design & Content | Done      |
+| CLB-13 | Icons, favicon and web manifest                          | M2 · Design & Content | Done      |
+| CLB-27 | New logo                                                 | M2 · Design & Content | Done      |
+| CLB-28 | New typography: Fraunces and Inter                       | M2 · Design & Content | Done      |
+| CLB-29 | Social media kit                                         | M2 · Design & Content | Done      |
+| CLB-14 | Services catalog with descriptions                       | M3 · Features         | Done      |
+| CLB-15 | Contact form island                                      | M3 · Features         | Done      |
+| CLB-16 | WhatsApp button and contact links                        | M3 · Features         | Done      |
+| CLB-17 | Accessible FAQ                                           | M3 · Features         | Done      |
+| CLB-18 | SEO: meta, structured data, sitemap and robots           | M3 · Features         | Done      |
+| CLB-19 | Service pages (optional)                                 | M3 · Features         | Done      |
+| CLB-20 | Real work gallery and testimonials (optional)            | M3 · Features         | Todo      |
+| CLB-21 | Privacy notice                                           | M3 · Features         | Done      |
+| CLB-22 | Security headers                                         | M3 · Features         | Done      |
+| CLB-23 | Accessibility and responsive QA                          | M4 · QA & Launch      | Done      |
+| CLB-24 | Lighthouse CI with budgets                               | M4 · QA & Launch      | Done      |
+| CLB-25 | Launch on the custom domain                              | M4 · QA & Launch      | Done      |
+| CLB-26 | CHANGELOG 2.0.0                                          | M4 · QA & Launch      | Todo      |
+| CLB-30 | Owner checks in production (pinned)                      | M4 · QA & Launch      | Todo      |
+| CLB-31 | Dependabot ignore rules for plan majors                  | M1 · Foundation       | Done      |
+| CLB-32 | Dependabot alerts: remove simple-parallax-js             | M3 · Features         | Done      |
+| CLB-33 | Keep the state of the day in the memory note             | M1 · Foundation       | Done      |
+| CLB-34 | Run npm ci in the main checkout after a pull             | M1 · Foundation       | Done      |
+| CLB-35 | Keep a pending lesson in the state note in /handoff      | M1 · Foundation       | Done      |
+| CLB-36 | Business facts: closing time, cities, no workshop visits | M5 · Audit 2026-12    | In Review |
 
 ## Order and dependencies
 
@@ -114,6 +115,7 @@ Status as of 2026-11-26. Keep this table up to date in each PR.
   - CLB-11 comes before CLB-12.
   - CLB-14 comes before CLB-18 and CLB-19.
 - M4 closes the project: QA, Lighthouse budgets, launch, changelog.
+- M5 holds the tickets that came out of the audit of December 2026 (from CLB-36 on); CLB-20 stopped being optional with it. Each one adds its row to the index in its own PR, since a ticket can describe something that is not fixed yet.
 
 ## Content notes
 

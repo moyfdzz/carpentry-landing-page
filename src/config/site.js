@@ -10,6 +10,8 @@
  * @property {string} label Name of the network, for link texts and `aria-label`s.
  * @property {string} url Address of the profile.
  * @property {"facebook" | "instagram"} icon Its logo in `simple-icons` (the Footer draws it).
+ * @property {boolean} [hidden] True while the profile should not be shown (for example, it has
+ *   no posts yet): the footer and the structured data leave it out.
  */
 
 /**
@@ -86,19 +88,28 @@ export const site = {
   country: "México",
   countryCode: "MX",
   area: "Monterrey y municipios aledaños",
-  cities: ["Monterrey", "Cumbres", "Santa Catarina", "García"],
+  cities: [
+    "Monterrey",
+    "San Pedro",
+    "Guadalupe",
+    "San Nicolás",
+    "Cumbres",
+    "Santa Catarina",
+    "García",
+  ],
   farAwayNote: "Si tu proyecto queda más lejos, lo platicamos por mensaje.",
 
-  // Attention hours: to see the furniture and talk about a project, to quote it, and for
-  // installations. It is not the workshop's working schedule.
+  // Attention hours: to talk about a project by message or call, to quote it, and to arrange
+  // a visit or an installation. Customers do not visit the workshop (owner, 2026-12-22), and
+  // it is not the workshop's working schedule.
   hours: {
     days: ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado"],
     opens: "10:00",
-    closes: "15:00",
+    closes: "16:00",
   },
   closedDays: ["domingo"],
   hoursNote:
-    "Horario de atención para ver los muebles y platicar tu proyecto, cotizar o coordinar la instalación.",
+    "Horario de atención para platicar tu proyecto por mensaje o llamada, cotizar y coordinar la visita o la instalación.",
 
   paymentMethods: ["efectivo", "transferencia"],
 
@@ -114,6 +125,8 @@ export const site = {
       label: "Instagram",
       url: "https://www.instagram.com/carpinterialdb/",
       icon: "instagram",
+      // The profile has no posts yet (owner, 2026-12-22): remove this line when it does.
+      hidden: true,
     },
   ],
   featuredPosts: [
