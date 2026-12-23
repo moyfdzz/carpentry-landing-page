@@ -5,6 +5,7 @@ import { services } from "@data/services.js";
 import ContactForm from "../islands/ContactForm.jsx";
 import CircleCheck from "lucide-static/icons/circle-check.svg";
 import { Image } from "astro:assets";
+import ImageNote from "@components/ImageNote.astro";
 import contactImage from "@assets/images/ai/contacto.webp";
 
 // The form is a React island; the public Web3Forms key is read when the site is built.
@@ -34,14 +35,17 @@ const copy = es.contact;
       >
         <CircleCheck slot="successIcon" class="icon" />
       </ContactForm>
-      <Image
-        src={contactImage}
-        alt={copy.imageAlt}
-        widths={[652, 960]}
-        sizes="652px"
-        format="webp"
-        class="contact__img"
-      />
+      <div class="contact__figure">
+        <Image
+          src={contactImage}
+          alt={copy.imageAlt}
+          widths={[652, 960]}
+          sizes="652px"
+          format="webp"
+          class="contact__img"
+        />
+        <ImageNote />
+      </div>
     </div>
   </div>
 </section>

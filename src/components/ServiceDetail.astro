@@ -5,6 +5,7 @@
 import { es, whatsappUrl } from "@copy/es.js";
 import { Image } from "astro:assets";
 import Button from "@components/Button.astro";
+import ImageNote from "@components/ImageNote.astro";
 import { serviceImage } from "@data/serviceImages.js";
 import { servicePath, services } from "@data/services.js";
 import type { Service } from "@data/services.js";
@@ -47,16 +48,19 @@ const others = services.filter((other) => other.id !== service.id);
         </div>
       </div>
       <!-- The largest thing on the first screen, so it is not lazy. -->
-      <Image
-        src={image}
-        alt={service.alt}
-        widths={[480, 960]}
-        sizes="(min-width: 1024px) 40vw, 85vw"
-        format="webp"
-        loading="eager"
-        fetchpriority="high"
-        class="service__img"
-      />
+      <div>
+        <Image
+          src={image}
+          alt={service.alt}
+          widths={[480, 960]}
+          sizes="(min-width: 1024px) 40vw, 85vw"
+          format="webp"
+          loading="eager"
+          fetchpriority="high"
+          class="service__img"
+        />
+        <ImageNote />
+      </div>
     </div>
 
     <p class="service__description">{service.description}</p>

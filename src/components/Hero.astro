@@ -3,6 +3,7 @@ import { site } from "@config/site.js";
 import { es } from "@copy/es.js";
 import { experienceYears } from "@utils/experience.js";
 import Button from "@components/Button.astro";
+import ImageNote from "@components/ImageNote.astro";
 import { Image, getImage } from "astro:assets";
 import heroDesktop from "@assets/images/ai/hero.webp";
 import heroMobile from "@assets/images/ai/hero-mobile.webp";
@@ -56,6 +57,7 @@ const desktop = await getImage({
           class="hero__img"
         />
       </picture>
+      <ImageNote />
     </div>
   </div>
 </section>
