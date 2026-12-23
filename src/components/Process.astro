@@ -1,0 +1,26 @@
+---
+// How a job goes, step by step (CLB-38). An ordered list: the order is the content. The number
+// of each step is real text, not hidden from screen readers: Safari drops the list semantics of
+// a list without markers (global.css), so VoiceOver would not say any number otherwise.
+import { es } from "@copy/es.js";
+
+const copy = es.process;
+---
+
+<!-- Process Section -->
+<section class="process" id="process">
+  <div class="process__container">
+    <h2 class="process__title">{copy.title}</h2>
+    <ol class="process__steps">
+      {copy.steps.map((step, index) => (
+        <li class="process__step">
+          <span class="process__number">{index + 1}</span>
+          <div class="process__text">
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

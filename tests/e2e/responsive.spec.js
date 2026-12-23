@@ -59,13 +59,14 @@ test.describe("nine screen widths", () => {
     });
   }
 
-  test("a section reached by its link starts below the header", async ({
-    page,
-  }) => {
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    for (const width of WIDTHS) {
-      await page.setViewportSize({ width, height: 800 });
-      for (const id of ["about", "services", "FAQ"]) {
+  // One test per section: nine widths each already take a good part of the time a test has.
+  for (const id of ["about", "services", "process", "FAQ"]) {
+    test(`#${id} reached by its link starts below the header`, async ({
+      page,
+    }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      for (const width of WIDTHS) {
+        await page.setViewportSize({ width, height: 800 });
         await page.goto("/contacto");
         await page.goto(`/#${id}`);
         await page.waitForLoadState("networkidle");
@@ -84,6 +85,6 @@ test.describe("nine screen widths", () => {
           )
           .toBeGreaterThanOrEqual(0);
       }
-    }
-  });
+    });
+  }
 });

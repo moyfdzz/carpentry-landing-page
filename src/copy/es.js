@@ -362,6 +362,35 @@ export const es = {
     },
   },
 
+  // How a job goes, from the first message to the installation (owner, 2026-12-22). Every
+  // sentence is a promise to the customer: the owner approves any change. No price, lead time,
+  // deposit amount or warranty term is written here.
+  process: {
+    title: "Cómo trabajamos",
+    steps: [
+      {
+        title: "Platicamos tu proyecto",
+        text: "Escríbenos por WhatsApp o llámanos. Cuéntanos qué necesitas y, si puedes, mándanos fotos y medidas.",
+      },
+      {
+        title: "Vamos a medir, sin costo",
+        text: "Si hace falta, visitamos tu domicilio para medir y ver el espacio. La visita es gratis.",
+      },
+      {
+        title: "Te cotizamos por escrito",
+        text: "Te mandamos por mensaje el precio y el tiempo estimado. El anticipo lo acordamos contigo antes de empezar.",
+      },
+      {
+        title: "Fabricamos tu mueble",
+        text: "Lo hacemos por encargo en nuestro taller, a tu medida.",
+      },
+      {
+        title: "Lo llevamos y lo instalamos",
+        text: "Entregamos en tu domicilio y lo dejamos colocado en su lugar.",
+      },
+    ],
+  },
+
   faq: {
     title: "Preguntas frecuentes",
     cta: "Solicita más información",
@@ -370,6 +399,16 @@ export const es = {
         question: "¿Cuánto cuesta un mueble a medida?",
         answer:
           "Depende del tamaño, los materiales y el diseño. Contáctanos y te damos una cotización gratuita y sin compromiso.",
+      },
+      {
+        question: "¿Qué necesito mandar para cotizar?",
+        answer:
+          "Una foto del espacio o del mueble, las medidas aproximadas y tu colonia. Con eso te damos una primera idea.",
+      },
+      {
+        question: "¿La visita para medir tiene costo?",
+        answer:
+          "No. Si tu proyecto lo necesita, vamos a tu domicilio a medir y ver el espacio sin costo.",
       },
       {
         question: "¿Cuánto tarda la fabricación de un mueble?",
@@ -383,6 +422,11 @@ export const es = {
       {
         question: "¿Cuál es su horario?",
         answer: `${hoursSentence()} ${site.hoursNote}`,
+      },
+      {
+        question: "¿Puedo visitar el taller?",
+        answer:
+          "No recibimos visitas en el taller. Platicamos tu proyecto por mensaje o llamada y, si hace falta, vamos a tu domicilio.",
       },
       {
         question: "¿Venden muebles ya hechos?",
@@ -409,9 +453,14 @@ export const es = {
         answer: `Aceptamos ${listJoin(site.paymentMethods)}.`,
       },
       {
-        question: "¿Cómo manejan el anticipo y la garantía?",
+        question: "¿Piden anticipo?",
         answer:
-          "Dependen de cada trabajo. Los acordamos contigo al cotizar, por mensaje o en persona.",
+          "Depende de cada trabajo. Lo acordamos contigo al cotizar, antes de empezar.",
+      },
+      {
+        question: "¿Tienen garantía?",
+        answer:
+          "Somos un taller familiar y respondemos por nuestro trabajo. Si algo no quedó bien, escríbenos y lo revisamos.",
       },
     ],
   },

@@ -65,7 +65,7 @@ Structure: `public/`, `src/{assets, pages, views, layouts, components, islands, 
 
 ## Ticket index
 
-Status as of 2026-12-22. Keep this table up to date in each PR.
+Status as of 2026-12-23. Keep this table up to date in each PR.
 
 | Ticket | Title                                                    | Milestone             | Status    |
 | ------ | -------------------------------------------------------- | --------------------- | --------- |
@@ -105,7 +105,8 @@ Status as of 2026-12-22. Keep this table up to date in each PR.
 | CLB-34 | Run npm ci in the main checkout after a pull             | M1 · Foundation       | Done      |
 | CLB-35 | Keep a pending lesson in the state note in /handoff      | M1 · Foundation       | Done      |
 | CLB-36 | Business facts: closing time, cities, no workshop visits | M5 · Audit 2026-12    | Done      |
-| CLB-37 | Notice that the images are illustrative                  | M5 · Audit 2026-12    | In Review |
+| CLB-37 | Notice that the images are illustrative                  | M5 · Audit 2026-12    | Done      |
+| CLB-38 | How we work section and FAQ answers                      | M5 · Audit 2026-12    | In Review |
 
 ## Order and dependencies
 
@@ -116,7 +117,7 @@ Status as of 2026-12-22. Keep this table up to date in each PR.
   - CLB-11 comes before CLB-12.
   - CLB-14 comes before CLB-18 and CLB-19.
 - M4 closes the project: QA, Lighthouse budgets, launch, changelog.
-- M5 holds the tickets that came out of the audit of December 2026 (from CLB-36 on); CLB-20 stopped being optional with it. Each one adds its row to the index in its own PR, since a ticket can describe something that is not fixed yet.
+- M5 holds the tickets that came out of the audit of December 2026 (from CLB-36 on); CLB-20 stopped being optional with it. Each one adds its row to the index in its own PR and never earlier, since the title of an open ticket can hint at something that is not fixed yet.
 
 ## Content notes
 
