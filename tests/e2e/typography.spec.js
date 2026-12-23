@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { notFoundPath } from "./not-found-path.js";
 import { sampleServicePath } from "./service-paths.js";
 
 const pages = [
@@ -6,6 +7,7 @@ const pages = [
   { name: "contact", path: "/contacto" },
   { name: "privacy", path: "/aviso-de-privacidad" },
   { name: "service", path: sampleServicePath },
+  { name: "not found", path: notFoundPath },
 ];
 
 for (const { name, path } of pages) {

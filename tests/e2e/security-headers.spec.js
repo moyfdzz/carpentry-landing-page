@@ -1,7 +1,14 @@
 import { expect, test } from "@playwright/test";
+import { notFoundPath } from "./not-found-path.js";
 import { sampleServicePath } from "./service-paths.js";
 
-const PAGES = ["/", "/contacto", "/aviso-de-privacidad", sampleServicePath];
+const PAGES = [
+  "/",
+  "/contacto",
+  "/aviso-de-privacidad",
+  sampleServicePath,
+  notFoundPath,
+];
 const WEB3FORMS = "https://api.web3forms.com/submit";
 
 // Collects every CSP violation of the page, from both the <meta> policy and the header.

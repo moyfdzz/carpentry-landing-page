@@ -124,6 +124,11 @@ export const es = {
       title: `Aviso de privacidad | ${site.name}`,
       description: `Cómo ${site.name} usa los datos personales que le compartes, con quién los comparte y cómo ejercer tus derechos ARCO.`,
     },
+    // The 404 page is never indexed; its title is for the browser tab.
+    notFound: {
+      title: `Página no encontrada | ${site.name}`,
+      description: `La dirección que abriste no existe en el sitio de ${site.name}. Vuelve al inicio, mira los servicios o escríbenos.`,
+    },
     // The service pages: the title is the search it answers, without the name of the workshop,
     // which would not fit.
     service: {
@@ -470,6 +475,15 @@ export const es = {
     text: "Platícanos tu idea y te enviamos una cotización sin costo.",
     primaryCta: "Cotizar mi proyecto",
     whatsappCta: "Escríbenos por WhatsApp",
+  },
+
+  // The page of an address that does not exist (404).
+  notFound: {
+    title: "No encontramos esta página",
+    text: "Puede que la dirección esté mal escrita o que la página ya no exista.",
+    home: "Ir al inicio",
+    services: "Ver servicios",
+    contact: "Contacto",
   },
 
   footer: {

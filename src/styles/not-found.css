@@ -1,0 +1,27 @@
+@import url("index.css");
+
+/* -------------------- 404 page -------------------- */
+/* A short message in the middle of the page, with the ways out below it. */
+.not-found__container {
+  max-width: 70rem;
+  margin-bottom: var(--space-9);
+  text-align: center;
+}
+
+.not-found__title {
+  font-size: var(--text-2xl);
+  margin-bottom: var(--space-4);
+}
+
+.not-found__text {
+  font-size: var(--text-base);
+  line-height: 1.6;
+  margin-bottom: var(--space-6);
+}
+
+.not-found__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-4);
+}
