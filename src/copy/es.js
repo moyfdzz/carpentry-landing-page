@@ -167,6 +167,12 @@ export const es = {
     message: "Hola, vi su página y me gustaría cotizar un proyecto.",
   },
 
+  images: {
+    // Shown next to the images while they are not photos of the workshop's own work.
+    // As captions, without a final period: one for a single image, one for a group.
+    aiNote: "Imagen ilustrativa",
+    aiNotePlural: "Imágenes ilustrativas",
+  },
   hero: {
     eyebrow: `Carpintería en ${site.city}`,
     title: `Muebles de madera a medida, hechos a mano en ${site.city}`,

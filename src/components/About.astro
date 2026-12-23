@@ -1,5 +1,6 @@
 ---
 import { site } from "@config/site.js";
+import ImageNote from "@components/ImageNote.astro";
 import { es } from "@copy/es.js";
 import { experienceYears } from "@utils/experience.js";
 import { services } from "@data/services.js";
@@ -30,6 +31,7 @@ const reasons = [
         format="webp"
         class="about__img"
       />
+      <ImageNote wideOnly />
     </div>
 
     <div class="about__content">

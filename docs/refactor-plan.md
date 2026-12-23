@@ -104,7 +104,8 @@ Status as of 2026-12-22. Keep this table up to date in each PR.
 | CLB-33 | Keep the state of the day in the memory note             | M1 · Foundation       | Done      |
 | CLB-34 | Run npm ci in the main checkout after a pull             | M1 · Foundation       | Done      |
 | CLB-35 | Keep a pending lesson in the state note in /handoff      | M1 · Foundation       | Done      |
-| CLB-36 | Business facts: closing time, cities, no workshop visits | M5 · Audit 2026-12    | In Review |
+| CLB-36 | Business facts: closing time, cities, no workshop visits | M5 · Audit 2026-12    | Done      |
+| CLB-37 | Notice that the images are illustrative                  | M5 · Audit 2026-12    | In Review |
 
 ## Order and dependencies
 

@@ -4,6 +4,7 @@
 import { es } from "@copy/es.js";
 import { services } from "@data/services.js";
 import Button from "@components/Button.astro";
+import ImageNote from "@components/ImageNote.astro";
 import ServiceCard from "@components/ServiceCard.astro";
 import ArrowLeft from "lucide-static/icons/arrow-left.svg";
 import ArrowRight from "lucide-static/icons/arrow-right.svg";
@@ -47,6 +48,7 @@ const copy = es.services;
         ))}
       </ul>
     </div>
+    <ImageNote plural />
   </div>
 </section>
 

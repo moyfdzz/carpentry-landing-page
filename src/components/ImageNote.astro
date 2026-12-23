@@ -1,0 +1,41 @@
+---
+// Says that the images near it are illustrative: they are AI-made, not photos of the workshop's
+// own work (owner decision, 2026-12-22; the note does not mention AI, also the owner's choice). This is the only place that decides whether the note shows:
+// when a real photo replaces an image, remove the note next to it, and delete this component
+// once no page uses it.
+import { es } from "@copy/es.js";
+
+interface Props {
+  /** For an image that only shows from 1024 px up: the note hides with it. */
+  wideOnly?: boolean;
+  /** For a group of images (the service cards) instead of a single one. */
+  plural?: boolean;
+  class?: string;
+}
+
+const { wideOnly = false, plural = false, class: className = "" } = Astro.props;
+---
+
+<p class:list={["image-note", { "image-note--wide": wideOnly }, className]}>
+  {plural ? es.images.aiNotePlural : es.images.aiNote}
+</p>
+
+<style>
+  .image-note {
+    margin-top: var(--space-3);
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  .image-note--wide {
+    display: none;
+  }
+
+  @media screen and (min-width: 1024px) {
+    .image-note--wide {
+      display: block;
+    }
+  }
+</style>
