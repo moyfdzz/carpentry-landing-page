@@ -88,6 +88,22 @@ test("a valid form is sent as JSON and confirmed in a dialog", async ({
   await expect(page).toHaveURL(/\/contacto/);
 });
 
+test("the focus goes back to the field after a send with the Enter key", async ({
+  page,
+}) => {
+  await open(page);
+  await page.getByLabel("Nombre").fill("Prueba automática");
+  const email = page.getByLabel("Correo electrónico");
+  await email.fill("prueba@example.com");
+  // The field is locked while the form sends, so it loses the focus.
+  await email.press("Enter");
+  const dialog = page.getByRole("dialog", { name: "¡Mensaje enviado!" });
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(email).toBeFocused();
+});
+
 test("a failed send offers WhatsApp", async ({ page }) => {
   await page.unroute(WEB3FORMS);
   await page.route(WEB3FORMS, (route) =>
@@ -96,10 +112,131 @@ test("a failed send offers WhatsApp", async ({ page }) => {
   await open(page);
   await page.getByLabel("Nombre").fill("Prueba automática");
   await page.getByLabel("Correo electrónico").fill("prueba@example.com");
+  await page.getByLabel(/qué tienes en mente/i).fill("Una mesa de 2 m.");
   await page.getByRole("button", { name: "Enviar" }).click();
+  const message = page.getByRole("status").locator("p");
+  await expect(message).toContainText("No pudimos enviar tu mensaje.");
+  // The message is under the button: it takes the focus and comes into view.
+  await expect(message).toBeFocused();
+  await expect(message).toBeInViewport({ ratio: 1 });
+  // Nothing was lost, and the fields can be used again.
+  await expect(page.getByLabel("Nombre")).toHaveValue("Prueba automática");
+  await expect(page.getByLabel("Nombre")).toBeEnabled();
+  await expect(page.getByRole("button", { name: "Enviar" })).toBeEnabled();
+
+  // WhatsApp opens with what the visitor already wrote.
+  const href = await message
+    .getByRole("link", { name: /WhatsApp/ })
+    .getAttribute("href");
+  const url = new URL(href ?? "");
+  expect(url.origin + url.pathname).toBe(`https://wa.me/${site.whatsapp}`);
+  const text = url.searchParams.get("text") ?? "";
+  expect(text).toContain("Nombre: Prueba automática");
+  expect(text).toContain("Correo: prueba@example.com");
+  expect(text).toContain("Mensaje: Una mesa de 2 m.");
+});
+
+test("the fields and the button are locked while the form sends", async ({
+  page,
+}) => {
+  /** @type {() => void} */
+  let answer = () => {};
+  const held = new Promise((resolve) => (answer = () => resolve(undefined)));
+  await page.unroute(WEB3FORMS);
+  await page.route(WEB3FORMS, async (route) => {
+    await held;
+    await route.fulfill({ json: { success: true } });
+  });
+  await open(page);
+  await page.getByLabel("Nombre").fill("Prueba automática");
+  await page.getByLabel("Correo electrónico").fill("prueba@example.com");
+  await page.getByRole("button", { name: "Enviar" }).click();
+
+  await expect(page.getByRole("button", { name: "Enviando…" })).toBeDisabled();
+  for (const id of [
+    "name",
+    "contact-method",
+    "email",
+    "phone",
+    "service",
+    "message",
+  ]) {
+    await expect(page.locator(`#${id}`)).toBeDisabled();
+  }
+
+  answer();
   await expect(
-    page.getByRole("status").getByRole("link", { name: /WhatsApp/ }),
-  ).toHaveAttribute("href", /^https:\/\/wa\.me\//);
+    page.getByRole("dialog", { name: "¡Mensaje enviado!" }),
+  ).toBeVisible();
+});
+
+test("a send with no answer gives up and says the message may have arrived", async ({
+  page,
+}) => {
+  // The clock of the page is ours, so the test does not wait the 15 seconds.
+  await page.clock.install();
+  await page.unroute(WEB3FORMS);
+  // Web3Forms never answers.
+  await page.route(WEB3FORMS, () => {});
+  await open(page);
+  await page.getByLabel("Nombre").fill("Prueba automática");
+  await page.getByLabel("Correo electrónico").fill("prueba@example.com");
+  await page.getByRole("button", { name: "Enviar" }).click();
+  await expect(page.getByRole("button", { name: "Enviando…" })).toBeDisabled();
+
+  await page.clock.fastForward(14_000);
+  await expect(page.getByRole("button", { name: "Enviando…" })).toBeDisabled();
+  await page.clock.fastForward(1_000);
+
+  const message = page.getByRole("status").locator("p");
+  await expect(message).toContainText("no sabemos si tu mensaje llegó");
+  await expect(message).not.toContainText("Inténtalo de nuevo");
+  await expect(message).toBeFocused();
+  await expect(message).toBeInViewport({ ratio: 1 });
+  await expect(message.getByRole("link", { name: /WhatsApp/ })).toHaveAttribute(
+    "href",
+    /^https:\/\/wa\.me\/\d+\?text=/,
+  );
+  await expect(page.getByRole("button", { name: "Enviar" })).toBeEnabled();
+  await expect(page.getByLabel("Nombre")).toHaveValue("Prueba automática");
+});
+
+test("what the visitor types before the form starts to work is kept", async ({
+  page,
+}) => {
+  // A slow phone or network: the scripts of the page arrive after the visitor starts typing.
+  /** @type {() => void} */
+  let arrive = () => {};
+  const held = new Promise((resolve) => (arrive = () => resolve(undefined)));
+  await page.route("**/_astro/*.js", async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.goto("/contacto", { waitUntil: "commit" });
+  const send = page.getByRole("button", { name: "Enviar" });
+  await expect(send).toBeDisabled();
+  await page.getByLabel("Nombre").fill("Prueba automática");
+  await page.getByLabel("Correo electrónico").fill("prueba@example.com");
+  await page.getByLabel(/qué tienes en mente/i).fill("Una mesa de 2 m.");
+  await page.getByLabel(/cómo prefieres/i).selectOption("phone");
+  await page.getByLabel(/qué servicio/i).selectOption({ index: 2 });
+  const service = await page.getByLabel(/qué servicio/i).inputValue();
+  expect(service).not.toBe("");
+
+  arrive();
+  await expect(send).toBeEnabled();
+  await expect(page.getByLabel("Nombre")).toHaveValue("Prueba automática");
+  await expect(page.getByLabel("Correo electrónico")).toHaveValue(
+    "prueba@example.com",
+  );
+  await expect(page.getByLabel(/qué tienes en mente/i)).toHaveValue(
+    "Una mesa de 2 m.",
+  );
+  await expect(page.getByLabel(/cómo prefieres/i)).toHaveValue("phone");
+  await expect(page.getByLabel(/qué servicio/i)).toHaveValue(service);
+  // The form knows them too: the phone is now required, as a call was picked.
+  await send.click();
+  await expect(page.locator("#phone-error")).toBeVisible();
 });
 
 test("the form links the privacy notice right above the send button", async ({

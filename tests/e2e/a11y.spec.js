@@ -120,6 +120,38 @@ test.describe("axe finds no violations", () => {
       await expectNoViolations(page);
     });
   }
+
+  test("on the form while it sends", async ({ page }) => {
+    // Web3Forms never answers, so the form stays locked. No test ever sends a real message.
+    await page.route(WEB3FORMS, () => {});
+    await open(page, "/contacto");
+    await page.getByLabel("Nombre").fill("Prueba automática");
+    await page.getByLabel("Correo electrónico").fill("prueba@example.com");
+    await page.getByRole("button", { name: "Enviar" }).click();
+    await expect(
+      page.getByRole("button", { name: "Enviando…" }),
+    ).toBeDisabled();
+    await expect(page.getByLabel("Nombre")).toBeDisabled();
+    await expectNoViolations(page);
+  });
+
+  test("on the form after a send with no answer", async ({ page }) => {
+    // The clock of the page is ours, so the test does not wait for the form to give up.
+    await page.clock.install();
+    await page.route(WEB3FORMS, () => {});
+    await open(page, "/contacto");
+    await page.getByLabel("Nombre").fill("Prueba automática");
+    await page.getByLabel("Correo electrónico").fill("prueba@example.com");
+    await page.getByRole("button", { name: "Enviar" }).click();
+    await expect(
+      page.getByRole("button", { name: "Enviando…" }),
+    ).toBeDisabled();
+    await page.clock.fastForward(15_000);
+    const message = page.getByRole("status").locator("p");
+    await expect(message).toContainText("no sabemos si tu mensaje llegó");
+    await expect(message).toBeFocused();
+    await expectNoViolations(page);
+  });
 });
 
 test.describe("headings", () => {
