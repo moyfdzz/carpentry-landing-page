@@ -61,4 +61,4 @@ More detail: [`docs/architecture.md`](docs/architecture.md) for how it fits toge
 | `/contacto`            | Contact form                                                  |
 | `/aviso-de-privacidad` | Privacy notice (LFPDPPP), linked above the form's send button |
 
-`/index.html` and `/contact.html` redirect to `/` and `/contacto` with a 301.
+`/index.html` and `/contact.html` redirect to `/` and `/contacto` with a 301. Any other address gets the 404 page (`src/pages/404.astro`) with the status 404: it has links to the home page, the services and the contact page, is marked `noindex` and is not in the sitemap. Lighthouse CI does not measure it (its SEO budget cannot pass on a page that asks not to be indexed).

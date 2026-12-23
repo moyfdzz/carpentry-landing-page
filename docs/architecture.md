@@ -16,7 +16,7 @@ flowchart LR
   ER -->|forwards| O
 ```
 
-- Pages: `/` (home), `/contacto`, `/aviso-de-privacidad` (the privacy notice) and `/servicios/<slug>`, one per service of `src/data/services.js` (`src/pages/servicios/[slug].astro`), linked from the name on each service card. `/index.html` and `/contact.html` redirect with a 301.
+- Pages: `/` (home), `/contacto`, `/aviso-de-privacidad` (the privacy notice) and `/servicios/<slug>`, one per service of `src/data/services.js` (`src/pages/servicios/[slug].astro`), linked from the name on each service card. `/index.html` and `/contact.html` redirect with a 301. An address without a file gets `404.html` (`src/pages/404.astro`) with the status 404: the site deploys static assets only, so this is the `assets.not_found_handling` setting of `wrangler.jsonc`, not code. The page passes `noindex` to `BaseLayout`, which then writes `<meta name="robots" content="noindex">` and no canonical link; the sitemap leaves it out by itself.
 - The domain without `www` and plain `http` answer with 301s to the `https://www.` address, and `contacto@` forwards to the owner's inbox; both are dashboard settings ([deploy.md](deploy.md)).
 - `build.format: "file"` emits `contacto.html`, which Cloudflare serves at `/contacto` without a trailing-slash redirect.
 - `@astrojs/cloudflare` turns the Astro `redirects` into a `_redirects` file and adds immutable cache headers for `/_astro/*`.

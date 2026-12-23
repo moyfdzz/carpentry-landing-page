@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { notFoundPath } from "./not-found-path.js";
 import { sampleServicePath, servicePaths } from "./service-paths.js";
 
 const WEB3FORMS = "https://api.web3forms.com/**";
@@ -18,6 +19,7 @@ const pages = [
   { name: "privacy", path: "/aviso-de-privacidad" },
   // The keyboard and heading checks are about the template; axe also reads every one below.
   { name: "service", path: sampleServicePath },
+  { name: "not found", path: notFoundPath },
 ];
 
 /**

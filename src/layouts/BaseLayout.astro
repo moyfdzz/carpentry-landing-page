@@ -20,9 +20,11 @@ interface Props {
   description: string;
   /** Structured data (JSON-LD) objects of the page. */
   jsonLd?: Record<string, unknown>[];
+  /** Keeps the page out of search engines (the 404 page). */
+  noindex?: boolean;
 }
 
-const { title, description, jsonLd } = Astro.props;
+const { title, description, jsonLd, noindex } = Astro.props;
 ---
 
 <!doctype html>
@@ -48,7 +50,12 @@ const { title, description, jsonLd } = Astro.props;
       crossorigin
     />
 
-    <Seo title={title} description={description} jsonLd={jsonLd} />
+    <Seo
+      title={title}
+      description={description}
+      jsonLd={jsonLd}
+      noindex={noindex}
+    />
     {site.googleSiteVerification && (
       <meta
         name="google-site-verification"

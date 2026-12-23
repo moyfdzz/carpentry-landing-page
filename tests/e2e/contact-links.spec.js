@@ -1,8 +1,15 @@
 import { expect, test } from "@playwright/test";
+import { notFoundPath } from "./not-found-path.js";
 import { sampleServicePath } from "./service-paths.js";
 
 const EMAIL = "contacto@carpinterialagosdelbosque.com";
-const pages = ["/", "/contacto", "/aviso-de-privacidad", sampleServicePath];
+const pages = [
+  "/",
+  "/contacto",
+  "/aviso-de-privacidad",
+  sampleServicePath,
+  notFoundPath,
+];
 
 /**
  * Elements that stick out sideways of an area or of the screen.

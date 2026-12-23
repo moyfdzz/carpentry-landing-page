@@ -1,0 +1,32 @@
+---
+// What a visitor sees at an address that does not exist. Cloudflare serves this page with the
+// status 404 for any address without a file (`not_found_handling` in wrangler.jsonc).
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Button from "@components/Button.astro";
+import { es } from "@copy/es.js";
+import "../styles/not-found.css";
+
+const copy = es.notFound;
+---
+
+<BaseLayout
+  title={es.seo.notFound.title}
+  description={es.seo.notFound.description}
+  noindex
+>
+  <section class="not-found">
+    <div class="not-found__container">
+      <h1 class="not-found__title">{copy.title}</h1>
+      <p class="not-found__text">{copy.text}</p>
+      <div class="not-found__actions">
+        <Button href="/">{copy.home}</Button>
+        <Button href="/#services" variant="secondary">
+          {copy.services}
+        </Button>
+        <Button href="/contacto" variant="secondary">
+          {copy.contact}
+        </Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
