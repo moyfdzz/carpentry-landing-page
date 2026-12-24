@@ -1,5 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
+import { renderToString } from "react-dom/server";
 import { es } from "../copy/es.js";
 import ContactForm from "./ContactForm.jsx";
 
@@ -16,7 +23,16 @@ const whatsappUrl = "https://wa.me/520000000000";
  * @returns {ReturnType<typeof render>} The render result.
  */
 function renderForm(props = {}) {
-  return render(
+  return render(formElement(props));
+}
+
+/**
+ * The form with test props, not rendered yet.
+ * @param {Partial<import("./ContactForm.jsx").ContactFormProps>} [props] Props to change.
+ * @returns {import("react").JSX.Element} The element.
+ */
+function formElement(props = {}) {
+  return (
     <ContactForm
       copy={copy}
       web3formsKey="test-key"
@@ -24,7 +40,7 @@ function renderForm(props = {}) {
       services={services}
       whatsappUrl={whatsappUrl}
       {...props}
-    />,
+    />
   );
 }
 
@@ -199,7 +215,7 @@ describe("ContactForm", () => {
     type(copy.email, "ana@example.com");
     submit();
     const link = await screen.findByRole("link", { name: copy.whatsappCta });
-    expect(link).toHaveAttribute("href", whatsappUrl);
+    expect(link.getAttribute("href")).toContain(`${whatsappUrl}?text=`);
     expect(screen.getByRole("status")).toHaveTextContent(copy.failure);
     expect(screen.getByRole("button", { name: copy.submit })).toBeEnabled();
   });
@@ -245,6 +261,258 @@ describe("ContactForm", () => {
     expect(body).not.toHaveProperty("email");
     expect(body.phone).toBe("+52 8112345678");
     expect(body.contact_method).toBe(copy.methods.phone);
+  });
+
+  it("keeps what the visitor typed before the form started to work", async () => {
+    window.history.replaceState(
+      null,
+      "",
+      "/contacto?servicio=muebles-a-medida",
+    );
+    // The page as the build writes it: the fields are there before React runs.
+    const container = document.createElement("div");
+    document.body.append(container);
+    container.innerHTML = renderToString(formElement());
+    /**
+     * Fills in a field of the page the way a visitor does before React runs.
+     * @param {string} id Id of the field.
+     * @param {string} value What the visitor typed or picked.
+     */
+    const early = (id, value) => {
+      const field = /** @type {HTMLInputElement} */ (
+        container.querySelector(`#${id}`)
+      );
+      field.value = value;
+    };
+    early("name", "Ana López");
+    early("email", "ana@example.com");
+    early("phone", "8112345678");
+    early("message", "Un clóset de pino.");
+    early("contact-method", "whatsapp");
+    early("service", "reparacion-de-muebles");
+    // A browser can bring a field back locked after a reload in the middle of a send.
+    /** @type {HTMLInputElement} */ (
+      container.querySelector("#name")
+    ).disabled = true;
+
+    render(formElement(), { container, hydrate: true });
+    const button = await screen.findByRole("button", { name: copy.submit });
+    await waitFor(() => expect(button).toBeEnabled());
+
+    expect(container.querySelector("#name")).toHaveValue("Ana López");
+    expect(container.querySelector("#name")).toBeEnabled();
+    expect(container.querySelector("#email")).toHaveValue("ana@example.com");
+    expect(container.querySelector("#phone")).toHaveValue("8112345678");
+    expect(container.querySelector("#message")).toHaveValue(
+      "Un clóset de pino.",
+    );
+    expect(container.querySelector("#contact-method")).toHaveValue("whatsapp");
+    // The visitor's own pick wins over the service of the address.
+    expect(container.querySelector("#service")).toHaveValue(
+      "reparacion-de-muebles",
+    );
+
+    // And it is what the form sends, not only what the fields show.
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ success: true }),
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    fireEvent.click(button);
+    await screen.findByText(copy.successTitle);
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toMatchObject({
+      name: "Ana López",
+      email: "ana@example.com",
+      phone: "+52 8112345678",
+      contact_method: copy.methods.whatsapp,
+      service: "Reparación de muebles",
+      message: "Un clóset de pino.",
+    });
+  });
+
+  it("locks the fields and the button while it sends", async () => {
+    /** @type {(value: unknown) => void} */
+    let answer = () => {};
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(() => new Promise((resolve) => (answer = resolve))),
+    );
+    renderForm();
+    type(copy.name, "Ana");
+    type(copy.email, "ana@example.com");
+    submit();
+
+    const fields = [
+      copy.name,
+      copy.method,
+      copy.email,
+      copy.phone,
+      copy.service,
+      copy.message,
+    ].map((label) => screen.getByLabelText(label));
+    for (const field of fields) expect(field).toBeDisabled();
+    expect(screen.getByRole("button", { name: copy.sending })).toBeDisabled();
+
+    answer({ ok: false, json: async () => ({ success: false }) });
+    await screen.findByRole("link", { name: copy.whatsappCta });
+    for (const field of fields) expect(field).toBeEnabled();
+  });
+
+  describe("when the service never answers", () => {
+    beforeEach(() => {
+      vi.useFakeTimers();
+    });
+
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    it("gives up after 15 seconds and says the message may have arrived", async () => {
+      // Like the real fetch: it only ends when its signal is aborted.
+      const fetchMock = vi.fn(
+        (_url, init) =>
+          new Promise((_resolve, reject) => {
+            init.signal.addEventListener("abort", () =>
+              reject(new DOMException("Aborted", "AbortError")),
+            );
+          }),
+      );
+      vi.stubGlobal("fetch", fetchMock);
+      renderForm();
+      type(copy.name, "Ana");
+      type(copy.email, "ana@example.com");
+      submit();
+
+      await act(() => vi.advanceTimersByTimeAsync(14_000));
+      expect(screen.getByRole("button", { name: copy.sending })).toBeDisabled();
+
+      await act(() => vi.advanceTimersByTimeAsync(1_000));
+      expect(screen.getByRole("status")).toHaveTextContent(copy.timeout);
+      expect(screen.getByRole("status")).not.toHaveTextContent(copy.failure);
+      expect(
+        screen.getByRole("link", { name: copy.whatsappCta }),
+      ).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: copy.submit })).toBeEnabled();
+      expect(screen.getByLabelText(copy.name)).toHaveValue("Ana");
+    });
+
+    it("says the same when the answer starts and never ends", async () => {
+      const fetchMock = vi.fn((_url, init) =>
+        Promise.resolve({
+          ok: true,
+          json: () =>
+            new Promise((_resolve, reject) => {
+              init.signal.addEventListener("abort", () =>
+                reject(new DOMException("Aborted", "AbortError")),
+              );
+            }),
+        }),
+      );
+      vi.stubGlobal("fetch", fetchMock);
+      renderForm();
+      type(copy.name, "Ana");
+      type(copy.email, "ana@example.com");
+      submit();
+      await act(() => vi.advanceTimersByTimeAsync(15_000));
+      expect(screen.getByRole("status")).toHaveTextContent(copy.timeout);
+      expect(screen.getByRole("status")).not.toHaveTextContent(copy.failure);
+    });
+  });
+
+  it("brings the message back when the same form fails again", async () => {
+    renderForm({ web3formsKey: "" });
+    type(copy.name, "Ana");
+    type(copy.email, "ana@example.com");
+    submit();
+    const link = await screen.findByRole("link", { name: copy.whatsappCta });
+    const message = /** @type {HTMLElement} */ (link.closest("p"));
+    await waitFor(() => expect(message).toHaveFocus());
+    // The visitor goes back to a field and sends again without changing anything.
+    screen.getByLabelText(copy.name).focus();
+    submit();
+    await waitFor(() => expect(message).toHaveFocus());
+  });
+
+  it.each([
+    ["the send fails", "test-key", copy.failure],
+    ["there is no key", "", copy.unavailable],
+  ])(
+    "moves the focus and the screen to the message when %s",
+    async (_case, web3formsKey, text) => {
+      vi.stubGlobal(
+        "fetch",
+        vi.fn(() => Promise.reject(new Error("offline"))),
+      );
+      const scrollIntoView = vi.fn();
+      Element.prototype.scrollIntoView = scrollIntoView;
+      try {
+        renderForm({ web3formsKey });
+        type(copy.name, "Ana");
+        type(copy.email, "ana@example.com");
+        submit();
+        const link = await screen.findByRole("link", {
+          name: copy.whatsappCta,
+        });
+        const message = /** @type {HTMLElement} */ (link.closest("p"));
+        expect(message).toHaveTextContent(text);
+        await waitFor(() => expect(message).toHaveFocus());
+        expect(scrollIntoView.mock.contexts).toContain(message);
+        // Inside the live region, so a screen reader announces it.
+        expect(screen.getByRole("status")).toContainElement(message);
+      } finally {
+        // jsdom has no scrollIntoView of its own.
+        Reflect.deleteProperty(Element.prototype, "scrollIntoView");
+      }
+    },
+  );
+
+  it("opens WhatsApp with what the visitor already wrote when the send fails", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(() => Promise.reject(new Error("offline"))),
+    );
+    renderForm();
+    type(copy.method, "phone");
+    type(copy.name, " Ana López ");
+    type(copy.email, "ana@example.com");
+    type(new RegExp(`^${copy.phoneRequired}$`), "81 1234 5678");
+    type(copy.service, "muebles-a-medida");
+    type(copy.message, "Un clóset & dos puertas.");
+    submit();
+    const link = await screen.findByRole("link", { name: copy.whatsappCta });
+    const url = new URL(link.getAttribute("href") ?? "");
+    expect(`${url.origin}${url.pathname}`).toBe(whatsappUrl);
+    const draft = copy.whatsappDraft;
+    expect(url.searchParams.get("text")).toBe(
+      [
+        draft.intro,
+        `${draft.name} Ana López`,
+        `${draft.email} ana@example.com`,
+        `${draft.phone} 81 1234 5678`,
+        `${draft.method} ${copy.methods.phone}`,
+        `${draft.service} Muebles a medida`,
+        `${draft.message} Un clóset & dos puertas.`,
+      ].join("\n"),
+    );
+  });
+
+  it("leaves the empty fields out of the WhatsApp text", async () => {
+    renderForm({ web3formsKey: "" });
+    type(copy.name, "Ana");
+    type(copy.email, "ana@example.com");
+    submit();
+    const link = await screen.findByRole("link", { name: copy.whatsappCta });
+    const draft = copy.whatsappDraft;
+    expect(
+      new URL(link.getAttribute("href") ?? "").searchParams.get("text"),
+    ).toBe(
+      [
+        draft.intro,
+        `${draft.name} Ana`,
+        `${draft.email} ana@example.com`,
+        `${draft.method} ${copy.methods.email}`,
+      ].join("\n"),
+    );
   });
 
   it("writes no text of its own: everything visible comes from the copy", async () => {

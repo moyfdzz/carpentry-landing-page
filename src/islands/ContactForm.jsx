@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   CONTACT_METHODS,
   FIELD_ORDER,
@@ -9,6 +9,17 @@ import {
 import SuccessDialog from "./SuccessDialog.jsx";
 
 const ENDPOINT = "https://api.web3forms.com/submit";
+// How long a send may take before the form gives up and says so.
+const SEND_TIMEOUT_MS = 15_000;
+// The `name` of each field in the page, to read what was typed before React ran.
+const FIELD_NAMES = /** @type {const} */ ({
+  name: "name",
+  email: "email",
+  phone: "phone",
+  message: "message",
+  method: "contact_method",
+  service: "service",
+});
 
 /** @typedef {import("../utils/contactValidation.js").ContactField} ContactField */
 /** @typedef {import("../utils/contactValidation.js").ContactError} ContactError */
@@ -26,9 +37,10 @@ const ENDPOINT = "https://api.web3forms.com/submit";
  */
 
 /**
- * The contact form: inline accessible errors, a sending state, a confirmation dialog and a
- * WhatsApp way out when sending fails. It only sends through JavaScript, so the visitor never
- * leaves the site for a Web3Forms page.
+ * The contact form: inline accessible errors, a sending state with the fields locked, a
+ * confirmation dialog and a WhatsApp way out, with what the visitor wrote, when sending fails
+ * or takes too long. It only sends through JavaScript, so the visitor never leaves the site for
+ * a Web3Forms page.
  * @param {ContactFormProps} props What the form needs.
  * @returns {import("react").JSX.Element} The form.
  */
@@ -52,10 +64,16 @@ export default function ContactForm({
     /** @type {Partial<Record<ContactField, ContactError>>} */ ({}),
   );
   const [status, setStatus] = useState(
-    /** @type {"idle" | "sending" | "success" | "error" | "unavailable"} */ (
+    /** @type {"idle" | "sending" | "success" | "error" | "unavailable" | "timeout"} */ (
       "idle"
     ),
   );
+  // Counts the sends that did not work, so each one brings its message back into view.
+  const [failures, setFailures] = useState(0);
+  // What had the focus when the form was sent: a locked field loses it.
+  const senderRef = useRef(/** @type {HTMLElement | null} */ (null));
+  const formRef = useRef(/** @type {HTMLFormElement | null} */ (null));
+  const messageRef = useRef(/** @type {HTMLParagraphElement | null} */ (null));
   // False in the HTML of the build: the button stays off until React runs in the browser.
   const [enhanced, setEnhanced] = useState(false);
 
@@ -63,13 +81,62 @@ export default function ContactForm({
     // Runs once in the browser: the build cannot know the query of the address.
     /* eslint-disable react-hooks/set-state-in-effect */
     setEnhanced(true);
-    const service = serviceFromSearch(
-      window.location.search,
-      services.map((item) => item.slug),
-    );
-    if (service) setValues((current) => ({ ...current, service }));
+    const slugs = services.map((item) => item.slug);
+    // The fields are in the page before React runs, and on a slow phone the visitor may have
+    // typed in them already (or the browser filled them in again after a reload). React leaves
+    // those values alone until its first update, which would wipe them: take them as the state.
+    const typed = /** @type {Record<keyof typeof FIELD_NAMES, string>} */ ({});
+    for (const field of typedKeys(FIELD_NAMES)) {
+      const control = formRef.current?.elements.namedItem(FIELD_NAMES[field]);
+      if (
+        control instanceof HTMLInputElement ||
+        control instanceof HTMLTextAreaElement ||
+        control instanceof HTMLSelectElement
+      ) {
+        typed[field] = control.value;
+        // A browser may bring a field back locked after a reload in the middle of a send
+        // (Firefox does), and React would not unlock what it never locked.
+        control.disabled = false;
+      } else {
+        typed[field] = "";
+      }
+    }
+    const method = CONTACT_METHODS.find((item) => item === typed.method);
+    // The visitor's own pick wins over the service of the address.
+    const service = slugs.includes(typed.service)
+      ? typed.service
+      : serviceFromSearch(window.location.search, slugs);
+    setValues((current) => ({
+      name: typed.name || current.name,
+      email: typed.email || current.email,
+      phone: typed.phone || current.phone,
+      message: typed.message || current.message,
+      method: method ?? current.method,
+      service: service ?? current.service,
+    }));
     /* eslint-enable react-hooks/set-state-in-effect */
   }, [services]);
+
+  const failed =
+    status === "error" || status === "unavailable" || status === "timeout";
+
+  useEffect(() => {
+    // The message is under the button, often off screen on a phone, and the button that had
+    // the focus was off while sending: bring the message into view and put the focus on it.
+    if (!failed) return;
+    const message = messageRef.current;
+    message?.focus({ preventScroll: true });
+    message?.scrollIntoView?.({ block: "center" });
+  }, [failed, failures]);
+
+  /**
+   * Shows the message of a send that did not work.
+   * @param {"error" | "unavailable" | "timeout"} kind Which message.
+   */
+  const fail = (kind) => {
+    setStatus(kind);
+    setFailures((count) => count + 1);
+  };
 
   /**
    * Updates one value and clears the error of that field.
@@ -80,7 +147,9 @@ export default function ContactForm({
     setValues((current) => ({ ...current, [field]: value }));
     // An old failure message would sit next to a form that may now be fine.
     setStatus((current) =>
-      current === "error" || current === "unavailable" ? "idle" : current,
+      current === "error" || current === "unavailable" || current === "timeout"
+        ? "idle"
+        : current,
     );
     setErrors((current) => {
       const next = { ...current };
@@ -115,7 +184,7 @@ export default function ContactForm({
       return;
     }
     if (!web3formsKey) {
-      setStatus("unavailable");
+      fail("unavailable");
       return;
     }
 
@@ -126,10 +195,22 @@ export default function ContactForm({
     const name = values.name.trim();
     const email = values.email.trim();
     const phone = values.phone.trim();
+    senderRef.current =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
     setStatus("sending");
+    // Web3Forms may never answer: without a limit the form would say "sending" for ever.
+    const controller = new AbortController();
+    let timedOut = false;
+    const timer = setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, SEND_TIMEOUT_MS);
     try {
       const response = await fetch(ENDPOINT, {
         method: "POST",
+        signal: controller.signal,
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
@@ -160,10 +241,14 @@ export default function ContactForm({
           message: "",
         }));
       } else {
-        setStatus("error");
+        // The limit can also pass while the answer is still arriving.
+        fail(timedOut ? "timeout" : "error");
       }
     } catch {
-      setStatus("error");
+      // After the limit nobody knows whether the message arrived, and the text says so.
+      fail(timedOut ? "timeout" : "error");
+    } finally {
+      clearTimeout(timer);
     }
   };
 
@@ -196,14 +281,49 @@ export default function ContactForm({
   };
 
   /**
+   * The WhatsApp link with what the visitor wrote as the text of the chat, one line per field
+   * that has something, so a failed send costs no typing.
+   * @returns {string} The address.
+   */
+  const draftUrl = () => {
+    const draft = copy.whatsappDraft;
+    const lines = [
+      [draft.name, values.name],
+      [draft.email, values.email],
+      [draft.phone, values.phone],
+      [draft.method, copy.methods[values.method]],
+      [
+        draft.service,
+        services.find((item) => item.slug === values.service)?.name ?? "",
+      ],
+      [draft.message, values.message],
+    ]
+      .map(([label, value]) => [label, value.trim()])
+      .filter(([, value]) => value)
+      .map((line) => line.join(" "));
+    const text = [draft.intro, ...lines].join("\n");
+    return `${whatsappUrl.split("?")[0]}?text=${encodeURIComponent(text)}`;
+  };
+
+  /**
    * A link to WhatsApp after a message about the form.
    * @param {string} text The message.
+   * @param {boolean} [afterSend] True for the message of a send that did not work: it takes
+   *   the focus, and its link carries what the visitor wrote.
    * @returns {import("react").JSX.Element} The paragraph.
    */
-  const fallback = (text) => (
-    <p className="cf__message">
+  const fallback = (text, afterSend = false) => (
+    <p
+      className="cf__message"
+      ref={afterSend ? messageRef : undefined}
+      tabIndex={afterSend ? -1 : undefined}
+    >
       {text}{" "}
-      <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+      <a
+        href={afterSend ? draftUrl() : whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         {copy.whatsappCta}
       </a>
     </p>
@@ -215,6 +335,7 @@ export default function ContactForm({
   return (
     <form
       id="contact-form"
+      ref={formRef}
       className="cf"
       noValidate
       onSubmit={handleSubmit}
@@ -240,6 +361,7 @@ export default function ContactForm({
           required
           value={values.name}
           onChange={(event) => update("name", event.target.value)}
+          disabled={sending}
           {...aria("name")}
         />
         <label htmlFor="name">{copy.name}</label>
@@ -253,6 +375,7 @@ export default function ContactForm({
           name="contact_method"
           value={values.method}
           onChange={(event) => update("method", event.target.value)}
+          disabled={sending}
         >
           {CONTACT_METHODS.map((method) => (
             <option key={method} value={method}>
@@ -272,6 +395,7 @@ export default function ContactForm({
           required={!phoneRequired}
           value={values.email}
           onChange={(event) => update("email", event.target.value)}
+          disabled={sending}
           {...aria("email")}
         />
         <label htmlFor="email">{copy.email}</label>
@@ -289,6 +413,7 @@ export default function ContactForm({
           required={phoneRequired}
           value={values.phone}
           onChange={(event) => update("phone", event.target.value)}
+          disabled={sending}
           {...aria("phone", "phone-hint")}
         />
         <label htmlFor="phone">
@@ -307,6 +432,7 @@ export default function ContactForm({
           name="service"
           value={values.service}
           onChange={(event) => update("service", event.target.value)}
+          disabled={sending}
         >
           <option value="">{copy.servicePlaceholder}</option>
           {services.map((service) => (
@@ -325,6 +451,7 @@ export default function ContactForm({
           rows={5}
           value={values.message}
           onChange={(event) => update("message", event.target.value)}
+          disabled={sending}
           {...aria("message")}
         />
         <label htmlFor="message">{copy.message}</label>
@@ -355,8 +482,9 @@ export default function ContactForm({
       <noscript>{fallback(copy.noscript)}</noscript>
 
       <div className="cf__status" role="status" aria-live="polite">
-        {status === "error" && fallback(copy.failure)}
-        {status === "unavailable" && fallback(copy.unavailable)}
+        {status === "error" && fallback(copy.failure, true)}
+        {status === "unavailable" && fallback(copy.unavailable, true)}
+        {status === "timeout" && fallback(copy.timeout, true)}
       </div>
 
       <SuccessDialog
@@ -365,8 +493,27 @@ export default function ContactForm({
         message={copy.successMessage}
         closeLabel={copy.close}
         icon={successIcon}
-        onClose={() => setStatus("idle")}
+        onClose={() => {
+          setStatus("idle");
+          // The dialog gives the focus back to what had it when it opened, and that is the
+          // page itself when the field or the button was locked: back to where the visitor was.
+          if (
+            !document.activeElement ||
+            document.activeElement === document.body
+          )
+            senderRef.current?.focus();
+        }}
       />
     </form>
   );
+}
+
+/**
+ * The keys of an object, with their type.
+ * @template {object} T
+ * @param {T} object The object.
+ * @returns {(keyof T)[]} Its keys.
+ */
+function typedKeys(object) {
+  return /** @type {(keyof T)[]} */ (Object.keys(object));
 }

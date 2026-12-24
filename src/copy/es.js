@@ -545,8 +545,23 @@ export const es = {
       close: "Cerrar",
       failure: "No pudimos enviar tu mensaje. Inténtalo de nuevo o",
       unavailable: "El formulario no está disponible por ahora; mientras,",
+      // The send got no answer in time: the message may have arrived, so it does not ask to
+      // send again.
+      timeout:
+        "El envío está tardando demasiado y no sabemos si tu mensaje llegó. Para no enviarlo dos veces,",
       noscript: "Para usar el formulario activa JavaScript, o",
       whatsappCta: "escríbenos por WhatsApp.",
+      // What the WhatsApp chat starts with after a send that failed: one line per field the
+      // visitor filled in, so nothing has to be typed again.
+      whatsappDraft: {
+        intro: "Hola, intenté escribirles desde el formulario del sitio.",
+        name: "Nombre:",
+        email: "Correo:",
+        phone: "Teléfono:",
+        method: "Prefiero que me contacten por:",
+        service: "Servicio:",
+        message: "Mensaje:",
+      },
       subject: "Nuevo mensaje desde el sitio",
     },
     imageAlt: "Comedor soleado con una mesa de nogal y sillas de madera",
