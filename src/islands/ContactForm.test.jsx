@@ -115,9 +115,70 @@ describe("ContactForm", () => {
     ).toHaveAccessibleDescription(
       `${copy.errors.phoneRequired} ${copy.phoneHint}`,
     );
-    expect(screen.getByLabelText(copy.email)).toHaveAttribute(
+    // The email is marked as optional then, and an empty one is no error.
+    expect(screen.getByLabelText(copy.emailOptional)).toHaveAttribute(
       "aria-invalid",
       "false",
+    );
+  });
+
+  it("requires the message, with its own error", () => {
+    renderForm();
+    type(copy.name, "Ana");
+    type(copy.email, "ana@example.com");
+    submit();
+    const message = screen.getByLabelText(copy.message);
+    expect(message).toBeRequired();
+    expect(message).toHaveAttribute("aria-invalid", "true");
+    expect(message).toHaveAccessibleDescription(copy.errors.messageRequired);
+    expect(message).toHaveFocus();
+  });
+
+  it("counts the characters of the message and speaks only near the limit", () => {
+    const { container } = renderForm();
+    const count = /** @type {HTMLElement} */ (
+      container.querySelector("#message-count")
+    );
+    const spoken = /** @type {HTMLElement} */ (
+      container.querySelector(".cf__field [aria-live='polite']")
+    );
+    expect(count).toHaveTextContent("0 de 1000 caracteres");
+    // Not the description of the field, which a screen reader could read again on every key.
+    expect(screen.getByLabelText(copy.message)).not.toHaveAttribute(
+      "aria-describedby",
+    );
+    type(copy.message, "a".repeat(500));
+    expect(count).toHaveTextContent("500 de 1000 caracteres");
+    expect(spoken).toBeEmptyDOMElement();
+    type(copy.message, "a".repeat(950));
+    expect(spoken).toHaveTextContent("Te quedan 50 caracteres.");
+    type(copy.message, "a".repeat(951));
+    expect(spoken).toBeEmptyDOMElement();
+    // A paste that jumps over the steps of 20 and 10 still says what is left.
+    type(copy.message, "a".repeat(995));
+    expect(spoken).toHaveTextContent("Te quedan 5 caracteres.");
+    expect(count).not.toHaveClass("cf__count--over");
+    type(copy.message, "a".repeat(1001));
+    expect(count).toHaveTextContent("1001 de 1000 caracteres");
+    expect(count).toHaveClass("cf__count--over");
+    expect(spoken).toHaveTextContent("Tu mensaje pasa de 1000 caracteres.");
+  });
+
+  it("sends a number of another country with its own country code", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ success: true }),
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    renderForm();
+    type(copy.method, "whatsapp");
+    type(copy.name, "Ana");
+    type(new RegExp(`^${copy.phoneRequired}$`), "+1 (212) 555-0100");
+    type(copy.message, "Un clóset.");
+    submit();
+    await screen.findByText(copy.successTitle);
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body).phone).toBe(
+      "+12125550100",
     );
   });
 
@@ -217,6 +278,7 @@ describe("ContactForm", () => {
     renderForm();
     type(copy.name, "Ana");
     type(copy.email, "ana@example.com");
+    type(copy.message, "Un clóset.");
     submit();
     const link = await screen.findByRole("link", { name: copy.whatsappCta });
     expect(link.getAttribute("href")).toContain(`${whatsappUrl}?text=`);
@@ -230,6 +292,7 @@ describe("ContactForm", () => {
     renderForm({ web3formsKey: "" });
     type(copy.name, "Ana");
     type(copy.email, "ana@example.com");
+    type(copy.message, "Un clóset.");
     submit();
     await waitFor(() =>
       expect(screen.getByRole("status")).toHaveTextContent(copy.unavailable),
@@ -241,6 +304,7 @@ describe("ContactForm", () => {
     renderForm({ web3formsKey: "" });
     type(copy.name, "Ana");
     type(copy.email, "ana@example.com");
+    type(copy.message, "Un clóset.");
     submit();
     await waitFor(() =>
       expect(screen.getByRole("status")).toHaveTextContent(copy.unavailable),
@@ -259,6 +323,7 @@ describe("ContactForm", () => {
     type(copy.method, "phone");
     type(copy.name, "Ana");
     type(new RegExp(`^${copy.phoneRequired}$`), "8112345678");
+    type(copy.message, "Un clóset.");
     submit();
     await screen.findByText(copy.successTitle);
     const body = JSON.parse(fetchMock.mock.calls[0][1].body);
@@ -344,6 +409,7 @@ describe("ContactForm", () => {
     renderForm();
     type(copy.name, "Ana");
     type(copy.email, "ana@example.com");
+    type(copy.message, "Un clóset.");
     submit();
 
     const fields = [
@@ -385,6 +451,7 @@ describe("ContactForm", () => {
       renderForm();
       type(copy.name, "Ana");
       type(copy.email, "ana@example.com");
+      type(copy.message, "Un clóset.");
       submit();
 
       await act(() => vi.advanceTimersByTimeAsync(14_000));
@@ -416,6 +483,7 @@ describe("ContactForm", () => {
       renderForm();
       type(copy.name, "Ana");
       type(copy.email, "ana@example.com");
+      type(copy.message, "Un clóset.");
       submit();
       await act(() => vi.advanceTimersByTimeAsync(15_000));
       expect(screen.getByRole("status")).toHaveTextContent(copy.timeout);
@@ -427,6 +495,7 @@ describe("ContactForm", () => {
     renderForm({ web3formsKey: "" });
     type(copy.name, "Ana");
     type(copy.email, "ana@example.com");
+    type(copy.message, "Un clóset.");
     submit();
     const link = await screen.findByRole("link", { name: copy.whatsappCta });
     const message = /** @type {HTMLElement} */ (link.closest("p"));
@@ -453,6 +522,7 @@ describe("ContactForm", () => {
         renderForm({ web3formsKey });
         type(copy.name, "Ana");
         type(copy.email, "ana@example.com");
+        type(copy.message, "Un clóset.");
         submit();
         const link = await screen.findByRole("link", {
           name: copy.whatsappCta,
@@ -478,7 +548,7 @@ describe("ContactForm", () => {
     renderForm();
     type(copy.method, "phone");
     type(copy.name, " Ana López ");
-    type(copy.email, "ana@example.com");
+    type(copy.emailOptional, "ana@example.com");
     type(new RegExp(`^${copy.phoneRequired}$`), "81 1234 5678");
     type(copy.service, "muebles-a-medida");
     type(copy.message, "Un clóset & dos puertas.");
@@ -504,6 +574,7 @@ describe("ContactForm", () => {
     renderForm({ web3formsKey: "" });
     type(copy.name, "Ana");
     type(copy.email, "ana@example.com");
+    type(copy.message, "Un clóset.");
     submit();
     const link = await screen.findByRole("link", { name: copy.whatsappCta });
     const draft = copy.whatsappDraft;
@@ -515,6 +586,7 @@ describe("ContactForm", () => {
         `${draft.name} Ana`,
         `${draft.email} ana@example.com`,
         `${draft.method} ${copy.methods.email}`,
+        `${draft.message} Un clóset.`,
       ].join("\n"),
     );
   });
@@ -544,6 +616,8 @@ describe("ContactForm", () => {
     for (const [id, value] of [
       ["name", "Ana"],
       ["email", "ana@example.com"],
+      // What is typed in a textarea is part of its text: the marker keeps it out of the count.
+      ["message", "§"],
     ]) {
       const field = /** @type {HTMLElement} */ (
         container.querySelector(`#${id}`)
