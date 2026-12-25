@@ -18,6 +18,7 @@ const FIELD_NAMES = /** @type {const} */ ({
   name: "name",
   email: "email",
   phone: "phone",
+  phoneCountry: "phone_country",
   message: "message",
   method: "contact_method",
   service: "service",
@@ -34,6 +35,9 @@ const FIELD_NAMES = /** @type {const} */ ({
  *   then the form offers WhatsApp instead of sending.
  * @property {string} siteName Business name, the sender name of the email.
  * @property {{ slug: string, name: string }[]} services Services to pick from.
+ * @property {import("../data/phoneCountries.js").PhoneCountry[]} countries Countries of the
+ *   phone field, in the order the list shows them.
+ * @property {string} defaultCountry ISO code of the country picked when the form opens.
  * @property {string} whatsappUrl WhatsApp link offered when the form cannot send.
  * @property {import("react").ReactNode} [successIcon] Icon of the confirmation dialog.
  */
@@ -51,6 +55,8 @@ export default function ContactForm({
   web3formsKey,
   siteName,
   services,
+  countries,
+  defaultCountry,
   whatsappUrl,
   successIcon,
 }) {
@@ -58,6 +64,7 @@ export default function ContactForm({
     name: "",
     email: "",
     phone: "",
+    phoneCountry: defaultCountry,
     message: "",
     method: /** @type {ContactMethod} */ ("email"),
     service: "",
@@ -116,12 +123,15 @@ export default function ContactForm({
       name: typed.name || current.name,
       email: typed.email || current.email,
       phone: typed.phone || current.phone,
+      phoneCountry: countries.some((item) => item.iso === typed.phoneCountry)
+        ? typed.phoneCountry
+        : current.phoneCountry,
       message: typed.message || current.message,
       method: method ?? current.method,
       service: service ?? current.service,
     }));
     /* eslint-enable react-hooks/set-state-in-effect */
-  }, [services]);
+  }, [services, countries]);
 
   const failed =
     status === "error" || status === "unavailable" || status === "timeout";
@@ -170,9 +180,16 @@ export default function ContactForm({
         delete next.email;
         delete next.phone;
       }
+      // The phone is checked against its country.
+      if (field === "phoneCountry") delete next.phone;
       return next;
     });
   };
+
+  // Calling code of the country picked for the phone.
+  const phoneCode = countries.find(
+    (item) => item.iso === values.phoneCountry,
+  )?.code;
 
   /**
    * Validates, then sends the form to Web3Forms without leaving the page.
@@ -181,7 +198,7 @@ export default function ContactForm({
   const handleSubmit = async (event) => {
     event.preventDefault();
     if (status === "sending") return;
-    const result = validateContactForm(values);
+    const result = validateContactForm({ ...values, phoneCode });
     setErrors(result.errors);
     if (!result.valid) {
       setStatus("idle");
@@ -233,7 +250,7 @@ export default function ContactForm({
           name,
           // Web3Forms uses `email` as the reply-to: an empty one is left out, not sent blank.
           ...(email && { email }),
-          ...(phone && { phone: internationalPhone(phone) }),
+          ...(phone && { phone: internationalPhone(phone, phoneCode) }),
           contact_method: copy.methods[values.method],
           service:
             services.find((item) => item.slug === values.service)?.name ?? "",
@@ -301,7 +318,8 @@ export default function ContactForm({
     const lines = [
       [draft.name, values.name],
       [draft.email, values.email],
-      [draft.phone, values.phone],
+      // Whole, with its country code, when it is a valid number.
+      [draft.phone, internationalPhone(values.phone, phoneCode)],
       [draft.method, copy.methods[values.method]],
       [
         draft.service,
@@ -431,18 +449,42 @@ export default function ContactForm({
         <label htmlFor="phone">
           {phoneRequired ? copy.phoneRequired : copy.phone}
         </label>
-        <input
-          type="tel"
-          id="phone"
-          name="phone"
-          autoComplete="tel"
-          inputMode="tel"
-          required={phoneRequired}
-          value={values.phone}
-          onChange={(event) => update("phone", event.target.value)}
-          disabled={sending}
-          {...aria("phone", "phone-hint")}
-        />
+        {/* The country and the number side by side; the label above is the number's, and the
+            list has its own name for screen readers. */}
+        <div className="cf__phone">
+          <div className="cf__select">
+            <select
+              id="phone-country"
+              name="phone_country"
+              aria-label={copy.phoneCountry}
+              value={values.phoneCountry}
+              onChange={(event) => update("phoneCountry", event.target.value)}
+              disabled={sending}
+            >
+              {countries.map((country) => (
+                <option key={country.iso} value={country.iso}>
+                  {copy.phoneCountryOption
+                    .replace("{name}", country.name)
+                    .replace("{code}", country.code)}
+                </option>
+              ))}
+            </select>
+          </div>
+          {/* Filled in by the browser with the whole number: one that starts with `+` says its
+              own country, so the list is left out of the autofill on purpose. */}
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            autoComplete="tel"
+            inputMode="tel"
+            required={phoneRequired}
+            value={values.phone}
+            onChange={(event) => update("phone", event.target.value)}
+            disabled={sending}
+            {...aria("phone", "phone-hint")}
+          />
+        </div>
         <p id="phone-hint" className="cf__hint">
           {copy.phoneHint}
         </p>

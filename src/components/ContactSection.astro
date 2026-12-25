@@ -2,6 +2,7 @@
 import { es, whatsappUrl } from "@copy/es.js";
 import { site } from "@config/site.js";
 import { services } from "@data/services.js";
+import { DEFAULT_PHONE_COUNTRY, phoneCountries } from "@data/phoneCountries.js";
 import ContactForm from "../islands/ContactForm.jsx";
 import CircleCheck from "lucide-static/icons/circle-check.svg";
 import { Image } from "astro:assets";
@@ -31,6 +32,8 @@ const copy = es.contact;
         web3formsKey={import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? ""}
         siteName={site.name}
         services={services.map(({ slug, name }) => ({ slug, name }))}
+        countries={phoneCountries()}
+        defaultCountry={DEFAULT_PHONE_COUNTRY}
         whatsappUrl={whatsappUrl()}
       >
         <CircleCheck slot="successIcon" class="icon" />

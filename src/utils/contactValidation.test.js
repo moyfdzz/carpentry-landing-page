@@ -7,7 +7,6 @@ import {
   internationalPhone,
   isValidEmail,
   isValidPhone,
-  normalizePhone,
   serviceFromSearch,
   validateContactForm,
 } from "./contactValidation.js";
@@ -21,42 +20,69 @@ const valid = {
   method: "email",
 };
 
-describe("normalizePhone", () => {
-  it("keeps the 10 digits and drops spaces, dashes, dots and parentheses", () => {
-    expect(normalizePhone("81 1234 5678")).toBe("8112345678");
-    expect(normalizePhone("(81) 1234-5678")).toBe("8112345678");
-    expect(normalizePhone("81.1234.5678")).toBe("8112345678");
-  });
-
-  it("removes the +52 or 52 prefix of Mexico, and keeps the +", () => {
-    expect(normalizePhone("+52 81 1234 5678")).toBe("8112345678");
-    expect(normalizePhone("52 8112345678")).toBe("8112345678");
+describe("internationalPhone", () => {
+  it("writes a Mexican number as +52 and its 10 digits", () => {
+    expect(internationalPhone("81 1234 5678")).toBe("+52 8112345678");
+    expect(internationalPhone("(81) 1234-5678")).toBe("+52 8112345678");
+    expect(internationalPhone("81.1234.5678")).toBe("+52 8112345678");
   });
 
   it.each([
+    ["+52 81 1234 5678", "with its country code"],
+    ["52 8112345678", "the same without the +"],
     ["+52 1 81 1234 5678", "the 1 mobile numbers had after +52"],
     ["521 8112345678", "the same without the +"],
     ["0052 81 1234 5678", "the 00 way to write +"],
     ["044 81 1234 5678", "the old local mobile prefix"],
     ["045 81 1234 5678", "the old long-distance mobile prefix"],
     ["01 81 1234 5678", "the old long-distance prefix"],
-  ])("reads %s (%s) as the same 10 digits", (phone) => {
-    expect(normalizePhone(phone)).toBe("8112345678");
+  ])("reads %s (%s) as the same number", (phone) => {
+    expect(internationalPhone(phone)).toBe("+52 8112345678");
   });
 
-  it("keeps a number of another country with its + and country code", () => {
-    expect(normalizePhone("+1 212 555 0100")).toBe("+12125550100");
-    expect(normalizePhone("001 (212) 555-0100")).toBe("+12125550100");
-    // The zero of a local call, written after the country code, is not dialled from abroad.
-    expect(normalizePhone("+44 (0)20 7946 0958")).toBe("+442079460958");
-    expect(normalizePhone("0044 (0) 20 7946 0958")).toBe("+442079460958");
-  });
-});
-
-describe("internationalPhone", () => {
-  it("adds +52 to a Mexican number and leaves another country as it is", () => {
-    expect(internationalPhone("044 81 1234 5678")).toBe("+52 8112345678");
+  it("keeps a number typed with the + of another country, whatever country is picked", () => {
     expect(internationalPhone("+1 212 555 0100")).toBe("+12125550100");
+    expect(internationalPhone("001 (212) 555-0100")).toBe("+12125550100");
+    expect(internationalPhone("+1 212 555 0100", "34")).toBe("+12125550100");
+    // And a Mexican one typed with +52 while another country is picked.
+    expect(internationalPhone("+52 81 1234 5678", "1")).toBe("+52 8112345678");
+  });
+
+  it("drops the zero of a local call, which is not dialled from abroad", () => {
+    expect(internationalPhone("+44 (0)20 7946 0958")).toBe("+442079460958");
+    expect(internationalPhone("0044 (0) 20 7946 0958")).toBe("+442079460958");
+    expect(internationalPhone("020 7946 0958", "44")).toBe("+442079460958");
+    // Russia and Kazakhstan use an 8 for that.
+    expect(internationalPhone("8 912 345 67 89", "7")).toBe("+79123456789");
+  });
+
+  it.each([
+    ["06 1234 5678", "39", "+390612345678"],
+    ["0549 123456", "378", "+3780549123456"],
+    ["07 12 34 56 78", "225", "+2250712345678"],
+    ["06 123 4567", "242", "+242061234567"],
+  ])(
+    "keeps the zero of %s, part of the number in the country of code %s",
+    (phone, code, full) => {
+      expect(internationalPhone(phone, code)).toBe(full);
+    },
+  );
+
+  it("does not write the country code twice when the visitor types it after picking the country", () => {
+    expect(internationalPhone("1 212 555 0100", "1")).toBe("+12125550100");
+    expect(internationalPhone("34 612 34 56 78", "34")).toBe("+34612345678");
+    expect(internationalPhone("7 912 345 67 89", "7")).toBe("+79123456789");
+    // A short number that only starts with the same digits is left whole.
+    expect(internationalPhone("34 12 34 56", "34")).toBe("+3434123456");
+  });
+
+  it("adds the code of the picked country to a number typed without one", () => {
+    expect(internationalPhone("(212) 555-0100", "1")).toBe("+12125550100");
+    expect(internationalPhone("612 34 56 78", "34")).toBe("+34612345678");
+  });
+
+  it("gives back a number that is not valid as it was typed", () => {
+    expect(internationalPhone(" 12345 ")).toBe("12345");
   });
 });
 
@@ -72,22 +98,43 @@ describe("isValidPhone", () => {
     "+1 212 555 0100",
     "+44 20 7946 0958",
     "0034 612 34 56 78",
-  ])("accepts %s", (phone) => expect(isValidPhone(phone)).toBe(true));
+  ])("accepts %s with Mexico picked", (phone) =>
+    expect(isValidPhone(phone)).toBe(true),
+  );
 
   it.each([
     "",
     "12345",
     "81123456789",
     "81 1234 abcd",
-    // Another country without its +, a +52 with too few or too many digits, and a + alone.
-    "1 212 555 0100",
+    // A +52 with too few or too many digits, a + alone, and codes that do not exist.
     "+52 81 1234 567",
     "+52 81 1234 56789",
     "+",
     "+0 212 555 0100",
     "+1 23456",
     "+1234567890123456",
-  ])("rejects %s", (phone) => expect(isValidPhone(phone)).toBe(false));
+  ])("rejects %s with Mexico picked", (phone) =>
+    expect(isValidPhone(phone)).toBe(false),
+  );
+
+  it.each([
+    ["212 555 0100", "1"],
+    ["612 34 56 78", "34"],
+    ["020 7946 0958", "44"],
+    ["+52 81 1234 5678", "1"],
+  ])("accepts %s with the country of code %s picked", (phone, code) =>
+    expect(isValidPhone(phone, code)).toBe(true),
+  );
+
+  it.each([
+    ["123", "1"],
+    ["612 34 abcd", "34"],
+    ["1234567890123456", "44"],
+    ["", "34"],
+  ])("rejects %s with the country of code %s picked", (phone, code) =>
+    expect(isValidPhone(phone, code)).toBe(false),
+  );
 });
 
 describe("isValidEmail", () => {
@@ -180,6 +227,22 @@ describe("validateContactForm", () => {
         phone: "+1 212 555 0100",
       }).valid,
     ).toBe(true);
+  });
+
+  it("checks a number without a country code against the picked country", () => {
+    const form = {
+      ...valid,
+      email: "",
+      method: /** @type {const} */ ("phone"),
+    };
+    expect(
+      validateContactForm({ ...form, phone: "212 555 0100", phoneCode: "1" })
+        .valid,
+    ).toBe(true);
+    expect(
+      validateContactForm({ ...form, phone: "555 0100", phoneCode: "52" })
+        .errors.phone,
+    ).toBe("phoneInvalid");
   });
 
   it("requires the message and limits its length", () => {

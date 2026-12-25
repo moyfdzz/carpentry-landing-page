@@ -31,6 +31,7 @@ Astro 7 (static, prerendered) with one React 19 island (the contact form, from C
 - `src/copy/es.js`: **every visible text** of the site, read with `import { es } from "@copy/es.js"`. Sentences that mention a business fact (hours, cities, payment methods) are built from `site.js` there. A test fails if a component writes text in its markup or if a text is in capitals.
 - `src/utils/seo.js`, `robots.js`, `security.js`: structured data, robots.txt and security.txt, built from `site.js`; the `Seo` component and the endpoints in `src/pages` use them. Page titles and descriptions are in `es.seo`
 - `src/data/services.js`: the services catalog (id, slug, icon, image, in the order the site shows them), merged with each service's texts from `es.services.items`; the cards and the service pages read it
+- `src/data/phoneCountries.js`: the countries of the contact form's phone list and their calling codes (CLB-56); the names come from `Intl.DisplayNames` when the site is built
 - `src/layouts`, `src/components`: `BaseLayout`, header, footer, section components
 - `src/islands`: the React contact form and its success dialog (CLB-15); the validation is in `src/utils/contactValidation.js`, and the texts reach it as a prop from `es.contact.form`
 - `src/scripts`: the browser scripts, each with its tests: `menu.js` (the phone menu, a modal dialog while open), `header.js` (slim header after scrolling and menu highlight), `skipLink.js` (moves the focus to the content) and `carousel.js` (service cards). The site has no scroll animations (owner decision, CLB-23)

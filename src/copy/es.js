@@ -513,8 +513,12 @@ export const es = {
       emailOptional: "Correo electrónico (opcional)",
       phone: "Teléfono (opcional)",
       phoneRequired: "Teléfono",
+      // Name of the list of countries next to the phone, for screen readers.
+      phoneCountry: "País de tu teléfono",
+      // One line of that list; the form fills in `{name}` and `{code}`.
+      phoneCountryOption: "{name} (+{code})",
       phoneHint:
-        "10 dígitos. Si tu número es de otro país, escribe + y la clave del país.",
+        "En México son 10 dígitos. Si tu número es de otro país, elígelo en la lista.",
       service: "¿Qué servicio te interesa? (opcional)",
       servicePlaceholder: "Todavía no lo sé",
       message: "¿Qué tienes en mente?",
@@ -546,7 +550,7 @@ export const es = {
         emailInvalid: "Revisa tu correo; debe verse como nombre@ejemplo.com.",
         phoneRequired: "Escribe tu teléfono para poder llamarte o escribirte.",
         phoneInvalid:
-          "Revisa tu teléfono; debe tener 10 dígitos o, si es de otro país, empezar con + y la clave del país.",
+          "Revisa tu teléfono; en México debe tener 10 dígitos. Si es de otro país, elígelo en la lista.",
         messageRequired: "Cuéntanos qué tienes en mente.",
         messageTooLong: `Tu mensaje puede tener hasta ${MESSAGE_MAX_LENGTH} caracteres.`,
       },
