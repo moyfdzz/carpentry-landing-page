@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { site } from "../../src/config/site.js";
+import { es } from "../../src/copy/es.js";
 
 const WEB3FORMS = "https://api.web3forms.com/submit";
 
@@ -239,13 +240,14 @@ test("what the visitor types before the form starts to work is kept", async ({
   await expect(page.locator("#phone-error")).toBeVisible();
 });
 
-test("the form links the privacy notice right above the send button", async ({
+test("the form shows the short privacy notice, with its link, right above the send button", async ({
   page,
 }) => {
   await open(page);
   const note = page.locator("#contact-form .cf__note");
-  await expect(note).toHaveText(
-    /^Al enviar, aceptas nuestro aviso de privacidad/,
+  await expect(note).toContainText(es.contact.form.privacyShort);
+  await expect(note).toContainText(
+    "Al enviar, aceptas nuestro aviso de privacidad",
   );
   const link = note.getByRole("link", { name: /aviso de privacidad/ });
   await expect(link).toHaveAttribute("href", "/aviso-de-privacidad");

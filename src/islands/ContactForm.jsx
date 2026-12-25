@@ -458,10 +458,10 @@ export default function ContactForm({
         {error("message")}
       </div>
 
-      {/* The privacy notice is at hand before sending, so sending is tacit consent to it
-          (LFPDPPP, article 7). */}
+      {/* The short privacy notice, with the full one at hand before sending, so sending is
+          tacit consent to it (LFPDPPP, article 7). */}
       <p className="cf__note">
-        {copy.privacyNote}{" "}
+        {copy.privacyShort} {copy.privacyNote}{" "}
         <a
           href="/aviso-de-privacidad"
           target="_blank"

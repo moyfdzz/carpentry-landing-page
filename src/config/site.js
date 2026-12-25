@@ -159,6 +159,6 @@ export const site = {
       municipality: "Monterrey",
       state: "Nuevo León",
     },
-    updated: "2026-11-26",
+    updated: "2026-12-25",
   },
 };

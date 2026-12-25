@@ -184,7 +184,9 @@ describe("ContactForm", () => {
     });
     expect(link).toHaveAttribute("href", "/aviso-de-privacidad");
     expect(link).toHaveAttribute("target", "_blank");
-    expect(link.closest("p")).toHaveTextContent(copy.privacyNote);
+    expect(link.closest("p")).toHaveTextContent(
+      `${copy.privacyShort} ${copy.privacyNote}`,
+    );
     const button = screen.getByRole("button", { name: copy.submit });
     // Before the button in reading order, so the notice is at hand when the form is sent.
     expect(

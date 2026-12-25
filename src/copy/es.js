@@ -521,8 +521,11 @@ export const es = {
         whatsapp: "WhatsApp",
         phone: "Llamada",
       },
-      // One line and a link above the button, as most sites do (owner's choice): sending the
-      // form with the notice at hand is tacit consent, and there is no box to tick.
+      // The short privacy notice above the send button: who answers for the data, what it is
+      // used for and, after it, the link to the full notice. The owner chose to name the
+      // business here, not the person (CLB-40). Sending the form with the notice at hand is
+      // tacit consent, and there is no box to tick.
+      privacyShort: `${site.name} es responsable de tus datos personales y los usa solo para responder tu mensaje, preparar tu cotización y acordar contigo la visita.`,
       privacyNote: "Al enviar, aceptas nuestro",
       privacyLink: "aviso de privacidad",
       privacyLinkNewTab: "(se abre en otra pestaña)",
@@ -617,7 +620,7 @@ export const es = {
       {
         title: "Tu consentimiento",
         body: [
-          "El formulario tiene un enlace a este aviso junto al botón de enviar. Al enviarlo, o al contactarnos por otro medio, aceptas que usemos tus datos como dice este aviso: es un consentimiento tácito, válido mientras no nos digas lo contrario.",
+          "El formulario muestra un aviso corto, con un enlace a este aviso, junto al botón de enviar. Al enviarlo, o al contactarnos por otro medio, aceptas que usemos tus datos como dice este aviso: es un consentimiento tácito, válido mientras no nos digas lo contrario.",
           "La medición de visitas funciona al abrir cualquier página. Si no quieres que se haga, usa las opciones de la sección «Cookies y tecnologías de rastreo».",
           "Puedes revocar tu consentimiento en cualquier momento, sin efectos hacia atrás, con el mismo procedimiento de los derechos ARCO que se describe abajo. Ten en cuenta que, sin tus datos, quizá no podamos responderte o terminar un trabajo pendiente.",
         ],
@@ -626,10 +629,11 @@ export const es = {
         title: "Con quién compartimos tus datos",
         body: [
           "No vendemos, rentamos ni transferimos tus datos personales a terceros. Solo los entregaríamos sin tu consentimiento en los casos que permite el artículo 36 de la ley, como cuando una autoridad competente los pide con una orden fundada y motivada.",
-          "Para funcionar usamos proveedores que tratan tus datos solo por nuestra cuenta, siguiendo nuestras instrucciones y sin usarlos para fines propios:",
+          "Para funcionar usamos proveedores que tratan tus datos por nuestra cuenta, para darnos su servicio y conforme a sus propios términos y avisos de privacidad:",
           [
             "Web3Forms, que recibe el formulario y nos lo envía por correo electrónico.",
             "Cloudflare, que aloja y protege este sitio, mide sus visitas y nos reenvía los correos que mandas a la dirección de nuestro dominio.",
+            "Resend, que envía los correos con los que te respondemos desde la dirección de nuestro dominio.",
             "El servicio de correo electrónico donde recibimos tus mensajes.",
           ],
           "Algunos de estos proveedores guardan la información en servidores fuera de México.",
@@ -669,7 +673,7 @@ export const es = {
             "Si pides una corrección, qué hay que corregir y el documento que la respalde.",
             "Cualquier otro dato que nos ayude a encontrar tu información.",
           ],
-          "Te respondemos en un plazo máximo de 20 días, contados desde que recibimos tu solicitud, por el mismo medio por el que nos escribiste. Si procede, la hacemos efectiva dentro de los 15 días siguientes a nuestra respuesta. Si el caso lo justifica, podemos ampliar cada plazo una sola vez por un periodo igual, y te lo avisaremos.",
+          "Te respondemos en un plazo máximo de 20 días hábiles, contados desde que recibimos tu solicitud, por el mismo medio por el que nos escribiste. Si procede, la hacemos efectiva dentro de los 15 días hábiles siguientes a nuestra respuesta. Si el caso lo justifica, podemos ampliar cada plazo una sola vez por un periodo igual, y te lo avisaremos.",
           "Si pides acceso, te entregamos tus datos en un documento electrónico o en copias simples, después de comprobar tu identidad.",
         ],
       },
@@ -691,7 +695,7 @@ export const es = {
       {
         title: "Cómo protegemos tus datos",
         body: [
-          "El sitio y el formulario usan una conexión cifrada (HTTPS), y solo el responsable tiene acceso a los mensajes que recibimos.",
+          "El sitio y el formulario usan una conexión cifrada (HTTPS), y limitamos el acceso a los mensajes que recibimos a quienes los necesitan para atenderte.",
         ],
       },
       {
@@ -709,7 +713,7 @@ export const es = {
       {
         title: "Si crees que no respetamos tus derechos",
         body: [
-          "Puedes presentar una solicitud de protección de derechos ante la Secretaría Anticorrupción y Buen Gobierno, la autoridad que vigila esta ley, dentro de los 15 días siguientes a que te demos nuestra respuesta, o desde que venza el plazo para responderte si no lo hicimos.",
+          "Puedes presentar una solicitud de protección de derechos ante la Secretaría Anticorrupción y Buen Gobierno, la autoridad que vigila esta ley, dentro de los 15 días hábiles siguientes a que te demos nuestra respuesta, o desde que venza el plazo para responderte si no lo hicimos.",
         ],
       },
     ],
