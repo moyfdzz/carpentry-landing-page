@@ -192,11 +192,23 @@ describe("copy built from the site config", () => {
     }
     // The old promise of no analytics must not come back while the tool is on.
     expect(text).not.toContain("no usa cookies, web beacons");
-    // Next to the form: one line and a link; the name and address stay on the full notice.
+    // Every provider that receives the data is named, and the periods are in working days.
+    for (const provider of ["Web3Forms", "Cloudflare", "Resend"]) {
+      expect(text).toContain(provider);
+    }
+    expect(text).not.toMatch(/\d+ días(?! hábiles)/);
+    // The absolute statements the audit flagged must not come back.
+    expect(text).not.toContain("sin usarlos para fines propios");
+    expect(text).not.toContain("solo el responsable tiene acceso");
+    // Next to the form: the short notice (the business, the purposes) and a link; the name of
+    // the person and the address stay on the full notice.
     const form = es.contact.form;
-    const line = `${form.privacyNote} ${form.privacyLink}`;
-    expect(line).toBe("Al enviar, aceptas nuestro aviso de privacidad");
+    expect(form.privacyShort).toContain(`${site.name} es responsable`);
+    expect(form.privacyShort).toContain("responder tu mensaje");
+    const line = `${form.privacyShort} ${form.privacyNote} ${form.privacyLink}`;
+    expect(line).toMatch(/Al enviar, aceptas nuestro aviso de privacidad$/);
     expect(line).not.toContain(site.privacy.responsible);
+    expect(line).not.toContain(site.privacy.address?.street ?? "\u0000");
   });
 
   it("puts the experience in the hero and the first reason", () => {

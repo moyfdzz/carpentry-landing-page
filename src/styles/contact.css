@@ -157,6 +157,16 @@
   text-underline-offset: 0.3rem;
 }
 
+/* Text for screen readers only: in the name of the link, out of sight. */
+.cf__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .cf__note a:hover {
   color: var(--color-primary-hover);
 }

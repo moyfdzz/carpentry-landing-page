@@ -184,7 +184,11 @@ describe("ContactForm", () => {
     });
     expect(link).toHaveAttribute("href", "/aviso-de-privacidad");
     expect(link).toHaveAttribute("target", "_blank");
-    expect(link.closest("p")).toHaveTextContent(copy.privacyNote);
+    // The words about the new tab are in the name of the link, for screen readers, but not shown.
+    expect(screen.getByText(copy.privacyLinkNewTab)).toHaveClass("cf__sr-only");
+    expect(link.closest("p")).toHaveTextContent(
+      `${copy.privacyShort} ${copy.privacyNote}`,
+    );
     const button = screen.getByRole("button", { name: copy.submit });
     // Before the button in reading order, so the notice is at hand when the form is sent.
     expect(
