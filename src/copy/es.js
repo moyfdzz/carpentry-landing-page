@@ -195,6 +195,9 @@ export const es = {
 
   about: {
     title: "¿Por qué elegirnos?",
+    // What kind of business it is. A promise to customers: the owner chose this sentence, and
+    // chose to name nobody in it (2026-12-24). The founding year is in the first reason only.
+    intro: `Somos un negocio familiar de ${site.city} con muchos años de experiencia en muebles, cocinas, clósets y restauraciones.`,
     imageAlt:
       "Mesa de trabajo con flexómetro, lápiz, formones y cepillo sobre el dibujo de un mueble",
     /**
@@ -202,7 +205,7 @@ export const es = {
      * @returns {string} Title of the first reason.
      */
     experienceTitle: (years) => `${years}+ años de oficio`,
-    experienceText: `Trabajamos la madera desde ${site.foundedYear} en nuestro taller de ${site.city}.`,
+    experienceText: `Trabajamos la madera desde ${site.foundedYear} en nuestro propio taller.`,
     reasons: [
       {
         title: "Hecho a tu medida",
@@ -217,10 +220,6 @@ export const es = {
         text: "Llevamos tu mueble y lo dejamos instalado en su lugar.",
       },
     ],
-    // The number shown under this title is the length of the services catalog.
-    servicesTitle: "Nuestros servicios",
-    servicesText:
-      "Desde muebles a medida hasta restauración, pintura y acabados: cada proyecto se adapta a lo que necesitas.",
     cta: "Platícanos tu proyecto",
   },
 

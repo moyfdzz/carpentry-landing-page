@@ -203,6 +203,14 @@ describe("copy built from the site config", () => {
     expect(es.hero.subtitle(25)).toContain("Más de 25 años");
     expect(es.about.experienceTitle(25)).toBe("25+ años de oficio");
   });
+
+  it("presents a family business by its city, names nobody and says the year once", () => {
+    expect(es.about.intro).toContain(`negocio familiar de ${site.city}`);
+    expect(es.about.intro).not.toContain(site.privacy.responsible);
+    expect(es.about.intro).not.toContain(String(site.foundedYear));
+    expect(es.about.experienceText).toContain(String(site.foundedYear));
+    expect(es.about.experienceText).not.toContain(site.city);
+  });
 });
 
 describe("components take their text from the copy", () => {
