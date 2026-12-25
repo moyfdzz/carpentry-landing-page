@@ -59,6 +59,7 @@
  * @property {string} hoursNote What the attention hours are for.
  * @property {string[]} paymentMethods Accepted ways to pay, in Spanish and lower case.
  * @property {number} foundedYear Year the workshop started.
+ * @property {string} owner Name of the owner of the business, as the site presents them.
  * @property {Social[]} socials Social network profiles.
  * @property {FeaturedPost[]} featuredPosts Posts that show the work.
  * @property {string | null} googleSiteVerification Search Console verification code, or null.
@@ -114,6 +115,9 @@ export const site = {
   paymentMethods: ["efectivo", "transferencia"],
 
   foundedYear: 1999,
+  // The owner, who attends customers in person; he is not the carpenter (owner, 2026-12-24).
+  // Shown by name only: no photo and no other personal data.
+  owner: "Adán Fernández Aguilar",
 
   socials: [
     {

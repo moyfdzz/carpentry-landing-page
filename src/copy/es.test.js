@@ -203,6 +203,12 @@ describe("copy built from the site config", () => {
     expect(es.hero.subtitle(25)).toContain("Más de 25 años");
     expect(es.about.experienceTitle(25)).toBe("25+ años de oficio");
   });
+
+  it("presents the owner by name, as the owner and not as the carpenter", () => {
+    expect(es.about.intro).toContain(`${site.owner}, el dueño,`);
+    expect(es.about.intro).toContain(String(site.foundedYear));
+    expect(es.about.intro).not.toContain("carpintero");
+  });
 });
 
 describe("components take their text from the copy", () => {

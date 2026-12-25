@@ -195,6 +195,9 @@ export const es = {
 
   about: {
     title: "¿Por qué elegirnos?",
+    // Who is behind the business and how it works. A promise to customers: the owner approved
+    // this sentence (2026-12-24). He is the owner, not the carpenter.
+    intro: `Somos un negocio familiar de ${site.city}. ${site.owner}, el dueño, te atiende en persona desde ${site.foundedYear}. Cada mueble se hace por encargo, y vamos a tu domicilio a medir y a instalar.`,
     imageAlt:
       "Mesa de trabajo con flexómetro, lápiz, formones y cepillo sobre el dibujo de un mueble",
     /**
@@ -217,10 +220,6 @@ export const es = {
         text: "Llevamos tu mueble y lo dejamos instalado en su lugar.",
       },
     ],
-    // The number shown under this title is the length of the services catalog.
-    servicesTitle: "Nuestros servicios",
-    servicesText:
-      "Desde muebles a medida hasta restauración, pintura y acabados: cada proyecto se adapta a lo que necesitas.",
     cta: "Platícanos tu proyecto",
   },
 

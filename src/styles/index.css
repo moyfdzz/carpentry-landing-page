@@ -397,11 +397,66 @@ html:has(.nav__panel--open) {
 }
 
 /* -------------------- About Section -------------------- */
+
+/* One column on a phone. From 1024 px the photo stands to the left of the text and is as tall
+   as the text block, so both start and end on the same lines. */
+.about__container {
+  display: grid;
+  gap: var(--space-7);
+}
+
+@media screen and (min-width: 1024px) {
+  .about__container {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: var(--space-8);
+  }
+}
+
+/* The photo only shows on wide screens: on a phone the text comes first. */
+.about__media {
+  display: none;
+}
+
+@media screen and (min-width: 1024px) {
+  .about__media {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+}
+
+/* The frame takes the height the text leaves it; the photo fills it, cropped, so the height of
+   the picture never sets the height of the row. */
+.about__frame {
+  position: relative;
+  flex: 1;
+  min-height: 40rem;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+
+.about__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.about__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
 .about__title {
-  width: min(90%, 1300px);
-  margin: 0 auto 5rem;
+  align-self: stretch;
+  margin-bottom: var(--space-5);
   font-size: var(--text-3xl);
   text-align: center;
+  text-wrap: balance;
 }
 
 @media screen and (min-width: 1024px) {
@@ -410,136 +465,42 @@ html:has(.nav__panel--open) {
   }
 }
 
-.about__container {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4rem;
+/* Who is behind the business. */
+.about__intro {
+  margin-bottom: var(--space-7);
+  font-size: var(--text-md);
+  color: var(--color-text);
+  text-wrap: pretty;
 }
 
-@media screen and (min-width: 1024px) {
-  .about__container {
-    flex-direction: row;
-  }
-}
-
-.about__imgs {
-  align-self: center;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  gap: 1.5rem;
-}
-
-.about__img {
-  max-height: 1010px;
-  user-select: none;
-  -webkit-user-select: none;
-  display: none;
-}
-
-@media screen and (min-width: 1024px) {
-  .about__img {
-    display: initial;
-  }
-}
-
-.about__content {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-.about__content p {
-  font-size: var(--text-xl);
-  color: var(--color-text-muted);
-  margin-bottom: 4.8rem;
-}
-
-/* Each reason: a title with a line to its right, and a short text under it. */
+/* Each reason: a title and a short text under it, with a thin line between reasons. */
 .about__reasons {
+  align-self: stretch;
   display: flex;
   flex-direction: column;
-  gap: 3.2rem;
-  margin-bottom: 4.8rem;
+  margin-bottom: var(--space-7);
 }
 
-.about__reason div {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-  margin-bottom: 1rem;
+.about__reason {
+  padding: var(--space-5) 0;
+  border-top: 0.1rem solid var(--color-surface);
 }
 
-@media screen and (min-width: 1024px) {
-  .about__reason div {
-    gap: 4rem;
-  }
+.about__reason:last-child {
+  border-bottom: 0.1rem solid var(--color-surface);
 }
 
 .about__reason h3 {
-  font-size: var(--text-2xl);
+  margin-bottom: var(--space-2);
+  font-size: var(--text-xl);
   color: var(--color-primary);
+  text-wrap: balance;
 }
 
-/* The line only shows where the title fits on one line next to it. */
-.about__reason hr {
-  display: none;
-  flex-grow: 1;
-  border: 0.1rem solid var(--color-border);
-}
-
-@media screen and (min-width: 768px) {
-  .about__reason hr {
-    display: block;
-  }
-}
-
-.about__content .about__reason p {
-  font-size: var(--text-md);
-  margin-bottom: 0;
-}
-
-.about__services-diversity {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.about__services-diversity div {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-}
-
-@media screen and (min-width: 1024px) {
-  .about__services-diversity div {
-    gap: 4rem;
-  }
-}
-
-.about__services-diversity div h3 {
-  font-family: var(--font-body);
-  font-size: var(--text-2xl);
-  font-weight: 400;
-}
-
-.about__services-diversity div hr {
-  flex-grow: 1;
-  border: 0.1rem solid var(--color-border);
-}
-
-.about__services-diversity p {
+.about__reason p {
   font-size: var(--text-md);
   color: var(--color-text-muted);
-}
-
-/* The big number of services. Two classes, to win over the paragraph styles above. */
-.about__services-diversity .about__services-count {
-  margin-bottom: 0;
-  font-size: var(--text-2xl);
-  font-weight: 600;
-  color: var(--color-primary);
+  text-wrap: pretty;
 }
 
 /* The about button is a Button component. */

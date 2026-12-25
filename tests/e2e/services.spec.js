@@ -51,12 +51,6 @@ test.describe("services catalog", () => {
     }
   });
 
-  test("the about section counts the services of the catalog", async ({
-    page,
-  }) => {
-    await expect(page.locator(".about__services-count")).toHaveText("7");
-  });
-
   test("the arrows are real buttons that move the list one card at a time", async ({
     page,
   }) => {
