@@ -11,7 +11,10 @@ test.describe("about section", () => {
     await page.goto("/");
     const intro = page.locator("#about .about__intro");
     await expect(intro).toContainText("negocio familiar");
-    await expect(intro).toContainText(`fundado en ${site.foundedYear}`);
+    await expect(intro).toContainText(site.city);
+    await expect(page.locator("#about .about__reason").first()).toContainText(
+      String(site.foundedYear),
+    );
     // The owner chose not to be named on the home page; the old count of services is gone.
     await expect(page.locator("main")).not.toContainText(
       site.privacy.responsible,

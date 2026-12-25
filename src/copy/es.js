@@ -195,9 +195,9 @@ export const es = {
 
   about: {
     title: "¿Por qué elegirnos?",
-    // What kind of business it is and how it works. A promise to customers: the owner chose
-    // this sentence, and chose to name nobody in it (2026-12-24).
-    intro: `Somos un negocio familiar de ${site.city}, fundado en ${site.foundedYear}. Cada mueble se hace por encargo, y vamos a tu domicilio a medir y a instalar.`,
+    // What kind of business it is. A promise to customers: the owner chose this sentence, and
+    // chose to name nobody in it (2026-12-24). The founding year is in the first reason only.
+    intro: `Somos un negocio familiar de ${site.city} con muchos años de experiencia en muebles, cocinas, clósets y restauraciones: ya hemos resuelto proyectos como el tuyo.`,
     imageAlt:
       "Mesa de trabajo con flexómetro, lápiz, formones y cepillo sobre el dibujo de un mueble",
     /**
@@ -205,7 +205,7 @@ export const es = {
      * @returns {string} Title of the first reason.
      */
     experienceTitle: (years) => `${years}+ años de oficio`,
-    experienceText: `Trabajamos la madera desde ${site.foundedYear} en nuestro taller de ${site.city}.`,
+    experienceText: `Trabajamos la madera desde ${site.foundedYear} en nuestro propio taller.`,
     reasons: [
       {
         title: "Hecho a tu medida",
