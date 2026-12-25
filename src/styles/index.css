@@ -470,7 +470,8 @@ html:has(.nav__panel--open) {
   margin-bottom: var(--space-7);
   font-size: var(--text-md);
   color: var(--color-text);
-  text-wrap: pretty;
+  /* One short sentence: even lines, so a long last word never sits alone on a line. */
+  text-wrap: balance;
 }
 
 /* Each reason: a title and a short text under it, with a thin line between reasons. */

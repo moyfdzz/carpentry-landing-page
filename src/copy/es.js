@@ -197,7 +197,7 @@ export const es = {
     title: "¿Por qué elegirnos?",
     // What kind of business it is. A promise to customers: the owner chose this sentence, and
     // chose to name nobody in it (2026-12-24). The founding year is in the first reason only.
-    intro: `Somos un negocio familiar de ${site.city} con muchos años de experiencia en muebles, cocinas, clósets y restauraciones: ya hemos resuelto proyectos como el tuyo.`,
+    intro: `Somos un negocio familiar de ${site.city} con muchos años de experiencia en muebles, cocinas, clósets y restauraciones.`,
     imageAlt:
       "Mesa de trabajo con flexómetro, lápiz, formones y cepillo sobre el dibujo de un mueble",
     /**
