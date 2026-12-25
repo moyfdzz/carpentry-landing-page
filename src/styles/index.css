@@ -38,13 +38,13 @@
   touch-action: manipulation;
 }
 
-@media screen and (min-width: 768px) {
+@media screen and (min-width: 48em) {
   .menu-toggle {
     padding: 2rem 2.5rem;
   }
 }
 
-@media screen and (min-width: 1024px) {
+@media screen and (min-width: 64em) {
   .menu-toggle {
     display: none;
   }
@@ -72,12 +72,21 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  /* In rem, so the row grows with the text when the browser font is larger (CLB-44). */
+  width: min(85%, 130rem);
   margin: 0 auto;
 }
 
+/* The header and its menu change layout at widths in em, which follow the font size set in the
+   browser: with a larger font the menu links need more room, so the row gives way to the phone
+   menu on a wider screen (64em is 1024 px with the usual 16 px font). */
+
 /* The horizontal logo (docs/brand.md): pine symbol plus the name on two lines, as one image. */
 .logo {
-  flex: none;
+  /* It can only shrink: on a narrow screen with a large browser font the whole logo, smaller,
+     is better than one that pushes the menu button out of the bar. */
+  flex: 0 1 auto;
+  min-width: 0;
   display: inline-flex;
   align-items: center;
   min-height: var(--target-size);
@@ -91,11 +100,14 @@
 .logo__img {
   height: var(--logo-size);
   width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: left center;
 }
 
-/* From 1024 px the menu sits in the header row; until 1280 px the row is tight, so the logo
-   and the space around the menu links are a little smaller there. */
-@media screen and (min-width: 1024px) and (max-width: 1279px) {
+/* From 64em (1024 px) the menu sits in the header row; until 80em (1280 px) the row is tight,
+   so the logo and the space around the menu links are a little smaller there. */
+@media screen and (min-width: 64em) and (max-width: 79.99em) {
   .header {
     --logo-size: 4rem;
   }
@@ -171,10 +183,26 @@ html:has(.nav__panel--open) {
   align-items: center;
   gap: 5rem;
   /* The larger bottom space puts the centered list a little above the middle. */
-  padding: var(--space-4) var(--space-7) var(--space-10);
+  padding: var(--space-4) var(--space-4) var(--space-10);
 }
 
-@media screen and (min-width: 1024px) {
+/* The phone menu on a narrow screen with a very large browser font: the links stop growing
+   where the longest word would no longer fit the panel (the usual sizes are well under that),
+   and a word that still cannot fit breaks instead of leaving the panel. Not in the header row,
+   where it would break every word before the row gives way to the phone menu. */
+@media screen and (max-width: 63.99em) {
+  .nav__link,
+  .nav__contact-link {
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+
+  .nav__panel .nav__link {
+    font-size: min(var(--text-lg), 11vw);
+  }
+}
+
+@media screen and (min-width: 64em) {
   .nav__panel {
     position: static;
     width: initial;
@@ -211,7 +239,7 @@ html:has(.nav__panel--open) {
     color var(--duration-base) var(--ease);
 }
 
-@media screen and (min-width: 1024px) {
+@media screen and (min-width: 64em) {
   .nav__link {
     font-size: 1.8rem;
   }
@@ -232,7 +260,7 @@ html:has(.nav__panel--open) {
   display: none;
 }
 
-@media screen and (min-width: 1024px) {
+@media screen and (min-width: 64em) {
   .header__container .header__button.btn {
     display: inline-flex;
   }
@@ -268,13 +296,13 @@ html:has(.nav__panel--open) {
 }
 
 /* The narrowest phones: each contact stays on one line. */
-@media screen and (max-width: 359px) {
+@media screen and (max-width: 22.49em) {
   .nav__contact-link {
     font-size: var(--text-base);
   }
 }
 
-@media screen and (min-width: 1024px) {
+@media screen and (min-width: 64em) {
   .nav__contact {
     display: none;
   }

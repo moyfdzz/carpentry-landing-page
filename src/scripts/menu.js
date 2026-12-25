@@ -4,8 +4,9 @@
 
 const OPEN_CLASS = "nav__panel--open";
 const FOCUSABLE = "a[href], button:not([disabled])";
-// The same breakpoint as the header styles in index.css.
-const WIDE = "(min-width: 1024px)";
+// The same breakpoint as the header styles in index.css: in em, so it follows the font size set
+// in the browser.
+const WIDE = "(min-width: 64em)";
 
 /**
  * Everything on the page that is not the panel or one of its ancestors.
