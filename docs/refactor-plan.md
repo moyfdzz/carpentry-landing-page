@@ -108,8 +108,9 @@ Status as of 2026-12-25. Keep this table up to date in each PR.
 | CLB-37 | Notice that the images are illustrative                  | M5 · Audit 2026-12    | Done      |
 | CLB-38 | How we work section and FAQ answers                      | M5 · Audit 2026-12    | Done      |
 | CLB-39 | Rework the About section                                 | M5 · Audit 2026-12    | Done      |
-| CLB-40 | Privacy notice update and short notice by the form       | M5 · Audit 2026-12    | In Review |
+| CLB-40 | Privacy notice update and short notice by the form       | M5 · Audit 2026-12    | Done      |
 | CLB-41 | Contact form reliability: slow start, timeout, errors    | M5 · Audit 2026-12    | Done      |
+| CLB-42 | Contact form fields and validation                       | M5 · Audit 2026-12    | In Review |
 | CLB-43 | 404 page                                                 | M5 · Audit 2026-12    | Done      |
 | CLB-44 | Header holds with a large browser font                   | M5 · Audit 2026-12    | Done      |
 

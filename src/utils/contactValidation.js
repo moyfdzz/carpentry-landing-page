@@ -26,8 +26,9 @@ export const CONTACT_METHODS = /** @type {const} */ ([
  * @typedef {object} ContactValues
  * @property {string} name Full name.
  * @property {string} email Email address; may be empty when the visitor wants a call or WhatsApp.
- * @property {string} phone Phone number as typed, with or without `+52`, spaces or dashes.
- * @property {string} message What the visitor has in mind; optional.
+ * @property {string} phone Phone number as typed, with or without a country prefix, spaces or
+ *   dashes.
+ * @property {string} message What the visitor has in mind; required.
  * @property {ContactMethod} method How the visitor wants to be contacted.
  */
 
@@ -35,7 +36,7 @@ export const CONTACT_METHODS = /** @type {const} */ ([
 
 /**
  * @typedef {"nameRequired" | "nameTooLong" | "emailRequired" | "emailInvalid" | "phoneRequired"
- *   | "phoneInvalid" | "messageTooLong"} ContactError
+ *   | "phoneInvalid" | "messageRequired" | "messageTooLong"} ContactError
  */
 
 /** Fields in the order the form shows them, so the first error gets the focus. */
@@ -47,42 +48,87 @@ export const FIELD_ORDER = /** @type {ContactField[]} */ ([
 ]);
 
 /**
- * Cleans a Mexican phone number to its 10 digits. Spaces, dashes, dots and parentheses are
- * ignored, and a `+52` or `52` country prefix is removed.
+ * Cleans a phone number. Spaces, dashes, dots and parentheses are ignored. A Mexican number comes
+ * back as its 10 digits, whichever way it was written: with `+52`, `52` or `0052` (and the `1`
+ * that mobile numbers had after it until 2019), or with the old `044`, `045` and `01` prefixes. A
+ * number of another country, written with `+` or `00` and its country code, comes back as `+` and
+ * its digits.
  * @param {string} value The phone number as typed.
- * @returns {string} The 10 digits, for example `8112345678`; anything else comes back cleaned
- *   but not shortened, so it fails the check.
+ * @returns {string} The 10 digits, for example `8112345678`, or `+` and the digits of a number of
+ *   another country; anything else comes back cleaned but not shortened, so it fails the check.
  */
 export function normalizePhone(value) {
-  const cleaned = value.replace(/[\s().-]/g, "");
-  const withoutPlus = cleaned.startsWith("+") ? cleaned.slice(1) : cleaned;
-  return /^52\d{10}$/.test(withoutPlus) ? withoutPlus.slice(2) : withoutPlus;
+  // People of some countries write the zero of a local call after the country code, as in
+  // `+44 (0)20 …`: it is not dialled from abroad.
+  const dialled = /^\s*(\+|00)/.test(value)
+    ? value.replace(/\(\s*0\s*\)/, "")
+    : value;
+  const cleaned = dialled.replace(/[\s().-]/g, "").replace(/^00/, "+");
+  const mexican =
+    /^\+?521?(\d{10})$/.exec(cleaned) ??
+    /^(?:04[45]|01)(\d{10})$/.exec(cleaned);
+  return mexican ? mexican[1] : cleaned;
 }
 
 /**
- * Whether a phone number is a Mexican number of 10 digits, with or without `+52`.
+ * Whether a phone number is a Mexican number of 10 digits, however it was written, or a number
+ * of another country with `+` and its country code (8 to 15 digits, as the E.164 standard says).
  * @param {string} value The phone number as typed.
  * @returns {boolean} True when it is valid.
  */
 export function isValidPhone(value) {
-  return /^\d{10}$/.test(normalizePhone(value));
+  const phone = normalizePhone(value);
+  // A `+52` that is still there was not followed by 10 digits.
+  return /^\d{10}$/.test(phone) || /^\+(?!52)[1-9]\d{7,14}$/.test(phone);
 }
 
 /**
- * Whether an email looks like `name@domain.tld`.
+ * A phone number with its country code, as the owner reads it in the email.
+ * @param {string} value The phone number as typed; it must be valid.
+ * @returns {string} For example `+52 8112345678`, or `+13055550123` for another country.
+ */
+export function internationalPhone(value) {
+  const phone = normalizePhone(value);
+  return phone.startsWith("+") ? phone : `+52 ${phone}`;
+}
+
+/**
+ * Whether an email looks like `name@domain.tld`. Every part of the domain between dots must
+ * have something, so `name@gmail..com` is not valid.
  * @param {string} value The email.
  * @returns {boolean} True when it looks valid.
  */
 export function isValidEmail(value) {
   return (
     value.length <= EMAIL_MAX_LENGTH &&
-    /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)
+    /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[^\s@.]{2,}$/.test(value)
   );
 }
 
+/** Characters left at which the message counter speaks to screen readers, nearest first. */
+const COUNTER_STEPS = [0, 10, 20, 50, 100];
+
 /**
- * Validates the contact form. The name is always required, the phone is required for WhatsApp
- * and calls, the email for email, and each one must be well formed when it is filled in.
+ * What the message counter should say aloud, so a screen reader hears the limit coming without
+ * a word on every key. It speaks when the message grows past a step, also when a paste jumps
+ * over several of them at once.
+ * @param {number} length Characters of the message now.
+ * @param {number} previous Characters of the message before this change.
+ * @returns {{ kind: "left", count: number } | { kind: "over" } | null} The characters left
+ *   after passing a step, that the limit was passed, or null when there is nothing to say.
+ */
+export function counterAnnouncement(length, previous) {
+  const left = MESSAGE_MAX_LENGTH - length;
+  if (left < 0) return { kind: "over" };
+  const before = MESSAGE_MAX_LENGTH - previous;
+  const passed = COUNTER_STEPS.some((step) => left <= step && before > step);
+  return passed ? { kind: "left", count: left } : null;
+}
+
+/**
+ * Validates the contact form. The name and the message are always required, the phone is
+ * required for WhatsApp and calls, the email for email, and each one must be well formed when
+ * it is filled in.
  * @param {ContactValues} values What the visitor typed.
  * @returns {{ valid: boolean, errors: Partial<Record<ContactField, ContactError>> }} The result
  *   and one error code per wrong field.
@@ -103,7 +149,9 @@ export function validateContactForm(values) {
   if (values.method !== "email" && !phone) errors.phone = "phoneRequired";
   else if (phone && !isValidPhone(phone)) errors.phone = "phoneInvalid";
 
-  if (values.message.trim().length > MESSAGE_MAX_LENGTH) {
+  const message = values.message.trim();
+  if (!message) errors.message = "messageRequired";
+  else if (message.length > MESSAGE_MAX_LENGTH) {
     errors.message = "messageTooLong";
   }
 

@@ -109,6 +109,7 @@ test.describe("axe finds no violations", () => {
         route.fulfill({ status, json: { success } }),
       );
       await open(page, "/contacto");
+      await page.getByLabel(/qué tienes en mente/i).fill("Una mesa de 2 m.");
       await page.getByLabel("Nombre").fill("Prueba automática");
       await page.getByLabel("Correo electrónico").fill("prueba@example.com");
       await page.getByRole("button", { name: "Enviar" }).click();
@@ -125,6 +126,7 @@ test.describe("axe finds no violations", () => {
     // Web3Forms never answers, so the form stays locked. No test ever sends a real message.
     await page.route(WEB3FORMS, () => {});
     await open(page, "/contacto");
+    await page.getByLabel(/qué tienes en mente/i).fill("Una mesa de 2 m.");
     await page.getByLabel("Nombre").fill("Prueba automática");
     await page.getByLabel("Correo electrónico").fill("prueba@example.com");
     await page.getByRole("button", { name: "Enviar" }).click();
@@ -140,6 +142,7 @@ test.describe("axe finds no violations", () => {
     await page.clock.install();
     await page.route(WEB3FORMS, () => {});
     await open(page, "/contacto");
+    await page.getByLabel(/qué tienes en mente/i).fill("Una mesa de 2 m.");
     await page.getByLabel("Nombre").fill("Prueba automática");
     await page.getByLabel("Correo electrónico").fill("prueba@example.com");
     await page.getByRole("button", { name: "Enviar" }).click();

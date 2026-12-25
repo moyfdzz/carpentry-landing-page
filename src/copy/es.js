@@ -509,12 +509,20 @@ export const es = {
     form: {
       name: "Nombre",
       email: "Correo electrónico",
+      // Shown when the visitor asks for WhatsApp or a call: the email is not needed then.
+      emailOptional: "Correo electrónico (opcional)",
       phone: "Teléfono (opcional)",
       phoneRequired: "Teléfono",
-      phoneHint: "10 dígitos; puedes incluir +52.",
+      phoneHint:
+        "10 dígitos. Si tu número es de otro país, escribe + y la clave del país.",
       service: "¿Qué servicio te interesa? (opcional)",
       servicePlaceholder: "Todavía no lo sé",
       message: "¿Qué tienes en mente?",
+      // The counter under the message. The form is a React island and gets plain strings, so
+      // it fills in `{count}` and `{max}` itself. The last two are said to screen readers only.
+      counter: "{count} de {max} caracteres",
+      counterLeft: "Te quedan {count} caracteres.",
+      counterOver: "Tu mensaje pasa de {max} caracteres.",
       method: "¿Cómo prefieres que te contactemos?",
       methods: {
         email: "Correo electrónico",
@@ -538,7 +546,8 @@ export const es = {
         emailInvalid: "Revisa tu correo; debe verse como nombre@ejemplo.com.",
         phoneRequired: "Escribe tu teléfono para poder llamarte o escribirte.",
         phoneInvalid:
-          "Revisa tu teléfono; debe tener 10 dígitos, con o sin +52.",
+          "Revisa tu teléfono; debe tener 10 dígitos o, si es de otro país, empezar con + y la clave del país.",
+        messageRequired: "Cuéntanos qué tienes en mente.",
         messageTooLong: `Tu mensaje puede tener hasta ${MESSAGE_MAX_LENGTH} caracteres.`,
       },
       successTitle: "¡Mensaje enviado!",

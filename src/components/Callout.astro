@@ -3,6 +3,10 @@ import { es, whatsappUrl } from "@copy/es.js";
 import Button from "@components/Button.astro";
 
 const copy = es.callout;
+// On the contact page the visitor is already at the form: a link to it would reload the page
+// and wipe what was typed. A list of zero or one item, so the markup needs no condition.
+const path = Astro.url.pathname.replace(/\.html$/, "").replace(/\/$/, "");
+const quoteLinks = path === "/contacto" ? [] : ["/contacto"];
 ---
 
 <!-- Contact Callout -->
@@ -13,9 +17,11 @@ const copy = es.callout;
     </h2>
     <p class="callout__description">{copy.text}</p>
     <div class="callout__buttons">
-      <Button href="/contacto" variant="light">
-        {copy.primaryCta}
-      </Button>
+      {quoteLinks.map((href) => (
+        <Button href={href} variant="light">
+          {copy.primaryCta}
+        </Button>
+      ))}
       <!-- Same first message as the floating button: both links have the same name. -->
       <Button
         href={whatsappUrl(es.whatsappButton.message)}

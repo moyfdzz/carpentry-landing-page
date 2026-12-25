@@ -93,6 +93,7 @@ test("the focus goes back to the field after a send with the Enter key", async (
   page,
 }) => {
   await open(page);
+  await page.getByLabel(/qué tienes en mente/i).fill("Una mesa de 2 m.");
   await page.getByLabel("Nombre").fill("Prueba automática");
   const email = page.getByLabel("Correo electrónico");
   await email.fill("prueba@example.com");
@@ -149,6 +150,7 @@ test("the fields and the button are locked while the form sends", async ({
     await route.fulfill({ json: { success: true } });
   });
   await open(page);
+  await page.getByLabel(/qué tienes en mente/i).fill("Una mesa de 2 m.");
   await page.getByLabel("Nombre").fill("Prueba automática");
   await page.getByLabel("Correo electrónico").fill("prueba@example.com");
   await page.getByRole("button", { name: "Enviar" }).click();
@@ -180,6 +182,7 @@ test("a send with no answer gives up and says the message may have arrived", asy
   // Web3Forms never answers.
   await page.route(WEB3FORMS, () => {});
   await open(page);
+  await page.getByLabel(/qué tienes en mente/i).fill("Una mesa de 2 m.");
   await page.getByLabel("Nombre").fill("Prueba automática");
   await page.getByLabel("Correo electrónico").fill("prueba@example.com");
   await page.getByRole("button", { name: "Enviar" }).click();
@@ -281,4 +284,85 @@ test("the privacy notice page is linked from the footer and names the responsibl
   await expect(
     page.getByRole("heading", { level: 2, name: "Tus derechos ARCO" }),
   ).toBeVisible();
+});
+
+test("the message is required and its counter follows what is typed", async ({
+  page,
+}) => {
+  await open(page);
+  await page.getByLabel("Nombre").fill("Prueba automática");
+  await page.getByLabel("Correo electrónico").fill("prueba@example.com");
+  await page.getByRole("button", { name: "Enviar" }).click();
+  await expect(page.locator("#message-error")).toHaveText(
+    es.contact.form.errors.messageRequired,
+  );
+  const message = page.getByLabel(/qué tienes en mente/i);
+  await expect(message).toBeFocused();
+  const count = page.locator("#message-count");
+  await expect(count).toHaveText("0 de 1000 caracteres");
+  await message.fill("Una mesa de 2 m.");
+  await expect(count).toHaveText("16 de 1000 caracteres");
+  await expect(page.locator("#message-error")).toHaveCount(0);
+});
+
+test("the email is marked as optional when the visitor asks for WhatsApp or a call", async ({
+  page,
+}) => {
+  await open(page);
+  await expect(page.locator('label[for="email"]')).toHaveText(
+    es.contact.form.email,
+  );
+  for (const method of ["whatsapp", "phone"]) {
+    await page.getByLabel(/cómo prefieres/i).selectOption(method);
+    await expect(page.locator('label[for="email"]')).toHaveText(
+      es.contact.form.emailOptional,
+    );
+    await expect(page.locator('label[for="phone"]')).toHaveText(
+      es.contact.form.phoneRequired,
+    );
+  }
+});
+
+test("every label sits above its field and the send button starts at their left edge", async ({
+  page,
+}) => {
+  await open(page);
+  const form = page.locator("#contact-form");
+  const left = (await form.boundingBox())?.x ?? -1;
+  for (const id of [
+    "name",
+    "contact-method",
+    "email",
+    "phone",
+    "service",
+    "message",
+  ]) {
+    const label = await page.locator(`label[for="${id}"]`).boundingBox();
+    const field = await page.locator(`#${id}`).boundingBox();
+    expect(label && field && label.y + label.height <= field.y, id).toBe(true);
+    expect(Math.round(label?.x ?? 0), id).toBe(Math.round(left));
+  }
+  const button = await page
+    .getByRole("button", { name: "Enviar" })
+    .boundingBox();
+  expect(Math.round(button?.x ?? 0)).toBe(Math.round(left));
+});
+
+test("on the contact page the callout does not link to the page itself", async ({
+  page,
+}) => {
+  await open(page);
+  await page.getByLabel("Nombre").fill("Prueba automática");
+  const callout = page.locator(".callout");
+  await expect(callout.getByRole("link")).toHaveCount(1);
+  await expect(callout.getByRole("link")).toHaveAttribute(
+    "href",
+    /^https:\/\/wa\.me\//,
+  );
+  await expect(callout.locator('a[href="/contacto"]')).toHaveCount(0);
+  // On any other page it still leads to the form.
+  await page.goto("/");
+  await expect(page.locator('.callout a[href="/contacto"]')).toHaveText(
+    es.callout.primaryCta,
+  );
 });

@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import {
   CONTACT_METHODS,
   FIELD_ORDER,
-  normalizePhone,
+  MESSAGE_MAX_LENGTH,
+  counterAnnouncement,
+  internationalPhone,
   serviceFromSearch,
   validateContactForm,
 } from "../utils/contactValidation.js";
@@ -67,6 +69,10 @@ export default function ContactForm({
     /** @type {"idle" | "sending" | "success" | "error" | "unavailable" | "timeout"} */ (
       "idle"
     ),
+  );
+  // What the message counter says aloud after the last change to the message.
+  const [spoken, setSpoken] = useState(
+    /** @type {ReturnType<typeof counterAnnouncement>} */ (null),
   );
   // Counts the sends that did not work, so each one brings its message back into view.
   const [failures, setFailures] = useState(0);
@@ -144,6 +150,11 @@ export default function ContactForm({
    * @param {string} value The new value.
    */
   const update = (field, value) => {
+    if (field === "message") {
+      setSpoken(
+        counterAnnouncement(value.trim().length, values.message.trim().length),
+      );
+    }
     setValues((current) => ({ ...current, [field]: value }));
     // An old failure message would sit next to a form that may now be fine.
     setStatus((current) =>
@@ -222,7 +233,7 @@ export default function ContactForm({
           name,
           // Web3Forms uses `email` as the reply-to: an empty one is left out, not sent blank.
           ...(email && { email }),
-          ...(phone && { phone: `+52 ${normalizePhone(phone)}` }),
+          ...(phone && { phone: internationalPhone(phone) }),
           contact_method: copy.methods[values.method],
           service:
             services.find((item) => item.slug === values.service)?.name ?? "",
@@ -331,6 +342,17 @@ export default function ContactForm({
 
   const phoneRequired = values.method !== "email";
   const sending = status === "sending";
+  const messageLength = values.message.trim().length;
+  /**
+   * Fills in the numbers of a counter text.
+   * @param {string} text A text with `{count}` or `{max}`.
+   * @param {number} count The number for `{count}`.
+   * @returns {string} The text with its numbers.
+   */
+  const counted = (text, count) =>
+    text
+      .replace("{count}", String(count))
+      .replace("{max}", String(MESSAGE_MAX_LENGTH));
 
   return (
     <form
@@ -352,11 +374,11 @@ export default function ContactForm({
       </div>
 
       <div className="cf__field">
+        <label htmlFor="name">{copy.name}</label>
         <input
           type="text"
           id="name"
           name="name"
-          placeholder=" "
           autoComplete="name"
           required
           value={values.name}
@@ -364,33 +386,37 @@ export default function ContactForm({
           disabled={sending}
           {...aria("name")}
         />
-        <label htmlFor="name">{copy.name}</label>
         {error("name")}
       </div>
 
-      <div className="cf__field cf__field--select">
+      <div className="cf__field">
         <label htmlFor="contact-method">{copy.method}</label>
-        <select
-          id="contact-method"
-          name="contact_method"
-          value={values.method}
-          onChange={(event) => update("method", event.target.value)}
-          disabled={sending}
-        >
-          {CONTACT_METHODS.map((method) => (
-            <option key={method} value={method}>
-              {copy.methods[method]}
-            </option>
-          ))}
-        </select>
+        {/* The wrapper draws the arrow of the list, the same in every browser. */}
+        <div className="cf__select">
+          <select
+            id="contact-method"
+            name="contact_method"
+            value={values.method}
+            onChange={(event) => update("method", event.target.value)}
+            disabled={sending}
+          >
+            {CONTACT_METHODS.map((method) => (
+              <option key={method} value={method}>
+                {copy.methods[method]}
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
 
       <div className="cf__field">
+        <label htmlFor="email">
+          {phoneRequired ? copy.emailOptional : copy.email}
+        </label>
         <input
           type="email"
           id="email"
           name="email"
-          placeholder=" "
           autoComplete="email"
           required={!phoneRequired}
           value={values.email}
@@ -398,16 +424,17 @@ export default function ContactForm({
           disabled={sending}
           {...aria("email")}
         />
-        <label htmlFor="email">{copy.email}</label>
         {error("email")}
       </div>
 
       <div className="cf__field">
+        <label htmlFor="phone">
+          {phoneRequired ? copy.phoneRequired : copy.phone}
+        </label>
         <input
           type="tel"
           id="phone"
           name="phone"
-          placeholder=" "
           autoComplete="tel"
           inputMode="tel"
           required={phoneRequired}
@@ -416,45 +443,60 @@ export default function ContactForm({
           disabled={sending}
           {...aria("phone", "phone-hint")}
         />
-        <label htmlFor="phone">
-          {phoneRequired ? copy.phoneRequired : copy.phone}
-        </label>
         <p id="phone-hint" className="cf__hint">
           {copy.phoneHint}
         </p>
         {error("phone")}
       </div>
 
-      <div className="cf__field cf__field--select">
+      <div className="cf__field">
         <label htmlFor="service">{copy.service}</label>
-        <select
-          id="service"
-          name="service"
-          value={values.service}
-          onChange={(event) => update("service", event.target.value)}
-          disabled={sending}
-        >
-          <option value="">{copy.servicePlaceholder}</option>
-          {services.map((service) => (
-            <option key={service.slug} value={service.slug}>
-              {service.name}
-            </option>
-          ))}
-        </select>
+        <div className="cf__select">
+          <select
+            id="service"
+            name="service"
+            value={values.service}
+            onChange={(event) => update("service", event.target.value)}
+            disabled={sending}
+          >
+            <option value="">{copy.servicePlaceholder}</option>
+            {services.map((service) => (
+              <option key={service.slug} value={service.slug}>
+                {service.name}
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
 
       <div className="cf__field">
+        <label htmlFor="message">{copy.message}</label>
         <textarea
           id="message"
           name="message"
-          placeholder=" "
           rows={5}
+          required
           value={values.message}
           onChange={(event) => update("message", event.target.value)}
           disabled={sending}
           {...aria("message")}
         />
-        <label htmlFor="message">{copy.message}</label>
+        {/* Not tied to the field: a description that changes on every key would be read on
+            every key. Screen readers hear the steps of the paragraph after it. */}
+        <p
+          id="message-count"
+          className={
+            messageLength > MESSAGE_MAX_LENGTH
+              ? "cf__hint cf__count cf__count--over"
+              : "cf__hint cf__count"
+          }
+        >
+          {counted(copy.counter, messageLength)}
+        </p>
+        <p className="cf__sr-only" aria-live="polite">
+          {spoken?.kind === "left" && counted(copy.counterLeft, spoken.count)}
+          {spoken?.kind === "over" && counted(copy.counterOver, 0)}
+        </p>
         {error("message")}
       </div>
 
