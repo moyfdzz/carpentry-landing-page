@@ -467,7 +467,9 @@ export default function ContactForm({
           target="_blank"
           rel="noopener noreferrer"
         >
-          {copy.privacyLink} {copy.privacyLinkNewTab}
+          {copy.privacyLink}{" "}
+          {/* Said to screen readers only: the owner chose not to show it (CLB-40). */}
+          <span className="cf__sr-only">{copy.privacyLinkNewTab}</span>
         </a>
       </p>
 
