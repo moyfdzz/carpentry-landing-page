@@ -7,16 +7,15 @@ test.describe("about section", () => {
   // The widths are set here, so one browser project is enough.
   test.skip(({ isMobile }) => isMobile, "covered by the desktop project");
 
-  test("presents the owner by the name of the site config", async ({
-    page,
-  }) => {
+  test("presents a family business and names nobody", async ({ page }) => {
     await page.goto("/");
     const intro = page.locator("#about .about__intro");
-    await expect(intro).toContainText(site.owner);
     await expect(intro).toContainText("negocio familiar");
-    await expect(intro).toContainText(String(site.foundedYear));
-    // The name is said once, and the old count of services is gone.
-    await expect(page.locator("#about").getByText(site.owner)).toHaveCount(1);
+    await expect(intro).toContainText(`fundado en ${site.foundedYear}`);
+    // The owner chose not to be named on the home page; the old count of services is gone.
+    await expect(page.locator("main")).not.toContainText(
+      site.privacy.responsible,
+    );
     await expect(page.locator("#about .about__reason")).toHaveCount(4);
     await expect(page.locator(".about__services-count")).toHaveCount(0);
   });

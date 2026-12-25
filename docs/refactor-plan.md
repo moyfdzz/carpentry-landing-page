@@ -107,7 +107,7 @@ Status as of 2026-12-24. Keep this table up to date in each PR.
 | CLB-36 | Business facts: closing time, cities, no workshop visits | M5 · Audit 2026-12    | Done      |
 | CLB-37 | Notice that the images are illustrative                  | M5 · Audit 2026-12    | Done      |
 | CLB-38 | How we work section and FAQ answers                      | M5 · Audit 2026-12    | Done      |
-| CLB-39 | Rework the About section and name the owner              | M5 · Audit 2026-12    | In Review |
+| CLB-39 | Rework the About section                                 | M5 · Audit 2026-12    | In Review |
 | CLB-41 | Contact form reliability: slow start, timeout, errors    | M5 · Audit 2026-12    | Done      |
 | CLB-43 | 404 page                                                 | M5 · Audit 2026-12    | Done      |
 | CLB-44 | Header holds with a large browser font                   | M5 · Audit 2026-12    | Done      |

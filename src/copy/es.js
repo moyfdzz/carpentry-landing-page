@@ -195,9 +195,9 @@ export const es = {
 
   about: {
     title: "¿Por qué elegirnos?",
-    // Who is behind the business and how it works. A promise to customers: the owner approved
-    // this sentence (2026-12-24). He is the owner, not the carpenter.
-    intro: `Somos un negocio familiar de ${site.city}. ${site.owner}, el dueño, te atiende en persona desde ${site.foundedYear}. Cada mueble se hace por encargo, y vamos a tu domicilio a medir y a instalar.`,
+    // What kind of business it is and how it works. A promise to customers: the owner chose
+    // this sentence, and chose to name nobody in it (2026-12-24).
+    intro: `Somos un negocio familiar de ${site.city}, fundado en ${site.foundedYear}. Cada mueble se hace por encargo, y vamos a tu domicilio a medir y a instalar.`,
     imageAlt:
       "Mesa de trabajo con flexómetro, lápiz, formones y cepillo sobre el dibujo de un mueble",
     /**

@@ -204,10 +204,11 @@ describe("copy built from the site config", () => {
     expect(es.about.experienceTitle(25)).toBe("25+ años de oficio");
   });
 
-  it("presents the owner by name, as the owner and not as the carpenter", () => {
-    expect(es.about.intro).toContain(`${site.owner}, el dueño,`);
-    expect(es.about.intro).toContain(String(site.foundedYear));
-    expect(es.about.intro).not.toContain("carpintero");
+  it("presents a family business by its city and founding year, and names nobody", () => {
+    expect(es.about.intro).toContain(
+      `negocio familiar de ${site.city}, fundado en ${site.foundedYear}`,
+    );
+    expect(es.about.intro).not.toContain(site.privacy.responsible);
   });
 });
 

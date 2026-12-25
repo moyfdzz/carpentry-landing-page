@@ -60,8 +60,6 @@ describe("site config", () => {
 
   it("names the person responsible for the data and dates the privacy notice", () => {
     expect(site.privacy.responsible).toBe("Adán Fernández Aguilar");
-    // The owner the home page presents is, today, the same person.
-    expect(site.owner).toBe(site.privacy.responsible);
     expect(site.privacy.updated).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(Number.isNaN(Date.parse(site.privacy.updated))).toBe(false);
   });
@@ -114,7 +112,6 @@ describe("business facts live only in the config", () => {
     ...site.featuredPosts.map((post) => post.url),
     "carpinterialdb",
     site.privacy.responsible,
-    site.owner,
   ];
   const files = listFiles(srcDir).filter(
     (file) =>
