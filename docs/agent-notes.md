@@ -96,6 +96,7 @@ Say what was verified, what was not and why, and never claim something works tha
 - **Never undo an experiment with `git checkout -- <file>` or `git restore` on a file with uncommitted work**: it throws the work away. The project settings ask the owner before either runs; copy the file aside before the experiment.
 - **The permission classifier** blocks broad destructive commands (for example stopping every `python`); stop exactly what you started. History rewrites and force-pushes are never done without the owner: tell them what to type with the `!` prefix.
 - Do not edit a file by line number after another edit added lines to it: match on text. Prettier realigns Markdown tables, so a `sed` on a table row must match the new spacing.
+- **Measuring which image file the browser picked:** read the `w` of `currentSrc` in the `srcset`; `naturalWidth` comes already divided by the pixel ratio. An image cropped with `object-fit: cover` needs the pixels of its tallest side, not of its box width (the contact photo is 765 px tall, so it is drawn 612 px wide in a column of about 400). `tests/e2e/image-sizes.spec.js` does both.
 - The Bash tool has no `jq`: filter JSON with `gh ... --jq`.
 - **Memory of Claude Code** lives under `~/.claude/projects/<the project folder with dashes>/memory/`; copy the folder name from an existing path, a wrong dash creates a stray folder.
 - **Workers Builds fails right at the start** naming the build token: not a code problem. The owner picks or creates a token in the Worker, Settings, Build, API token, then retries the build.
@@ -108,4 +109,5 @@ Say what was verified, what was not and why, and never claim something works tha
 - `robots.txt` blocks the crawlers that train AI models (list in `src/utils/robots.js`) and never search engines or AI answer crawlers (CLB-18). `/.well-known/security.txt` expires 360 days after the build that wrote it: if nothing is deployed for about eleven months, redeploy `main` so it does not go stale.
 - **The e2e run installs its own Chromium** in CI (`npx playwright install --with-deps chromium`); the local `PLAYWRIGHT_CHROMIUM_PATH` is never set there.
 - Dependabot PR titles use the scope `chore(CLB-5)` so they pass commitlint; confirm the first one stays under 100 characters.
+- **After a push, the branch preview keeps serving the old build** until the Workers Builds check passes (about a minute): wait for it, and read the served CSS or HTML, before telling the owner to look.
 - Deploys are Cloudflare Workers Builds from `main` (from CLB-7). Changing the Worker connection, DNS, variables or secrets is the owner's.
