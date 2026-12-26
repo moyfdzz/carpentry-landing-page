@@ -1,1 +1,19 @@
+# Secrets first: the repository is public, so a secret must be stopped before it is in a
+# commit. gitleaks reads the staged changes with the rules of .gitleaks.toml.
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "gitleaks is not installed, so the staged changes cannot be checked for secrets." >&2
+  echo "Install it and commit again:" >&2
+  echo "  Windows: winget install Gitleaks.Gitleaks   (then open a new terminal)" >&2
+  echo "  macOS:   brew install gitleaks" >&2
+  echo "  Other:   https://github.com/gitleaks/gitleaks#installing" >&2
+  exit 1
+fi
+
+if ! gitleaks git --pre-commit --staged --redact --verbose --no-banner --config .gitleaks.toml; then
+  echo "gitleaks found what looks like a secret in the staged changes: nothing was committed." >&2
+  echo "Take it out of the file (use an environment variable) and stage the file again." >&2
+  echo "If it is not a secret, see \"Secrets\" in CONTRIBUTING.md." >&2
+  exit 1
+fi
+
 npx lint-staged

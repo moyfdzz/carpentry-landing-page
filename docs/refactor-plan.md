@@ -115,7 +115,8 @@ Status as of 2026-12-25. Keep this table up to date in each PR.
 | CLB-44 | Header holds with a large browser font                   | M5 · Audit 2026-12    | Done      |
 | CLB-45 | Home page layout fixes                                   | M5 · Audit 2026-12    | Done      |
 | CLB-46 | Right image sizes for the service cards                  | M5 · Audit 2026-12    | Done      |
-| CLB-47 | Lighthouse weight budgets                                | M5 · Audit 2026-12    | In Review |
+| CLB-47 | Lighthouse weight budgets                                | M5 · Audit 2026-12    | Done      |
+| CLB-48 | Secret scan before every commit                          | M5 · Audit 2026-12    | In Review |
 | CLB-56 | Country selector for the phone field                     | M5 · Audit 2026-12    | Done      |
 
 ## Order and dependencies
