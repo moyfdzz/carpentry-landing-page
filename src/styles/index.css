@@ -34,6 +34,21 @@
   margin-top: var(--section-gap);
 }
 
+/* Every other section sits on the beige surface, edge to edge, so the page changes color with
+   content inside each band (owner, 2026-12-26, CLB-45). */
+.about,
+.process {
+  padding-block: var(--space-8);
+  background-color: var(--color-surface);
+}
+
+@media screen and (min-width: 768px) {
+  .about,
+  .process {
+    padding-block: var(--space-9);
+  }
+}
+
 /* The two buttons of the phone menu: open (header) and close (inside the panel). */
 .menu-toggle {
   flex: none;
@@ -476,13 +491,14 @@ html:has(.nav__panel--open) {
   margin-bottom: var(--space-7);
 }
 
+/* The lines are the page color: the section itself is on the beige surface. */
 .about__reason {
   padding: var(--space-5) 0;
-  border-top: 0.1rem solid var(--color-surface);
+  border-top: 0.1rem solid var(--color-bg);
 }
 
 .about__reason:last-child {
-  border-bottom: 0.1rem solid var(--color-surface);
+  border-bottom: 0.1rem solid var(--color-bg);
 }
 
 .about__reason h3 {
@@ -651,19 +667,6 @@ html:has(.nav__panel--open) {
 }
 
 /* -------------------- Process Section -------------------- */
-/* The one section on the beige surface, edge to edge: it gives the page a change of color with
-   content inside it (owner, 2026-12-26, CLB-45). */
-.process {
-  padding-block: var(--space-8);
-  background-color: var(--color-surface);
-}
-
-@media screen and (min-width: 768px) {
-  .process {
-    padding-block: var(--space-9);
-  }
-}
-
 .process__title {
   font-size: var(--text-3xl);
   text-align: center;
