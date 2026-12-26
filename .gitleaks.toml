@@ -7,14 +7,15 @@ title = "Carpintería Lagos del Bosque"
 useDefault = true
 
 # Web3Forms access keys are UUIDs, which no default rule catches. This one flags a UUID that
-# comes up to 100 characters after a Web3Forms name, on the same line or the next ones, or that
-# is the value of a field (value="..."): gitleaks only sees the lines a commit changes, and a
-# commit that replaces a key in a hidden field changes the value line alone.
+# comes up to 100 characters after a Web3Forms name, on the same line or the next ones, and any
+# UUID written between quotes. The second part is wide on purpose: gitleaks only sees the lines
+# a commit changes, and a commit that replaces a key changes the value line alone, with the
+# name on a line it never sees (value="...", value={"..."}, or a string on its own line).
+# It has no keywords, so that it also runs on changes that hold no Web3Forms name.
 # Findings that are known and harmless are listed one by one in .gitleaksignore, by
 # fingerprint: never turn the rule off or allow a whole path.
 [[rules]]
 id = "web3forms-access-key"
-description = "UUID-shaped service key next to a Web3Forms name or as the value of a field"
-regex = '''(?i)(?:(?:web3forms|access[_-]?key)[\s\S]{0,100}?|value\s*=\s*["'])\b([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\b'''
+description = "UUID-shaped service key: after a Web3Forms name, or between quotes"
+regex = '''(?i)(?:(?:web3forms|access[_-]?key)[\s\S]{0,100}?\b|["'`])([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})(?:["'`]|\b)'''
 secretGroup = 1
-keywords = ["web3forms", "access_key", "accesskey", "access-key", "value"]
