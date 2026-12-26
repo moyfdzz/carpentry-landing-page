@@ -104,11 +104,26 @@
   /* ---- Layout ---- */
   --container-width: min(85%, 1300px);
   --container-wide: min(95%, 150rem);
+  --measure: 34em; /* the longest line of running text: about 65 to 70 characters */
+  --section-gap: 8rem; /* between two sections of a page */
   --target-size: 4.4rem; /* minimum height of a tap target */
   --logo-size: 4.4rem; /* height of the logo in the header */
-  --float-size: 5.6rem; /* the floating WhatsApp button */
+  --float-size: 4.8rem; /* the floating WhatsApp button (larger on wide screens, below) */
   --header-offset: 11rem; /* a little more than the scrolled (slimmer) header is tall */
   --z-float: 900; /* under the header, so the open menu covers it */
   --z-header: 1000;
   --z-skip: 1100; /* the "skip to content" link, over the header */
+}
+
+@media screen and (min-width: 768px) {
+  :root {
+    --section-gap: var(--space-10);
+  }
+}
+
+/* Wide screens have room beside the content for the full-size floating button. */
+@media screen and (min-width: 1024px) {
+  :root {
+    --float-size: 5.6rem;
+  }
 }

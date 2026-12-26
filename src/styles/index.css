@@ -6,18 +6,32 @@
   margin: 0 auto;
 }
 
-[class$="__container"]:not(.header__container):not(.about__container):not(
-    .callout__container
-  ) {
+/* The first block of each page starts below the fixed header. */
+.hero__container,
+.contact__container,
+.service__container,
+.privacy__container,
+.not-found__container {
   margin-top: 10rem;
 }
 
 @media screen and (min-width: 768px) {
-  [class$="__container"]:not(.header__container):not(.about__container):not(
-      .callout__container
-    ) {
+  .hero__container,
+  .contact__container,
+  .service__container,
+  .privacy__container,
+  .not-found__container {
     margin-top: 15rem;
   }
+}
+
+/* The sections of the home page: the same space between any two, and nothing else between
+   them (CLB-45). */
+.about,
+.services,
+.process,
+.FAQ {
+  margin-top: var(--section-gap);
 }
 
 /* The two buttons of the phone menu: open (header) and close (inside the panel). */
@@ -233,6 +247,7 @@ html:has(.nav__panel--open) {
   border-radius: var(--radius-pill);
   font-size: var(--text-lg);
   font-weight: 500;
+  line-height: 1.2;
   color: var(--color-text);
   transition:
     background-color var(--duration-base) var(--ease),
@@ -312,7 +327,6 @@ html:has(.nav__panel--open) {
 .hero__slogan {
   max-width: 50rem;
   font-size: var(--text-sm);
-  font-weight: 300;
   padding: 1.6rem 1.8rem;
   border: 0.1rem solid var(--color-border);
   border-radius: var(--radius-xl);
@@ -334,20 +348,15 @@ html:has(.nav__panel--open) {
 }
 
 .hero__description {
-  max-width: 125rem;
+  max-width: var(--measure);
+  margin-inline: auto;
   font-size: var(--text-base);
-  font-weight: 300;
-  text-align: justify;
-}
-
-@media screen and (min-width: 768px) {
-  .hero__description {
-    text-align: center;
-  }
+  text-wrap: pretty;
 }
 
 .hero__slogan,
-.hero__title {
+.hero__title,
+.hero__description {
   text-align: center;
 }
 
@@ -378,21 +387,6 @@ html:has(.nav__panel--open) {
 @media screen and (min-width: 768px) {
   .hero__img {
     aspect-ratio: 16 / 9;
-  }
-}
-
-/* -------------------- Section Divider -------------------- */
-.divider {
-  width: 100%;
-  height: 8rem;
-  background-color: var(--color-surface);
-  margin: 10rem 0;
-}
-
-@media screen and (min-width: 768px) {
-  .divider {
-    height: 10rem;
-    margin: 15rem 0;
   }
 }
 
@@ -522,7 +516,8 @@ html:has(.nav__panel--open) {
 }
 
 .services__description {
-  margin-top: 0.8rem;
+  max-width: var(--measure);
+  margin: 0.8rem auto 0;
   font-size: var(--text-md);
   text-align: center;
   color: var(--color-text-muted);
@@ -703,49 +698,44 @@ html:has(.nav__panel--open) {
 .process__text p {
   margin-top: var(--space-2);
   font-size: var(--text-md);
-  line-height: 1.4;
   color: var(--color-text-muted);
 }
 
 /* -------------------- FAQ Section -------------------- */
+/* A column narrow enough to read, as the steps above it. */
+.FAQ__header,
+.accordion {
+  max-width: 80rem;
+  margin-inline: auto;
+}
+
 .FAQ__header {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 2rem;
 }
 
 @media screen and (min-width: 768px) {
   .FAQ__header {
     flex-direction: row;
+    /* With a large browser font the button goes under the title instead of out of the column. */
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: end;
   }
+}
+
+/* The button of the header is a Button component: it keeps its text on one line beside the
+   title. */
+.FAQ__header .btn {
+  flex: none;
 }
 
 .FAQ__title {
   font-size: var(--text-3xl);
   font-weight: 500;
   max-width: 45rem;
-}
-
-.FAQ__button {
-  display: inline-flex;
-  align-items: center;
-  width: fit-content;
-  min-height: var(--target-size);
-  padding: 1rem 2rem;
-  color: var(--color-text);
-  background-color: transparent;
-  border: 0.1rem solid var(--color-text);
-  border-radius: var(--radius-xl);
-  cursor: pointer;
-  transition: all var(--duration-slow) var(--ease);
-}
-
-.FAQ__button:hover {
-  color: var(--color-on-primary);
-  background-color: var(--color-primary);
-  border: 0.1rem solid var(--color-primary);
 }
 
 /* No box behind a question: only a thin line between them, on the page color. */
@@ -775,6 +765,7 @@ html:has(.nav__panel--open) {
   font-size: var(--text-lg);
   font-weight: 500;
   color: var(--color-text);
+  text-wrap: balance;
   transition: all var(--duration-fast) var(--ease);
 }
 
@@ -784,7 +775,8 @@ html:has(.nav__panel--open) {
   transform: translateX(0.4rem);
 }
 
-/* content-box: the padding goes around the 1em icon instead of eating it. */
+/* The arrow points down on a closed question and up on an open one. content-box: the padding
+   goes around the 1em icon instead of eating it. */
 .accordion__icon {
   box-sizing: content-box;
   color: var(--color-text);
@@ -803,7 +795,8 @@ html:has(.nav__panel--open) {
 .answer__text {
   color: var(--color-on-primary);
   font-size: var(--text-base);
-  padding: 2rem 1rem;
+  padding: var(--space-5);
+  text-wrap: pretty;
 }
 
 /* The answer slides open where the browser can animate a height to `auto` (Chromium 129+, with
@@ -831,7 +824,7 @@ html:has(.nav__panel--open) {
 /* A rounded dark card, as on the sister site. */
 .callout {
   width: var(--container-width);
-  margin: 10rem auto 8rem;
+  margin: var(--section-gap) auto 8rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -845,7 +838,7 @@ html:has(.nav__panel--open) {
 
 @media screen and (min-width: 768px) {
   .callout {
-    margin: 15rem auto 10rem;
+    margin-bottom: 10rem;
   }
 }
 
@@ -886,6 +879,7 @@ html:has(.nav__panel--open) {
 .footer__container {
   display: grid;
   gap: 3rem;
+  margin-top: var(--space-6);
 }
 
 /* The contact details hold the long email: they take a whole row until the screen is wide
@@ -965,11 +959,8 @@ html:has(.nav__panel--open) {
   font-family: var(--font-body);
   color: inherit;
   font-size: var(--text-lg);
-}
-
-.footer__links h2 {
-  font-weight: 400;
-  /* The links under it have their own space above the text. */
+  font-weight: 600;
+  /* The links and logos under it have their own space above them. */
   margin-bottom: var(--space-3);
 }
 
@@ -997,15 +988,10 @@ html:has(.nav__panel--open) {
   transform: translateX(0.3rem);
 }
 
-.socials__section h2 {
-  margin-bottom: 1.6rem;
-}
-
 .socials {
   display: flex;
   justify-content: center;
   gap: 2.4rem;
-  margin-top: 2.4rem;
   font-size: var(--text-2xl);
 }
 

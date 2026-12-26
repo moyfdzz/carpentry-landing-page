@@ -28,13 +28,16 @@ const copy = es.whatsappButton;
 <style>
   .whatsapp-button {
     position: fixed;
-    right: max(var(--space-4), env(safe-area-inset-right));
-    bottom: max(var(--space-4), env(safe-area-inset-bottom));
+    /* Small and close to the corner on phones and tablets, where it floats over the margin of
+       the page and should cover as little of the text as it can (CLB-45). */
+    --float-offset: var(--space-2);
+    right: max(var(--float-offset), env(safe-area-inset-right));
+    bottom: max(var(--space-3), env(safe-area-inset-bottom));
     z-index: var(--z-float);
     display: grid;
     place-items: center;
     width: var(--float-size);
-    height: var(--float-size);
+    aspect-ratio: 1;
     border-radius: 50%;
     background-color: var(--color-whatsapp);
     color: var(--color-on-whatsapp);
@@ -63,10 +66,26 @@ const copy = es.whatsappButton;
     fill: currentColor;
   }
 
+  /* From tablet width the button fits in the margin of the page (7.5% of the screen, a little
+     less here to leave out a scrollbar). The margin does not grow with the browser font and
+     the button does, so its size is capped by the room there is. */
   @media screen and (min-width: 768px) {
     .whatsapp-button {
-      right: var(--space-6);
-      bottom: var(--space-6);
+      width: min(var(--float-size), 7.2vw - var(--float-offset));
+    }
+  }
+
+  @media screen and (min-width: 1024px) {
+    .whatsapp-button {
+      --float-offset: var(--space-4);
+      right: var(--float-offset);
+      bottom: var(--float-offset);
+    }
+  }
+
+  @media screen and (min-width: 1280px) {
+    .whatsapp-button {
+      --float-offset: var(--space-6);
     }
   }
 </style>
