@@ -651,6 +651,19 @@ html:has(.nav__panel--open) {
 }
 
 /* -------------------- Process Section -------------------- */
+/* The one section on the beige surface, edge to edge: it gives the page a change of color with
+   content inside it (owner, 2026-12-26, CLB-45). */
+.process {
+  padding-block: var(--space-8);
+  background-color: var(--color-surface);
+}
+
+@media screen and (min-width: 768px) {
+  .process {
+    padding-block: var(--space-9);
+  }
+}
+
 .process__title {
   font-size: var(--text-3xl);
   text-align: center;
