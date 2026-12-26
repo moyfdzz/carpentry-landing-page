@@ -491,14 +491,15 @@ html:has(.nav__panel--open) {
   margin-bottom: var(--space-7);
 }
 
-/* The lines are the page color: the section itself is on the beige surface. */
+/* The same line as between the questions: the section is on the beige surface, where a lighter
+   line could hardly be seen. */
 .about__reason {
   padding: var(--space-5) 0;
-  border-top: 0.1rem solid var(--color-bg);
+  border-top: 0.1rem solid var(--color-border);
 }
 
 .about__reason:last-child {
-  border-bottom: 0.1rem solid var(--color-bg);
+  border-bottom: 0.1rem solid var(--color-border);
 }
 
 .about__reason h3 {
