@@ -39,11 +39,13 @@ const copy = es.contact;
         <CircleCheck slot="successIcon" class="icon" />
       </ContactForm>
       <div class="contact__figure">
+        <!-- The photo is cropped to a box 765 px tall (contact.css), so it is drawn 612 px wide
+             however narrow its column is: `sizes` says that, not the width of the column. -->
         <Image
           src={contactImage}
           alt={copy.imageAlt}
-          widths={[652, 960]}
-          sizes="652px"
+          widths={[612, 960]}
+          sizes="612px"
           format="webp"
           class="contact__img"
         />

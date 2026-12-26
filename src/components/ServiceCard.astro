@@ -22,11 +22,15 @@ const image = serviceImage(service.image);
 
 <Card as="li" class="service-card">
   <div class="service-card__media">
+    <!-- `sizes` is the width of the image inside the card, worked out from the layout in
+         index.css: the container (85% of the screen, 1300 px at most), the share of it a card
+         takes (85%, 55%, a third) and the card's padding. tests/e2e/image-sizes.spec.js fails if
+         the two drift apart, so change them together. -->
     <Image
       src={image}
       alt={service.alt}
-      widths={[480, 960]}
-      sizes="(min-width: 1024px) 33vw, (min-width: 768px) 55vw, 85vw"
+      widths={[240, 320, 400, 480, 560, 640, 720, 800, 960]}
+      sizes="(min-width: 1530px) 370px, (min-width: 1024px) calc(28.33vw - 63.3px), (min-width: 768px) calc(46.75vw - 54.4px), calc(72.25vw - 56.8px)"
       format="webp"
       class="service-card__img"
     />
