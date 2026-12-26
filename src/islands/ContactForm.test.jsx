@@ -15,6 +15,11 @@ const services = [
   { slug: "muebles-a-medida", name: "Muebles a medida" },
   { slug: "reparacion-de-muebles", name: "Reparación de muebles" },
 ];
+const countries = [
+  { iso: "ES", name: "España", code: "34" },
+  { iso: "US", name: "Estados Unidos", code: "1" },
+  { iso: "MX", name: "México", code: "52" },
+];
 const whatsappUrl = "https://wa.me/520000000000";
 
 /**
@@ -38,6 +43,8 @@ function formElement(props = {}) {
       web3formsKey="test-key"
       siteName="Taller de prueba"
       services={services}
+      countries={countries}
+      defaultCountry="MX"
       whatsappUrl={whatsappUrl}
       {...props}
     />
@@ -119,6 +126,45 @@ describe("ContactForm", () => {
     expect(screen.getByLabelText(copy.emailOptional)).toHaveAttribute(
       "aria-invalid",
       "false",
+    );
+  });
+
+  it("offers the countries next to the phone, with Mexico picked", () => {
+    renderForm();
+    const list = screen.getByRole("combobox", { name: copy.phoneCountry });
+    expect(list).toHaveValue("MX");
+    expect(
+      Array.from(list.querySelectorAll("option"), (item) => item.textContent),
+    ).toEqual(["España (+34)", "Estados Unidos (+1)", "México (+52)"]);
+    // The label of the field is still the number's.
+    expect(screen.getByLabelText(copy.phone)).toHaveAttribute("type", "tel");
+  });
+
+  it("checks the phone against the picked country and sends it with that code", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ success: true }),
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    renderForm();
+    type(copy.method, "whatsapp");
+    type(copy.name, "Ana");
+    type(copy.message, "Un clóset.");
+    // Nine digits are not a Mexican number...
+    type(new RegExp(`^${copy.phoneRequired}$`), "612 34 56 78");
+    submit();
+    const phone = screen.getByLabelText(new RegExp(`^${copy.phoneRequired}$`));
+    expect(phone).toHaveAccessibleDescription(
+      `${copy.errors.phoneInvalid} ${copy.phoneHint}`,
+    );
+    expect(fetchMock).not.toHaveBeenCalled();
+    // ...but they are a Spanish one, and picking the country clears the error.
+    type(copy.phoneCountry, "ES");
+    expect(phone).toHaveAttribute("aria-invalid", "false");
+    submit();
+    await screen.findByText(copy.successTitle);
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body).phone).toBe(
+      "+34612345678",
     );
   });
 
@@ -356,6 +402,7 @@ describe("ContactForm", () => {
     early("name", "Ana López");
     early("email", "ana@example.com");
     early("phone", "8112345678");
+    early("phone-country", "US");
     early("message", "Un clóset de pino.");
     early("contact-method", "whatsapp");
     early("service", "reparacion-de-muebles");
@@ -372,6 +419,7 @@ describe("ContactForm", () => {
     expect(container.querySelector("#name")).toBeEnabled();
     expect(container.querySelector("#email")).toHaveValue("ana@example.com");
     expect(container.querySelector("#phone")).toHaveValue("8112345678");
+    expect(container.querySelector("#phone-country")).toHaveValue("US");
     expect(container.querySelector("#message")).toHaveValue(
       "Un clóset de pino.",
     );
@@ -392,7 +440,7 @@ describe("ContactForm", () => {
     expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toMatchObject({
       name: "Ana López",
       email: "ana@example.com",
-      phone: "+52 8112345678",
+      phone: "+18112345678",
       contact_method: copy.methods.whatsapp,
       service: "Reparación de muebles",
       message: "Un clóset de pino.",
@@ -417,6 +465,7 @@ describe("ContactForm", () => {
       copy.method,
       copy.email,
       copy.phone,
+      copy.phoneCountry,
       copy.service,
       copy.message,
     ].map((label) => screen.getByLabelText(label));
@@ -562,7 +611,7 @@ describe("ContactForm", () => {
         draft.intro,
         `${draft.name} Ana López`,
         `${draft.email} ana@example.com`,
-        `${draft.phone} 81 1234 5678`,
+        `${draft.phone} +52 8112345678`,
         `${draft.method} ${copy.methods.phone}`,
         `${draft.service} Muebles a medida`,
         `${draft.message} Un clóset & dos puertas.`,

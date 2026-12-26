@@ -121,6 +121,24 @@
   pointer-events: none;
 }
 
+/* The country of the phone and its number: one above the other on a phone, side by side from a
+   width where both have room. */
+.cf__phone {
+  display: grid;
+  gap: var(--space-2);
+}
+
+@media screen and (min-width: 480px) {
+  .cf__phone {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--space-3);
+  }
+}
+
+.cf__phone select {
+  text-overflow: ellipsis;
+}
+
 .cf__field textarea {
   min-height: 16rem;
   resize: vertical;

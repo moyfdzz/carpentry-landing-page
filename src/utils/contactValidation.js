@@ -28,6 +28,8 @@ export const CONTACT_METHODS = /** @type {const} */ ([
  * @property {string} email Email address; may be empty when the visitor wants a call or WhatsApp.
  * @property {string} phone Phone number as typed, with or without a country prefix, spaces or
  *   dashes.
+ * @property {string} [phoneCode] Calling code of the country picked for the phone, without `+`;
+ *   Mexico when left out.
  * @property {string} message What the visitor has in mind; required.
  * @property {ContactMethod} method How the visitor wants to be contacted.
  */
@@ -47,49 +49,92 @@ export const FIELD_ORDER = /** @type {ContactField[]} */ ([
   "message",
 ]);
 
+/** Calling code of Mexico, the country the phone field starts with. */
+const MEXICO = "52";
+
 /**
- * Cleans a phone number. Spaces, dashes, dots and parentheses are ignored. A Mexican number comes
- * back as its 10 digits, whichever way it was written: with `+52`, `52` or `0052` (and the `1`
- * that mobile numbers had after it until 2019), or with the old `044`, `045` and `01` prefixes. A
- * number of another country, written with `+` or `00` and its country code, comes back as `+` and
- * its digits.
+ * Reads a phone number as typed and gives it back whole, with its country code. Spaces, dashes,
+ * dots and parentheses are ignored.
+ *
+ * A number typed with `+` or `00` and a country code says its own country, whatever the country
+ * picked in the form. Without one, the number belongs to the picked country: for Mexico it is 10
+ * digits, also when written with `52` or with the old `044`, `045` and `01` prefixes (or the `1`
+ * that mobile numbers had after `52` until 2019); for another country, the prefix of a local call
+ * is dropped, because it is not dialled from abroad (see `nationalNumber`).
  * @param {string} value The phone number as typed.
- * @returns {string} The 10 digits, for example `8112345678`, or `+` and the digits of a number of
- *   another country; anything else comes back cleaned but not shortened, so it fails the check.
+ * @param {string} callingCode Calling code of the country picked in the form, without `+`.
+ * @returns {string} For example `+52 8112345678` or `+12125550100`; an empty string when it is
+ *   not a phone number (the E.164 standard allows 8 to 15 digits with the country code).
  */
-export function normalizePhone(value) {
-  // People of some countries write the zero of a local call after the country code, as in
-  // `+44 (0)20 …`: it is not dialled from abroad.
+function fullNumber(value, callingCode) {
+  // People of some countries write that zero after the country code, as in `+44 (0)20 …`.
   const dialled = /^\s*(\+|00)/.test(value)
     ? value.replace(/\(\s*0\s*\)/, "")
     : value;
   const cleaned = dialled.replace(/[\s().-]/g, "").replace(/^00/, "+");
-  const mexican =
-    /^\+?521?(\d{10})$/.exec(cleaned) ??
-    /^(?:04[45]|01)(\d{10})$/.exec(cleaned);
-  return mexican ? mexican[1] : cleaned;
+  if (cleaned.startsWith("+")) {
+    const mexican = /^\+521?(\d{10})$/.exec(cleaned);
+    if (mexican) return `+${MEXICO} ${mexican[1]}`;
+    // A `+52` that is still there was not followed by 10 digits.
+    return /^\+(?!52)[1-9]\d{7,14}$/.test(cleaned) ? cleaned : "";
+  }
+  if (callingCode === MEXICO) {
+    const mexican = /^(?:521?|04[45]|01)?(\d{10})$/.exec(cleaned);
+    return mexican ? `+${MEXICO} ${mexican[1]}` : "";
+  }
+  if (!/^\d+$/.test(cleaned)) return "";
+  const full = `+${callingCode}${nationalNumber(cleaned, callingCode)}`;
+  return /^\+[1-9]\d{7,14}$/.test(full) ? full : "";
+}
+
+/** Calling codes of the countries whose leading zero is part of the number, also from abroad. */
+const KEEPS_ZERO = new Set(["39", "378", "225", "242"]);
+
+/**
+ * The part of a number that follows the country code, from the digits typed for a country
+ * other than Mexico: without the prefix of a local call (a zero in most countries, an 8 in
+ * Russia and Kazakhstan), and without the country code when the visitor typed it again after
+ * picking the country.
+ * @param {string} digits The digits typed, with no `+`.
+ * @param {string} callingCode Calling code of the picked country.
+ * @returns {string} The national number.
+ */
+function nationalNumber(digits, callingCode) {
+  // The United States, Canada and the Caribbean: always 10 digits after the 1.
+  if (callingCode === "1") return digits.replace(/^1(?=\d{10}$)/, "");
+  if (callingCode === "7") return digits.replace(/^[78](?=\d{10}$)/, "");
+  if (digits.startsWith("0")) {
+    return KEEPS_ZERO.has(callingCode) ? digits : digits.slice(1);
+  }
+  // The country code typed again: what follows must still be long enough to be a number.
+  const repeated = digits.startsWith(callingCode)
+    ? digits.slice(callingCode.length)
+    : "";
+  return repeated.length >= 8 ? repeated : digits;
 }
 
 /**
- * Whether a phone number is a Mexican number of 10 digits, however it was written, or a number
- * of another country with `+` and its country code (8 to 15 digits, as the E.164 standard says).
+ * Whether a phone number is valid for the country picked in the form, or says its own country
+ * with `+` or `00` and a country code.
  * @param {string} value The phone number as typed.
+ * @param {string} [callingCode] Calling code of the picked country, without `+`; Mexico when
+ *   left out.
  * @returns {boolean} True when it is valid.
  */
-export function isValidPhone(value) {
-  const phone = normalizePhone(value);
-  // A `+52` that is still there was not followed by 10 digits.
-  return /^\d{10}$/.test(phone) || /^\+(?!52)[1-9]\d{7,14}$/.test(phone);
+export function isValidPhone(value, callingCode = MEXICO) {
+  return fullNumber(value, callingCode) !== "";
 }
 
 /**
  * A phone number with its country code, as the owner reads it in the email.
- * @param {string} value The phone number as typed; it must be valid.
- * @returns {string} For example `+52 8112345678`, or `+13055550123` for another country.
+ * @param {string} value The phone number as typed.
+ * @param {string} [callingCode] Calling code of the picked country, without `+`; Mexico when
+ *   left out.
+ * @returns {string} For example `+52 8112345678`, or `+12125550100` for another country; a
+ *   number that is not valid comes back as it was typed.
  */
-export function internationalPhone(value) {
-  const phone = normalizePhone(value);
-  return phone.startsWith("+") ? phone : `+52 ${phone}`;
+export function internationalPhone(value, callingCode = MEXICO) {
+  return fullNumber(value, callingCode) || value.trim();
 }
 
 /**
@@ -147,7 +192,9 @@ export function validateContactForm(values) {
 
   const phone = values.phone.trim();
   if (values.method !== "email" && !phone) errors.phone = "phoneRequired";
-  else if (phone && !isValidPhone(phone)) errors.phone = "phoneInvalid";
+  else if (phone && !isValidPhone(phone, values.phoneCode)) {
+    errors.phone = "phoneInvalid";
+  }
 
   const message = values.message.trim();
   if (!message) errors.message = "messageRequired";

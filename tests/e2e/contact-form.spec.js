@@ -366,3 +366,53 @@ test("on the contact page the callout does not link to the page itself", async (
     es.callout.primaryCta,
   );
 });
+
+test("the phone has a list of countries, in alphabetical order, with Mexico picked", async ({
+  page,
+}) => {
+  await open(page);
+  const list = page.getByLabel(es.contact.form.phoneCountry);
+  await expect(list).toHaveValue("MX");
+  await expect(list.locator("option:checked")).toHaveText("México (+52)");
+  const names = await list.locator("option").allTextContents();
+  expect(names.length).toBeGreaterThan(150);
+  expect(names).toContain("Estados Unidos (+1)");
+  expect(names).toContain("España (+34)");
+  const collator = new Intl.Collator("es-MX");
+  expect(names).toEqual([...names].sort(collator.compare));
+
+  // The list and the number share a row when there is room, and stack on a narrow phone.
+  const listBox = await list.boundingBox();
+  const numberBox = await page.locator("#phone").boundingBox();
+  const width = page.viewportSize()?.width ?? 0;
+  if (listBox && numberBox && width >= 480) {
+    expect(Math.round(listBox.y)).toBe(Math.round(numberBox.y));
+    expect(listBox.x + listBox.width).toBeLessThanOrEqual(numberBox.x);
+  } else if (listBox && numberBox) {
+    expect(listBox.y + listBox.height).toBeLessThanOrEqual(numberBox.y);
+  }
+  expect(listBox?.height).toBeGreaterThanOrEqual(44);
+});
+
+test("a number of another country is sent with the code of the picked country", async ({
+  page,
+}) => {
+  await open(page);
+  await page.getByLabel(/cómo prefieres/i).selectOption("whatsapp");
+  await page.getByLabel("Nombre").fill("Prueba automática");
+  await page.getByLabel(/qué tienes en mente/i).fill("Mensaje de prueba.");
+  // Not a Mexican number: with Mexico picked it is refused.
+  await page.getByLabel(/^Teléfono$/).fill("(212) 555-01");
+  await page.getByRole("button", { name: "Enviar" }).click();
+  await expect(page.locator("#phone-error")).toBeVisible();
+
+  await page.getByLabel(es.contact.form.phoneCountry).selectOption("US");
+  await expect(page.locator("#phone-error")).toHaveCount(0);
+  await page.getByLabel(/^Teléfono$/).fill("(212) 555-0100");
+  const request = page.waitForRequest(WEB3FORMS);
+  await page.getByRole("button", { name: "Enviar" }).click();
+  expect((await request).postDataJSON()).toMatchObject({
+    phone: "+12125550100",
+    contact_method: "WhatsApp",
+  });
+});
