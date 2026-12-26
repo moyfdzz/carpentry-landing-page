@@ -11,7 +11,7 @@ How changes get from an idea to production on this project. Every change follows
 3. **Commit** with [Conventional Commits](https://www.conventionalcommits.org). The scope is the ticket code and is required:
    - `feat(CLB-14): add service cards`
    - `fix(CLB-15): validate the phone number`
-   - Husky checks your message (a commit without a `CLB-N` scope is rejected) and runs ESLint and Prettier on the files you commit.
+   - Husky checks your message (a commit without a `CLB-N` scope is rejected), looks for secrets in what you staged with gitleaks (see "Secrets and personal data") and runs ESLint and Prettier on the files you commit.
 4. **Open a pull request** into `main`, using the template. The PR title must also follow Conventional Commits with the ticket scope, because it becomes the commit message when the PR is squash-merged. Write `Ticket: CLB-N` in the summary, and never write close, closes or fixes next to a ticket number: the ticket is closed by hand after the merge.
 5. **Wait for the checks.** GitHub Actions runs lint, formatting, type check, unit tests, build, end-to-end tests, Lighthouse, the PR title check and the security checks. Check visual changes on a phone, a tablet, a laptop and a desktop (390, 768, 1024, 1440 and 1920 px).
 6. **Squash and merge** once everything is green (only the owner merges). The branch is deleted afterwards. Then close the ticket and move it to Done.
@@ -52,7 +52,9 @@ If the change can affect speed or layout, also run `npm run build` and then `npm
 - Never commit secrets, tokens, keys or personal data. Read settings from environment variables and add only the **names** to `.env.example`.
 - `.env` files are ignored by Git. Real values are set in Cloudflare (Workers & Pages, the Worker, Settings, Build, Variables and secrets).
 - If you find a secret in the repository, stop, tell the owner, and rotate the credential first. Deleting it in a new commit does not remove it from the history.
-- The Security workflow runs gitleaks over the whole history. The repository is public, so anything committed is public.
+- The repository is public, so anything committed is public. [gitleaks](https://github.com/gitleaks/gitleaks) looks for secrets twice, with the rules of `.gitleaks.toml`: the pre-commit hook reads what you staged and refuses the commit if it finds one, and the Security workflow reads every commit of the pull request.
+- **Install gitleaks once**, or the hook refuses every commit and says so. On Windows: `winget install Gitleaks.Gitleaks`, then open a new terminal and check with `gitleaks version`. On macOS: `brew install gitleaks`.
+- If the hook stops a commit, take the value out of the file and stage it again. If the finding is not a secret (a made-up value in a test), change the value so it does not look like one. Only a value that is public on purpose gets a line in `.gitleaksignore`, with the owner's OK: never turn a rule off, allow a whole path or skip the hook with `--no-verify`.
 
 ## Dependencies
 

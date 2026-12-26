@@ -1,0 +1,21 @@
+# Rules of gitleaks for this repository. The pre-commit hook (.husky/pre-commit) and the
+# Security workflow both read this file.
+title = "Carpintería Lagos del Bosque"
+
+# Keep every rule that ships with gitleaks, and add ours.
+[extend]
+useDefault = true
+
+# Web3Forms access keys are UUIDs, which no default rule catches. This one flags a UUID that
+# comes up to 100 characters after a Web3Forms name, on the same line or the next ones, and any
+# UUID written between quotes. The second part is wide on purpose: gitleaks only sees the lines
+# a commit changes, and a commit that replaces a key changes the value line alone, with the
+# name on a line it never sees (value="...", value={"..."}, or a string on its own line).
+# It has no keywords, so that it also runs on changes that hold no Web3Forms name.
+# Findings that are known and harmless are listed one by one in .gitleaksignore, by
+# fingerprint: never turn the rule off or allow a whole path.
+[[rules]]
+id = "web3forms-access-key"
+description = "UUID-shaped service key: after a Web3Forms name, or between quotes"
+regex = '''(?i)(?:(?:web3forms|access[_-]?key)[\s\S]{0,100}?\b|["'`])([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})(?:["'`]|\b)'''
+secretGroup = 1

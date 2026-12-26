@@ -33,6 +33,8 @@ jobs:
       - uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # The same rules as the pre-commit hook; the accepted findings are in .gitleaksignore.
+          GITLEAKS_CONFIG: .gitleaks.toml
 
   codeql:
     name: CodeQL (JS/TS)

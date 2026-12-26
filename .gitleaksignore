@@ -1,0 +1,9 @@
+# Findings of gitleaks that are known and accepted, one fingerprint per line
+# (commit:file:rule:line). A fingerprint never holds the value. Add a line here only for a
+# value that is public on purpose; a real secret is rotated, not listed.
+
+# The two Web3Forms access keys of the old site. A Web3Forms key ships in the page by design;
+# since CLB-15 it is read from PUBLIC_WEB3FORMS_ACCESS_KEY and is no longer in the code.
+d809aae3999bd349de7ff6fbf1de3b3d250b8c76:contact.html:web3forms-access-key:122
+de65d3380471e939f70f3cd34ea8ab720f6419d9:contact.html:web3forms-access-key:123
+8a4fb726298145c9e349bea960b3dce61de80a2c:src/components/ContactSection.astro:web3forms-access-key:21
