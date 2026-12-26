@@ -23,13 +23,15 @@ body {
   color: var(--color-text);
   font-family: var(--font-body);
   font-size: var(--text-sm);
-  line-height: 1.2;
+  /* Running text; headings, buttons and the menu set their own, tighter one. */
+  line-height: 1.5;
 }
 
 h1,
 h2,
 h3 {
   font-family: var(--font-heading);
+  line-height: 1.2;
   color: var(--color-text);
 }
 

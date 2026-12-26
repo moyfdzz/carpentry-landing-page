@@ -1,6 +1,7 @@
 ---
 import { es } from "@copy/es.js";
-import ArrowUp from "lucide-static/icons/arrow-up.svg";
+import Button from "@components/Button.astro";
+import ChevronDown from "lucide-static/icons/chevron-down.svg";
 
 // Each question is a native <details>: the browser handles the keyboard, the open state and what a
 // screen reader announces, so the section needs no script and works before any JavaScript loads.
@@ -13,9 +14,9 @@ const questions = copy.questions;
   <div class="FAQ__container">
     <div class="FAQ__header">
       <h2 class="FAQ__title">{copy.title}</h2>
-      <a href="/contacto" class="FAQ__button">
+      <Button href="/contacto" variant="secondary">
         {copy.cta}
-      </a>
+      </Button>
     </div>
 
     <div class="accordion">
@@ -23,7 +24,7 @@ const questions = copy.questions;
         <details class="accordion__item">
           <summary class="accordion__link">
             <h3 class="accordion__title">{item.question}</h3>
-            <ArrowUp class="icon accordion__icon" aria-hidden="true" />
+            <ChevronDown class="icon accordion__icon" aria-hidden="true" />
           </summary>
           <div class="answer">
             <p class="answer__text">{item.answer}</p>
