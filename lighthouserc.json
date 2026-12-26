@@ -76,7 +76,7 @@
           }
         },
         {
-          "matchingUrlPattern": "^http://127\\.0\\.0\\.1:4322/servicios/",
+          "matchingUrlPattern": "^http://127\\.0\\.0\\.1:4322/servicios/restauracion-de-muebles$",
           "aggregationMethod": "median",
           "assertions": {
             "resource-summary:total:size": [
