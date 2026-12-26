@@ -1,0 +1,2 @@
+# Planted on purpose to check that CI refuses it. Not a real key.
+PUBLIC_WEB3FORMS_ACCESS_KEY=e69b7617-cf3d-4e29-911e-3029ee5f09cd
