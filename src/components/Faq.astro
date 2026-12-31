@@ -5,6 +5,8 @@ import ChevronDown from "lucide-static/icons/chevron-down.svg";
 
 // Each question is a native <details>: the browser handles the keyboard, the open state and what a
 // screen reader announces, so the section needs no script and works before any JavaScript loads.
+// They share no `name`: closing the open question above the one just tapped moved the tapped one
+// out of the screen on a phone (CLB-59), so several can stay open.
 const copy = es.faq;
 const questions = copy.questions;
 ---
