@@ -215,6 +215,26 @@
   overflow: hidden;
 }
 
+/* The captcha (CLB-49): hCaptcha draws its widget in this box once the visitor touches the
+   form. Empty until then, and out of the layout, so it adds no gap above the notice. */
+.cf__captcha:empty {
+  display: none;
+}
+
+/* Its error, close under the widget. Always in the page, like the status under the button, so
+   screen readers already know the region when the error appears. */
+.cf__captcha-error:empty {
+  position: absolute;
+}
+
+.cf__captcha-error:not(:empty) {
+  margin-top: calc(var(--space-2) - var(--space-5));
+}
+
+.cf__captcha-error .cf__error {
+  margin-top: 0;
+}
+
 /* Looks like the primary Button; that component is Astro and cannot render inside React. */
 .cf__submit {
   display: inline-flex;

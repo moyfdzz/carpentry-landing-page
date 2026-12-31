@@ -82,7 +82,7 @@ Las imágenes listas para subir están en `docs/brand/social/`. Súbelas tal cua
 
 | Archivo                          | Tamaño    | Dónde se sube                                                        |
 | -------------------------------- | --------- | -------------------------------------------------------------------- |
-| `perfil-1080.png`                | 1080×1080 | Foto de perfil de Facebook, Instagram y WhatsApp Business            |
+| `perfil-1080.png`                | 1080×1080 | Foto de perfil de Facebook, Instagram y WhatsApp                     |
 | `google-logo-720.png`            | 720×720   | Logo del Perfil de Negocio de Google                                 |
 | `facebook-portada-1640x624.jpg`  | 1640×624  | Foto de portada de la página de Facebook                             |
 | `google-portada-1024x576.jpg`    | 1024×576  | Foto de portada del Perfil de Negocio de Google                      |

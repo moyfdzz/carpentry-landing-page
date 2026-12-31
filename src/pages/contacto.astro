@@ -4,7 +4,20 @@ import ContactSection from "@components/ContactSection.astro";
 import { site } from "@config/site.js";
 import { es } from "@copy/es.js";
 import { buildBreadcrumbs } from "@utils/seo.js";
+import { CAPTCHA_ORIGINS } from "@utils/captcha.js";
 import "../styles/contact.css";
+
+// The captcha of the form (CLB-49) loads a script, a frame and styles from hCaptcha and calls
+// it: this page alone allows those origins, on top of the policy of astro.config.mjs. The
+// other pages keep the site-wide one, without them. A style source given here takes the place
+// of Astro's own ('self'), so the site itself is named again first.
+Astro.csp?.insertStyleResource("'self'");
+for (const origin of CAPTCHA_ORIGINS) {
+  Astro.csp?.insertScriptResource(origin);
+  Astro.csp?.insertStyleResource(origin);
+}
+Astro.csp?.insertDirective(`frame-src ${CAPTCHA_ORIGINS.join(" ")}`);
+Astro.csp?.insertDirective(`connect-src ${CAPTCHA_ORIGINS.join(" ")}`);
 
 const jsonLd = [
   buildBreadcrumbs(

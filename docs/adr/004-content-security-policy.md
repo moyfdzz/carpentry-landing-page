@@ -16,6 +16,7 @@ The site had no security headers. Astro writes a few inline scripts and styles o
 - HSTS has no `includeSubDomains` or `preload`; `preload` is hard to undo. With the domain in place the owner kept it that way for now (2026-11-26, CLB-25).
 - Markdown syntax highlighting (Shiki) is off: the site has no code blocks, and Shiki's inline styles break the policy.
 - `tests/e2e/security-headers.spec.js` checks the headers, rejects `'unsafe-inline'` in the page policy, fails on any CSP violation of each page, and sends the contact form to make sure Web3Forms stays allowed.
+- **A page can allow more than the site-wide policy** (2026-12-31, CLB-49). The captcha of the contact form needs hCaptcha's origins (`https://hcaptcha.com` and `https://*.hcaptcha.com`, the two its documentation asks for, in `script-src`, `frame-src`, `style-src` and `connect-src`). `src/pages/contacto.astro` adds them to its own `<meta>` policy with `Astro.csp`; every other page keeps the policy above, without them, and a test checks both. The header of `public/_headers` cannot vary by page, so its `connect-src` names hCaptcha for every response; on the other pages the `<meta>` policy still refuses it, because browsers enforce both.
 
 ## Consequences
 

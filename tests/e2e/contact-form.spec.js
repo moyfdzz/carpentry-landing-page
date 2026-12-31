@@ -1,12 +1,14 @@
 import { expect, test } from "@playwright/test";
 import { site } from "../../src/config/site.js";
 import { es } from "../../src/copy/es.js";
+import { captchaCheckbox, mockCaptcha, passCaptcha } from "./captcha-mock.js";
 
 const WEB3FORMS = "https://api.web3forms.com/submit";
 
 // No test sends a real message: every request to Web3Forms is answered here, and the build of
-// the suite uses a fake key (playwright.config.js).
+// the suite uses a fake key (playwright.config.js). hCaptcha is answered here too.
 test.beforeEach(async ({ page }) => {
+  await mockCaptcha(page);
   page.on("dialog", () => {
     throw new Error("The form must not use alert(), confirm() or prompt().");
   });
@@ -70,6 +72,7 @@ test("a valid form is sent as JSON and confirmed in a dialog", async ({
   await page.getByLabel(/^Teléfono$/).fill("+52 81 1234 5678");
   await page.getByLabel(/qué tienes en mente/i).fill("Mensaje de prueba.");
 
+  await passCaptcha(page);
   const request = page.waitForRequest(WEB3FORMS);
   await page.getByRole("button", { name: "Enviar" }).click();
   const body = (await request).postDataJSON();
@@ -80,6 +83,7 @@ test("a valid form is sent as JSON and confirmed in a dialog", async ({
     contact_method: "WhatsApp",
     service: "Reparación de muebles",
     botcheck: false,
+    "h-captcha-response": "mock-token-1",
   });
 
   const dialog = page.getByRole("dialog", { name: "¡Mensaje enviado!" });
@@ -97,6 +101,7 @@ test("the focus goes back to the field after a send with the Enter key", async (
   await page.getByLabel("Nombre").fill("Prueba automática");
   const email = page.getByLabel("Correo electrónico");
   await email.fill("prueba@example.com");
+  await passCaptcha(page);
   // The field is locked while the form sends, so it loses the focus.
   await email.press("Enter");
   const dialog = page.getByRole("dialog", { name: "¡Mensaje enviado!" });
@@ -115,6 +120,7 @@ test("a failed send offers WhatsApp", async ({ page }) => {
   await page.getByLabel("Nombre").fill("Prueba automática");
   await page.getByLabel("Correo electrónico").fill("prueba@example.com");
   await page.getByLabel(/qué tienes en mente/i).fill("Una mesa de 2 m.");
+  await passCaptcha(page);
   await page.getByRole("button", { name: "Enviar" }).click();
   const message = page.getByRole("status").locator("p");
   await expect(message).toContainText("No pudimos enviar tu mensaje.");
@@ -153,6 +159,7 @@ test("the fields and the button are locked while the form sends", async ({
   await page.getByLabel(/qué tienes en mente/i).fill("Una mesa de 2 m.");
   await page.getByLabel("Nombre").fill("Prueba automática");
   await page.getByLabel("Correo electrónico").fill("prueba@example.com");
+  await passCaptcha(page);
   await page.getByRole("button", { name: "Enviar" }).click();
 
   await expect(page.getByRole("button", { name: "Enviando…" })).toBeDisabled();
@@ -185,6 +192,7 @@ test("a send with no answer gives up and says the message may have arrived", asy
   await page.getByLabel(/qué tienes en mente/i).fill("Una mesa de 2 m.");
   await page.getByLabel("Nombre").fill("Prueba automática");
   await page.getByLabel("Correo electrónico").fill("prueba@example.com");
+  await passCaptcha(page);
   await page.getByRole("button", { name: "Enviar" }).click();
   await expect(page.getByRole("button", { name: "Enviando…" })).toBeDisabled();
 
@@ -409,10 +417,159 @@ test("a number of another country is sent with the code of the picked country", 
   await page.getByLabel(es.contact.form.phoneCountry).selectOption("US");
   await expect(page.locator("#phone-error")).toHaveCount(0);
   await page.getByLabel(/^Teléfono$/).fill("(212) 555-0100");
+  await passCaptcha(page);
   const request = page.waitForRequest(WEB3FORMS);
   await page.getByRole("button", { name: "Enviar" }).click();
   expect((await request).postDataJSON()).toMatchObject({
     phone: "+12125550100",
     contact_method: "WhatsApp",
   });
+});
+
+test("the captcha is loaded at the first touch of the form, not before", async ({
+  page,
+}) => {
+  const captcha = await mockCaptcha(page);
+  /** @type {string[]} */
+  const asked = [];
+  page.on("request", (request) => {
+    if (request.url().includes("hcaptcha")) asked.push(request.url());
+  });
+  await open(page);
+  await page.waitForLoadState("networkidle");
+  expect(asked).toEqual([]);
+  await expect(page.locator("#contact-form .cf__captcha")).toBeHidden();
+
+  await page.getByLabel("Nombre").focus();
+  const checkbox = captchaCheckbox(page);
+  await expect(checkbox).toBeVisible();
+  expect(captcha.scripts()).toBe(1);
+  // In Spanish, the language of the page, whatever the browser is set to.
+  expect(new URL(asked[0]).searchParams.get("hl")).toBe("es");
+
+  // Above the notice and the send button, and reachable with the keyboard.
+  const frame = await page.locator("#contact-form .cf__captcha").boundingBox();
+  const note = await page.locator("#contact-form .cf__note").boundingBox();
+  expect(frame && note && frame.y + frame.height <= note.y).toBe(true);
+  await page.getByLabel(/qué tienes en mente/i).focus();
+  await page.keyboard.press("Tab");
+  await expect(checkbox).toBeFocused();
+  await page.keyboard.press("Space");
+  await expect(checkbox).toBeChecked();
+  expect(captcha.scripts()).toBe(1);
+});
+
+test("the form is not sent without the answer of the captcha", async ({
+  page,
+}) => {
+  let sends = 0;
+  page.on("request", (request) => {
+    if (request.url() === WEB3FORMS) sends += 1;
+  });
+  await open(page);
+  await page.getByLabel("Nombre").fill("Prueba automática");
+  await page.getByLabel("Correo electrónico").fill("prueba@example.com");
+  await page.getByLabel(/qué tienes en mente/i).fill("Una mesa de 2 m.");
+  await page.getByRole("button", { name: "Enviar" }).click();
+
+  const error = page.getByRole("alert");
+  await expect(error).toHaveText(es.contact.form.captchaRequired);
+  await expect(error).toBeInViewport();
+  await expect(page.locator("#contact-form .cf__captcha")).toBeInViewport();
+  expect(sends).toBe(0);
+  await expect(page.getByLabel("Nombre")).toHaveValue("Prueba automática");
+
+  await passCaptcha(page);
+  await expect(error).toBeEmpty();
+  await page.getByRole("button", { name: "Enviar" }).click();
+  await expect(
+    page.getByRole("dialog", { name: "¡Mensaje enviado!" }),
+  ).toBeVisible();
+  expect(sends).toBe(1);
+});
+
+test("one answer of the captcha is good for one send", async ({ page }) => {
+  await page.unroute(WEB3FORMS);
+  /** @type {unknown[]} */
+  const tokens = [];
+  await page.route(WEB3FORMS, (route) => {
+    tokens.push(route.request().postDataJSON()["h-captcha-response"]);
+    return route.fulfill({ status: 500, json: { success: false } });
+  });
+  await open(page);
+  await page.getByLabel("Nombre").fill("Prueba automática");
+  await page.getByLabel("Correo electrónico").fill("prueba@example.com");
+  await page.getByLabel(/qué tienes en mente/i).fill("Una mesa de 2 m.");
+  await passCaptcha(page);
+  await page.getByRole("button", { name: "Enviar" }).click();
+  await expect(page.getByRole("status").locator("p")).toContainText(
+    "No pudimos enviar tu mensaje.",
+  );
+
+  // The box is empty again, and a send without ticking it goes nowhere.
+  await expect(captchaCheckbox(page)).not.toBeChecked();
+  await page.getByRole("button", { name: "Enviar" }).click();
+  await expect(page.getByRole("alert")).toHaveText(
+    es.contact.form.captchaRequired,
+  );
+  await passCaptcha(page);
+  await page.getByRole("button", { name: "Enviar" }).click();
+  await expect.poll(() => tokens).toEqual(["mock-token-1", "mock-token-2"]);
+});
+
+test("a captcha that cannot load offers WhatsApp with what the visitor wrote", async ({
+  page,
+}) => {
+  let sends = 0;
+  page.on("request", (request) => {
+    if (request.url() === WEB3FORMS) sends += 1;
+  });
+  await mockCaptcha(page, { blocked: true });
+  await open(page);
+  await page.getByLabel("Nombre").fill("Prueba automática");
+  await page.getByLabel("Correo electrónico").fill("prueba@example.com");
+  await page.getByLabel(/qué tienes en mente/i).fill("Una mesa de 2 m.");
+  await page.getByRole("button", { name: "Enviar" }).click();
+
+  const message = page.getByRole("status").locator("p");
+  await expect(message).toContainText(es.contact.form.captchaFailure);
+  await expect(message).toBeFocused();
+  await expect(message).toBeInViewport({ ratio: 1 });
+  const href = await message
+    .getByRole("link", { name: /WhatsApp/ })
+    .getAttribute("href");
+  const url = new URL(href ?? "");
+  expect(url.origin + url.pathname).toBe(`https://wa.me/${site.whatsapp}`);
+  expect(url.searchParams.get("text")).toContain("Mensaje: Una mesa de 2 m.");
+  expect(sends).toBe(0);
+  await expect(page.getByLabel("Nombre")).toHaveValue("Prueba automática");
+
+  // The blocker is off: the next try loads the captcha and the form works.
+  await mockCaptcha(page);
+  await page.getByRole("button", { name: "Enviar" }).click();
+  await passCaptcha(page);
+  await page.getByRole("button", { name: "Enviar" }).click();
+  await expect(
+    page.getByRole("dialog", { name: "¡Mensaje enviado!" }),
+  ).toBeVisible();
+});
+
+test("the captcha fits in the form of a 320 px phone", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await open(page);
+  await page.getByLabel("Nombre").focus();
+  await expect(captchaCheckbox(page)).toBeVisible();
+  const frame = page.locator("#contact-form .cf__captcha iframe");
+  const form = await page.locator("#contact-form").boundingBox();
+  const box = await frame.boundingBox();
+  expect(box && form && box.x + box.width <= form.x + form.width + 0.5).toBe(
+    true,
+  );
+  expect(
+    await page.evaluate(
+      () =>
+        document.documentElement.scrollWidth <=
+        document.documentElement.clientWidth,
+    ),
+  ).toBe(true);
 });

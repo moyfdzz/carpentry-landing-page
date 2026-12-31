@@ -8,7 +8,60 @@ import {
 } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { es } from "../copy/es.js";
+import {
+  CAPTCHA_FIELD,
+  CAPTCHA_SITE_KEY,
+  loadCaptcha,
+} from "../utils/captcha.js";
 import ContactForm from "./ContactForm.jsx";
+
+// No test loads hCaptcha: the loader is replaced, and each test says how the captcha behaves.
+vi.mock("../utils/captcha.js", async (importOriginal) => ({
+  ...(await importOriginal()),
+  loadCaptcha: vi.fn(),
+}));
+
+/** @typedef {import("../utils/captcha.js").CaptchaOptions} CaptchaOptions */
+
+/**
+ * A stand-in for hCaptcha. It draws a frame, as the real one does, and keeps what the form
+ * asked for, so a test can answer as the visitor or as hCaptcha would.
+ * @param {object} [behaviour] How it behaves.
+ * @param {boolean} [behaviour.passes] True (the default) for a visitor who has already passed:
+ *   the answer is there as soon as the widget is drawn, and again after each send.
+ * @returns {{ render: import("vitest").Mock, reset: import("vitest").Mock,
+ *   options: () => CaptchaOptions }} The stand-in.
+ */
+function fakeCaptcha({ passes = true } = {}) {
+  /** @type {CaptchaOptions | undefined} */
+  let asked;
+  let answers = 0;
+  const answer = () => asked?.callback(`test-token-${++answers}`);
+  const api = {
+    render: vi.fn(
+      /**
+       * @param {HTMLElement} box Where to draw.
+       * @param {CaptchaOptions} options What the form asked for.
+       * @returns {string} The id of the widget.
+       */
+      (box, options) => {
+        asked = options;
+        box.append(document.createElement("iframe"));
+        if (passes) answer();
+        return "widget-1";
+      },
+    ),
+    reset: vi.fn(() => {
+      if (passes) answer();
+    }),
+    options: () => {
+      if (!asked) throw new Error("The captcha was never drawn.");
+      return asked;
+    },
+  };
+  vi.mocked(loadCaptcha).mockResolvedValue(api);
+  return api;
+}
 
 const copy = es.contact.form;
 const services = [
@@ -65,6 +118,8 @@ const submit = () =>
 
 beforeEach(() => {
   window.history.replaceState(null, "", "/contacto");
+  vi.mocked(loadCaptcha).mockReset();
+  fakeCaptcha();
 });
 
 afterEach(() => {
@@ -280,6 +335,7 @@ describe("ContactForm", () => {
       service: "Muebles a medida",
       message: "Un clóset.",
       botcheck: false,
+      [CAPTCHA_FIELD]: "test-token-1",
     });
     expect(screen.getByLabelText(copy.name)).toHaveValue("");
   });
@@ -469,7 +525,10 @@ describe("ContactForm", () => {
       copy.service,
       copy.message,
     ].map((label) => screen.getByLabelText(label));
-    for (const field of fields) expect(field).toBeDisabled();
+    // The form waits for the captcha before it locks, so not in the same instant.
+    await waitFor(() => {
+      for (const field of fields) expect(field).toBeDisabled();
+    });
     expect(screen.getByRole("button", { name: copy.sending })).toBeDisabled();
 
     answer({ ok: false, json: async () => ({ success: false }) });
@@ -678,5 +737,255 @@ describe("ContactForm", () => {
       expect(screen.getByRole("status")).not.toBeEmptyDOMElement(),
     );
     expect(ownText()).toBe("");
+  });
+});
+
+describe("ContactForm captcha", () => {
+  /**
+   * Fills in a form that passes the validation.
+   */
+  const fill = () => {
+    type(copy.name, "Ana");
+    type(copy.email, "ana@example.com");
+    type(copy.message, "Un clóset.");
+  };
+
+  /**
+   * Replaces `fetch` with one that answers as Web3Forms does.
+   * @param {boolean} [success] False for an answer that says the send failed.
+   * @returns {import("vitest").Mock} The replacement.
+   */
+  const stubFetch = (success = true) => {
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: success,
+      json: async () => ({ success }),
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    return fetchMock;
+  };
+
+  it("is not loaded until the visitor touches the form", async () => {
+    const captcha = fakeCaptcha();
+    const { container } = renderForm();
+    expect(loadCaptcha).not.toHaveBeenCalled();
+    expect(container.querySelector(".cf__captcha")).toBeEmptyDOMElement();
+
+    fireEvent.focus(screen.getByLabelText(copy.name));
+    await waitFor(() => expect(captcha.render).toHaveBeenCalledTimes(1));
+    const [box, options] = captcha.render.mock.calls[0];
+    expect(box).toBe(container.querySelector(".cf__captcha"));
+    expect(options.sitekey).toBe(CAPTCHA_SITE_KEY);
+
+    // However much the visitor does next, it is loaded and drawn once.
+    fireEvent.pointerDown(screen.getByLabelText(copy.message));
+    fill();
+    await act(async () => {});
+    expect(loadCaptcha).toHaveBeenCalledTimes(1);
+    expect(captcha.render).toHaveBeenCalledTimes(1);
+  });
+
+  it("is drawn before the privacy notice and the send button", async () => {
+    const { container } = renderForm();
+    fireEvent.focus(screen.getByLabelText(copy.name));
+    const frame = await waitFor(() => {
+      const found = container.querySelector(".cf__captcha iframe");
+      expect(found).not.toBeNull();
+      return /** @type {HTMLIFrameElement} */ (found);
+    });
+    const button = screen.getByRole("button", { name: copy.submit });
+    expect(
+      frame.compareDocumentPosition(button) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(
+      screen.getByLabelText(copy.message).compareDocumentPosition(frame) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+  });
+
+  it("does not send without the answer of the captcha, and says what is missing", async () => {
+    const fetchMock = stubFetch();
+    const captcha = fakeCaptcha({ passes: false });
+    const { container } = renderForm();
+    fill();
+    submit();
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      copy.captchaRequired,
+    );
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(container.querySelector(".cf__captcha iframe")).toHaveFocus();
+    // What the visitor wrote is still there.
+    expect(screen.getByLabelText(copy.message)).toHaveValue("Un clóset.");
+
+    // The visitor passes: the error goes away and the next send carries the answer.
+    act(() => captcha.options().callback("token-of-the-visitor"));
+    expect(screen.getByRole("alert")).toBeEmptyDOMElement();
+    submit();
+    expect(await screen.findByText(copy.successTitle)).toBeInTheDocument();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body)[CAPTCHA_FIELD]).toBe(
+      "token-of-the-visitor",
+    );
+  });
+
+  it("asks for a new answer after each send: one answer is good for one send", async () => {
+    const fetchMock = stubFetch(false);
+    const captcha = fakeCaptcha({ passes: false });
+    renderForm();
+    fill();
+    await waitFor(() => expect(captcha.render).toHaveBeenCalled());
+    act(() => captcha.options().callback("first"));
+    submit();
+    await waitFor(() =>
+      expect(screen.getByRole("status")).toHaveTextContent(copy.failure),
+    );
+    expect(captcha.reset).toHaveBeenCalledWith("widget-1");
+
+    submit();
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      copy.captchaRequired,
+    );
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([
+    ["expires", "expired-callback"],
+    ["is left open too long", "chalexpired-callback"],
+  ])(
+    "does not send an answer that %s",
+    async (_case, /** @type {string} */ event) => {
+      const fetchMock = stubFetch();
+      const captcha = fakeCaptcha();
+      renderForm();
+      fill();
+      await waitFor(() => expect(captcha.render).toHaveBeenCalled());
+      const options = /** @type {Record<string, () => void>} */ (
+        /** @type {unknown} */ (captcha.options())
+      );
+      act(() => options[event]());
+      submit();
+      expect(await screen.findByRole("alert")).toHaveTextContent(
+        copy.captchaRequired,
+      );
+      expect(fetchMock).not.toHaveBeenCalled();
+    },
+  );
+
+  it("offers WhatsApp, with what the visitor wrote, when the captcha cannot load", async () => {
+    const fetchMock = stubFetch();
+    vi.mocked(loadCaptcha).mockRejectedValue(new Error("blocked"));
+    renderForm();
+    fill();
+    submit();
+
+    const status = screen.getByRole("status");
+    await waitFor(() => expect(status).toHaveTextContent(copy.captchaFailure));
+    expect(fetchMock).not.toHaveBeenCalled();
+    const link = screen.getByRole("link", { name: copy.whatsappCta });
+    const text = new URL(link.getAttribute("href") ?? "").searchParams.get(
+      "text",
+    );
+    expect(text).toContain("Un clóset.");
+    expect(status.querySelector("p")).toHaveFocus();
+
+    // The captcha loads at the next try (the connection is back): the form works again.
+    const captcha = fakeCaptcha();
+    submit();
+    expect(await screen.findByText(copy.successTitle)).toBeInTheDocument();
+    expect(captcha.render).toHaveBeenCalledTimes(1);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("offers WhatsApp when the captcha says it cannot work", async () => {
+    const fetchMock = stubFetch();
+    const captcha = fakeCaptcha({ passes: false });
+    renderForm();
+    fill();
+    await waitFor(() => expect(captcha.render).toHaveBeenCalled());
+    act(() => captcha.options()["error-callback"]("rate-limited"));
+    submit();
+    await waitFor(() =>
+      expect(screen.getByRole("status")).toHaveTextContent(copy.captchaFailure),
+    );
+    expect(fetchMock).not.toHaveBeenCalled();
+
+    // The widget starts again, so the next try is a fresh one: it asks for the box, and the
+    // visitor who ticks it can send.
+    expect(captcha.reset).toHaveBeenCalledWith("widget-1");
+    submit();
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      copy.captchaRequired,
+    );
+    act(() => captcha.options().callback("after-the-error"));
+    submit();
+    expect(await screen.findByText(copy.successTitle)).toBeInTheDocument();
+  });
+
+  it("does not ask again for a blocked script at every key, only when the visitor sends", async () => {
+    stubFetch();
+    vi.mocked(loadCaptcha).mockRejectedValue(new Error("blocked"));
+    renderForm();
+    fireEvent.focus(screen.getByLabelText(copy.name));
+    await act(async () => {});
+    fill();
+    fireEvent.pointerDown(screen.getByLabelText(copy.message));
+    type(copy.message, "Un clóset de tres puertas.");
+    await act(async () => {});
+    expect(loadCaptcha).toHaveBeenCalledTimes(1);
+
+    submit();
+    await waitFor(() =>
+      expect(screen.getByRole("status")).toHaveTextContent(copy.captchaFailure),
+    );
+    expect(loadCaptcha).toHaveBeenCalledTimes(2);
+  });
+
+  it("says it is working, and takes no second press, while it waits for the captcha", async () => {
+    const fetchMock = stubFetch();
+    /** @type {(api: import("../utils/captcha.js").CaptchaApi) => void} */
+    let arrive = () => {};
+    vi.mocked(loadCaptcha).mockReturnValue(
+      new Promise((resolve) => (arrive = resolve)),
+    );
+    renderForm();
+    fill();
+    submit();
+    const button = await screen.findByRole("button", { name: copy.sending });
+    expect(button).toBeDisabled();
+    expect(screen.getByLabelText(copy.name)).toBeDisabled();
+    fireEvent.submit(/** @type {HTMLFormElement} */ (button.closest("form")));
+
+    // The captcha arrives, with its box not ticked: the form is free again and asks for it.
+    const captcha = fakeCaptcha({ passes: false });
+    await act(async () => arrive(captcha));
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      copy.captchaRequired,
+    );
+    expect(screen.getByRole("button", { name: copy.submit })).toBeEnabled();
+    expect(screen.getByLabelText(copy.name)).toBeEnabled();
+    expect(captcha.render).toHaveBeenCalledTimes(1);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("is never loaded by a form that has no key and cannot send", async () => {
+    renderForm({ web3formsKey: "" });
+    fill();
+    submit();
+    await waitFor(() =>
+      expect(screen.getByRole("status")).toHaveTextContent(copy.unavailable),
+    );
+    expect(loadCaptcha).not.toHaveBeenCalled();
+  });
+
+  it("asks for the compact widget when the form is narrower than the normal one", async () => {
+    const captcha = fakeCaptcha();
+    const { container } = renderForm();
+    const form = /** @type {HTMLFormElement} */ (
+      container.querySelector("form")
+    );
+    Object.defineProperty(form, "clientWidth", { value: 280 });
+    fireEvent.focus(screen.getByLabelText(copy.name));
+    await waitFor(() => expect(captcha.render).toHaveBeenCalled());
+    expect(captcha.render.mock.calls[0][1].size).toBe("compact");
   });
 });

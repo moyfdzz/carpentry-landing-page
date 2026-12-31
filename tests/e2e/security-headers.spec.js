@@ -1,6 +1,8 @@
 import { expect, test } from "@playwright/test";
 import { notFoundPath } from "./not-found-path.js";
 import { sampleServicePath } from "./service-paths.js";
+import { mockCaptcha, passCaptcha } from "./captcha-mock.js";
+import { CAPTCHA_ORIGINS } from "../../src/utils/captcha.js";
 
 const PAGES = [
   "/",
@@ -10,6 +12,7 @@ const PAGES = [
   notFoundPath,
 ];
 const WEB3FORMS = "https://api.web3forms.com/submit";
+const CAPTCHA = [...CAPTCHA_ORIGINS];
 
 // Collects every CSP violation of the page, from both the <meta> policy and the header.
 test.beforeEach(async ({ page }) => {
@@ -44,7 +47,11 @@ for (const path of PAGES) {
     const headers = response?.headers() ?? {};
     const policy = headers["content-security-policy"] ?? "";
     expect(policy).toContain("frame-ancestors 'none'");
-    expect(policy).toContain("connect-src 'self' https://api.web3forms.com");
+    // hCaptcha is named here for every page: the page policy is the one that keeps it to
+    // /contacto (next test).
+    expect(policy).toContain(
+      `connect-src 'self' https://api.web3forms.com ${CAPTCHA.join(" ")}`,
+    );
     // Without Astro's hashes, these would block its inline scripts and styles.
     expect(policy).not.toMatch(/(default|script|style)-src/);
     expect(headers["strict-transport-security"]).toMatch(/max-age=\d{7,}/);
@@ -62,10 +69,32 @@ for (const path of PAGES) {
       .locator('meta[http-equiv="content-security-policy"]')
       .getAttribute("content");
     expect(policy).toContain("default-src 'self'");
-    // The site itself, Cloudflare Web Analytics and the hashes of Astro's inline code only.
-    expect(policy).toMatch(
-      /script-src 'self' https:\/\/static\.cloudflareinsights\.com( 'sha256-[^']+')*;/,
+    // The site itself, Cloudflare Web Analytics and the hashes of Astro's inline code only;
+    // on the contact page, hCaptcha too, for the captcha of the form (CLB-49).
+    const scripts = (policy?.match(/script-src ([^;]*);/)?.[1] ?? "")
+      .split(" ")
+      .filter((source) => !source.startsWith("'sha256-"));
+    expect(scripts.sort()).toEqual(
+      [
+        "'self'",
+        "https://static.cloudflareinsights.com",
+        ...(path === "/contacto" ? CAPTCHA : []),
+      ].sort(),
     );
+    if (path === "/contacto") {
+      expect(policy).toContain(`frame-src ${CAPTCHA.join(" ")}`);
+      expect(policy).toContain(
+        `connect-src 'self' https://api.web3forms.com ${CAPTCHA.join(" ")}`,
+      );
+      expect(policy).toMatch(
+        new RegExp(
+          `style-src 'self' ${CAPTCHA.join(" ").replaceAll("*", "\\*")}`,
+        ),
+      );
+    } else {
+      // No other page lets hCaptcha in.
+      expect(policy).not.toContain("hcaptcha");
+    }
     expect(policy).not.toContain("unsafe-inline");
     expect(policy).not.toContain("unsafe-eval");
     // Scroll down step by step so every lazy image and the carousel come into view and run.
@@ -108,7 +137,12 @@ test("the CSP lets Cloudflare Web Analytics run and report", async ({
   expect(await violations(page)).toEqual([]);
 });
 
-test("the CSP lets the contact form reach Web3Forms", async ({ page }) => {
+test("the CSP lets the contact form load its captcha and reach Web3Forms", async ({
+  page,
+}) => {
+  await mockCaptcha(page);
+  // The stand-in calls hCaptcha as the real script does: blocked, it would never get here.
+  const call = page.waitForRequest("https://api.hcaptcha.com/**");
   await page.route(WEB3FORMS, (route) =>
     route.fulfill({ json: { success: true } }),
   );
@@ -118,8 +152,10 @@ test("the CSP lets the contact form reach Web3Forms", async ({ page }) => {
   await page.getByLabel("Nombre").fill("Prueba automática");
   await page.getByLabel("Correo electrónico").fill("prueba@example.com");
   await page.getByLabel(/qué tienes en mente/i).fill("Mensaje de prueba.");
+  await call;
 
   // A request the CSP blocks never reaches the network, so this would time out.
+  await passCaptcha(page);
   const request = page.waitForRequest(WEB3FORMS);
   await send.click();
   await request;

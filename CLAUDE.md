@@ -33,7 +33,7 @@ Astro 7 (static, prerendered) with one React 19 island (the contact form, from C
 - `src/data/services.js`: the services catalog (id, slug, icon, image, in the order the site shows them), merged with each service's texts from `es.services.items`; the cards and the service pages read it
 - `src/data/phoneCountries.js`: the countries of the contact form's phone list and their calling codes (CLB-56); the names come from `Intl.DisplayNames` when the site is built
 - `src/layouts`, `src/components`: `BaseLayout`, header, footer, section components
-- `src/islands`: the React contact form and its success dialog (CLB-15); the validation is in `src/utils/contactValidation.js`, and the texts reach it as a prop from `es.contact.form`
+- `src/islands`: the React contact form and its success dialog (CLB-15); the validation is in `src/utils/contactValidation.js`, the captcha (hCaptcha, loaded at the first touch of the form, CLB-49) in `src/utils/captcha.js`, and the texts reach it as a prop from `es.contact.form`
 - `src/scripts`: the browser scripts, each with its tests: `menu.js` (the phone menu, a modal dialog while open), `header.js` (slim header after scrolling and menu highlight), `skipLink.js` (moves the focus to the content) and `carousel.js` (service cards). The site has no scroll animations (owner decision, CLB-23)
 - `src/styles`: `tokens.css` (the only place with color, size and timing values), `global.css` (base styles, focus ring, reduced motion) and the page stylesheets
 - `src/assets/images/ai/`: the site images (WebP, under 200 KB each), used with `<Image>` of `astro:assets` through the `@assets` alias; `docs/ai-images.md` says how they are made

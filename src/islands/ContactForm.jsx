@@ -1,5 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import {
+  CAPTCHA_FIELD,
+  CAPTCHA_SITE_KEY,
+  captchaSize,
+  loadCaptcha,
+} from "../utils/captcha.js";
+import {
   CONTACT_METHODS,
   FIELD_ORDER,
   MESSAGE_MAX_LENGTH,
@@ -46,7 +52,8 @@ const FIELD_NAMES = /** @type {const} */ ({
  * The contact form: inline accessible errors, a sending state with the fields locked, a
  * confirmation dialog and a WhatsApp way out, with what the visitor wrote, when sending fails
  * or takes too long. It only sends through JavaScript, so the visitor never leaves the site for
- * a Web3Forms page.
+ * a Web3Forms page. A captcha (hCaptcha, CLB-49) is loaded at the first touch of the form, and
+ * nothing is sent without its answer.
  * @param {ContactFormProps} props What the form needs.
  * @returns {import("react").JSX.Element} The form.
  */
@@ -73,10 +80,29 @@ export default function ContactForm({
     /** @type {Partial<Record<ContactField, ContactError>>} */ ({}),
   );
   const [status, setStatus] = useState(
-    /** @type {"idle" | "sending" | "success" | "error" | "unavailable" | "timeout"} */ (
-      "idle"
-    ),
+    /**
+     * @type {"idle" | "sending" | "success" | "error" | "unavailable" | "timeout"
+     *   | "captcha"}
+     */ ("idle"),
   );
+  // True after a send that was stopped because the captcha had no answer yet.
+  const [captchaMissing, setCaptchaMissing] = useState(false);
+  // Where hCaptcha draws its widget, and what it gave back: the widget's id, the answer of
+  // the visitor (empty until they pass, and again once it is used or too old) and whether it
+  // said it cannot work. None of them changes what the form shows, so they are not state.
+  const captchaRef = useRef(/** @type {HTMLDivElement | null} */ (null));
+  const captchaJob = useRef(/** @type {Promise<boolean> | null} */ (null));
+  const captchaApi = useRef(
+    /** @type {import("../utils/captcha.js").CaptchaApi | null} */ (null),
+  );
+  const captchaWidget = useRef(/** @type {string | undefined} */ (undefined));
+  const captchaToken = useRef("");
+  const captchaBroken = useRef(false);
+  // True once the form has asked for the captcha by itself: a blocked script is not asked for
+  // again at every key, only when the visitor sends.
+  const captchaAsked = useRef(false);
+  // True once the widget is in the page.
+  const captchaDrawn = useRef(false);
   // What the message counter says aloud after the last change to the message.
   const [spoken, setSpoken] = useState(
     /** @type {ReturnType<typeof counterAnnouncement>} */ (null),
@@ -134,7 +160,10 @@ export default function ContactForm({
   }, [services, countries]);
 
   const failed =
-    status === "error" || status === "unavailable" || status === "timeout";
+    status === "error" ||
+    status === "unavailable" ||
+    status === "timeout" ||
+    status === "captcha";
 
   useEffect(() => {
     // The message is under the button, often off screen on a phone, and the button that had
@@ -147,11 +176,63 @@ export default function ContactForm({
 
   /**
    * Shows the message of a send that did not work.
-   * @param {"error" | "unavailable" | "timeout"} kind Which message.
+   * @param {"error" | "unavailable" | "timeout" | "captcha"} kind Which message.
    */
   const fail = (kind) => {
     setStatus(kind);
     setFailures((count) => count + 1);
+  };
+
+  /**
+   * Loads the captcha and draws it above the send button, once. It is called at the first touch
+   * of the form (`touchCaptcha`), so a visitor who only reads the page never loads it, and
+   * again before a send: after a failure it tries once more.
+   * @returns {Promise<boolean>} False when the captcha could not be loaded.
+   */
+  const ensureCaptcha = () => {
+    // Without a key the form cannot send, so it has nothing to protect.
+    if (!web3formsKey) return Promise.resolve(false);
+    captchaAsked.current = true;
+    captchaJob.current ??= loadCaptcha()
+      .then((api) => {
+        const box = captchaRef.current;
+        if (!box) return false;
+        captchaApi.current = api;
+        captchaWidget.current = api.render(box, {
+          sitekey: CAPTCHA_SITE_KEY,
+          size: captchaSize(formRef.current?.clientWidth ?? 0),
+          callback: (token) => {
+            captchaToken.current = token;
+            captchaBroken.current = false;
+            setCaptchaMissing(false);
+          },
+          "expired-callback": () => {
+            captchaToken.current = "";
+          },
+          "chalexpired-callback": () => {
+            captchaToken.current = "";
+          },
+          "error-callback": () => {
+            captchaToken.current = "";
+            captchaBroken.current = true;
+          },
+        });
+        captchaDrawn.current = true;
+        return true;
+      })
+      .catch(() => {
+        captchaJob.current = null;
+        return false;
+      });
+    return captchaJob.current;
+  };
+
+  /**
+   * The first touch of the form loads the captcha. Later touches do nothing, even when that
+   * load failed: a script a blocker refuses would be asked for again at every key.
+   */
+  const touchCaptcha = () => {
+    if (!captchaAsked.current) void ensureCaptcha();
   };
 
   /**
@@ -165,10 +246,14 @@ export default function ContactForm({
         counterAnnouncement(value.trim().length, values.message.trim().length),
       );
     }
+    touchCaptcha();
     setValues((current) => ({ ...current, [field]: value }));
     // An old failure message would sit next to a form that may now be fine.
     setStatus((current) =>
-      current === "error" || current === "unavailable" || current === "timeout"
+      current === "error" ||
+      current === "unavailable" ||
+      current === "timeout" ||
+      current === "captcha"
         ? "idle"
         : current,
     );
@@ -216,17 +301,43 @@ export default function ContactForm({
       return;
     }
 
+    // Read now: the event has no form any more once the captcha has been waited for.
     const form = event.currentTarget;
+    senderRef.current =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+    if (!captchaToken.current) {
+      // The visitor may send before the captcha is there (a form the browser filled in again,
+      // a slow connection), and a captcha that could not load gets one more try. The wait can
+      // take seconds: the form says it is working, and a second press does nothing.
+      if (!captchaDrawn.current) setStatus("sending");
+      const loaded = await ensureCaptcha();
+      if (!loaded || (!captchaToken.current && captchaBroken.current)) {
+        // A widget that said it cannot work starts again, so the next try is a fresh one.
+        if (loaded) {
+          captchaBroken.current = false;
+          captchaApi.current?.reset(captchaWidget.current);
+        }
+        // No captcha, no send: WhatsApp is the way out, with what the visitor wrote.
+        fail("captcha");
+        return;
+      }
+    }
+    if (!captchaToken.current) {
+      setStatus("idle");
+      setCaptchaMissing(true);
+      const widget = captchaRef.current?.querySelector("iframe");
+      widget?.focus({ preventScroll: true });
+      captchaRef.current?.scrollIntoView?.({ block: "center" });
+      return;
+    }
     const botcheck = /** @type {HTMLInputElement | null} */ (
       form.elements.namedItem("botcheck")
     );
     const name = values.name.trim();
     const email = values.email.trim();
     const phone = values.phone.trim();
-    senderRef.current =
-      document.activeElement instanceof HTMLElement
-        ? document.activeElement
-        : null;
     setStatus("sending");
     // Web3Forms may never answer: without a limit the form would say "sending" for ever.
     const controller = new AbortController();
@@ -256,6 +367,7 @@ export default function ContactForm({
             services.find((item) => item.slug === values.service)?.name ?? "",
           message: values.message.trim(),
           botcheck: botcheck?.checked ?? false,
+          [CAPTCHA_FIELD]: captchaToken.current,
         }),
       });
       const data = await response.json().catch(() => ({}));
@@ -277,6 +389,9 @@ export default function ContactForm({
       fail(timedOut ? "timeout" : "error");
     } finally {
       clearTimeout(timer);
+      // An answer of the captcha is good for one send: the next one needs a new answer.
+      captchaToken.current = "";
+      captchaApi.current?.reset(captchaWidget.current);
     }
   };
 
@@ -379,6 +494,9 @@ export default function ContactForm({
       className="cf"
       noValidate
       onSubmit={handleSubmit}
+      // The first touch of the form, with a finger, a mouse or the keyboard, loads the captcha.
+      onFocus={touchCaptcha}
+      onPointerDown={touchCaptcha}
       aria-busy={sending}
     >
       {/* Spam trap: hidden from people and screen readers, filled in by bots. */}
@@ -542,6 +660,13 @@ export default function ContactForm({
         {error("message")}
       </div>
 
+      {/* hCaptcha draws its checkbox here, in a frame of its own with its own name for screen
+          readers. Empty, and out of the layout, until the visitor touches the form. */}
+      <div ref={captchaRef} className="cf__captcha" />
+      <div className="cf__captcha-error" role="alert">
+        {captchaMissing && <p className="cf__error">{copy.captchaRequired}</p>}
+      </div>
+
       {/* The short privacy notice, with the full one at hand before sending, so sending is
           tacit consent to it (LFPDPPP, article 7). */}
       <p className="cf__note">
@@ -571,6 +696,7 @@ export default function ContactForm({
         {status === "error" && fallback(copy.failure, true)}
         {status === "unavailable" && fallback(copy.unavailable, true)}
         {status === "timeout" && fallback(copy.timeout, true)}
+        {status === "captcha" && fallback(copy.captchaFailure, true)}
       </div>
 
       <SuccessDialog

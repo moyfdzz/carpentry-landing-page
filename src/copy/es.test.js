@@ -193,7 +193,7 @@ describe("copy built from the site config", () => {
     // The old promise of no analytics must not come back while the tool is on.
     expect(text).not.toContain("no usa cookies, web beacons");
     // Every provider that receives the data is named, and the periods are in working days.
-    for (const provider of ["Web3Forms", "Cloudflare", "Resend"]) {
+    for (const provider of ["Web3Forms", "hCaptcha", "Cloudflare", "Resend"]) {
       expect(text).toContain(provider);
     }
     expect(text).not.toMatch(/\d+ días(?! hábiles)/);

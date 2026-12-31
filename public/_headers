@@ -5,8 +5,11 @@
 # responses without it are covered too (no default-src or script-src here: without Astro's hashes
 # they would block its inline scripts). Browsers apply both policies. HSTS has no
 # includeSubDomains or preload: the owner kept it that way at launch (CLB-25). See docs/adr/004.
+# connect-src also names hCaptcha, the captcha of the contact form (CLB-49): this file cannot
+# set a different policy for one page, and the <meta> policy allows hCaptcha on /contacto only,
+# so on every other page the two policies together still refuse it.
 /*
-  Content-Security-Policy: frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; img-src 'self'; font-src 'self'; manifest-src 'self'; connect-src 'self' https://api.web3forms.com
+  Content-Security-Policy: frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; img-src 'self'; font-src 'self'; manifest-src 'self'; connect-src 'self' https://api.web3forms.com https://hcaptcha.com https://*.hcaptcha.com
   Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY

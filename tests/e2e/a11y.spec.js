@@ -2,6 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { notFoundPath } from "./not-found-path.js";
 import { sampleServicePath, servicePaths } from "./service-paths.js";
+import { captchaCheckbox, mockCaptcha, passCaptcha } from "./captcha-mock.js";
 
 const WEB3FORMS = "https://api.web3forms.com/**";
 // WCAG 2.2 AA, plus the axe best practices (heading order, landmarks…).
@@ -92,6 +93,35 @@ test.describe("axe finds no violations", () => {
     await expectNoViolations(page);
   });
 
+  test("on the form with the captcha, and with its error", async ({ page }) => {
+    await mockCaptcha(page);
+    await open(page, "/contacto");
+    await page.getByLabel(/qué tienes en mente/i).fill("Una mesa de 2 m.");
+    await page.getByLabel("Nombre").fill("Prueba automática");
+    await page.getByLabel("Correo electrónico").fill("prueba@example.com");
+    await expect(captchaCheckbox(page)).toBeVisible();
+    await expectNoViolations(page);
+    // Sent without ticking the box.
+    await page.getByRole("button", { name: "Enviar" }).click();
+    await expect(page.getByRole("alert")).toContainText(
+      "marca la casilla de verificación",
+    );
+    await expectNoViolations(page);
+  });
+
+  test("on the form when the captcha cannot load", async ({ page }) => {
+    await mockCaptcha(page, { blocked: true });
+    await open(page, "/contacto");
+    await page.getByLabel(/qué tienes en mente/i).fill("Una mesa de 2 m.");
+    await page.getByLabel("Nombre").fill("Prueba automática");
+    await page.getByLabel("Correo electrónico").fill("prueba@example.com");
+    await page.getByRole("button", { name: "Enviar" }).click();
+    await expect(
+      page.getByRole("status").getByRole("link", { name: /WhatsApp/ }),
+    ).toBeVisible();
+    await expectNoViolations(page);
+  });
+
   test("on the form with errors", async ({ page }) => {
     await open(page, "/contacto");
     await page.getByRole("button", { name: "Enviar" }).click();
@@ -105,6 +135,7 @@ test.describe("axe finds no violations", () => {
   ]) {
     test(`on the form ${state}`, async ({ page }) => {
       // No test ever sends a real message.
+      await mockCaptcha(page);
       await page.route(WEB3FORMS, (route) =>
         route.fulfill({ status, json: { success } }),
       );
@@ -112,6 +143,7 @@ test.describe("axe finds no violations", () => {
       await page.getByLabel(/qué tienes en mente/i).fill("Una mesa de 2 m.");
       await page.getByLabel("Nombre").fill("Prueba automática");
       await page.getByLabel("Correo electrónico").fill("prueba@example.com");
+      await passCaptcha(page);
       await page.getByRole("button", { name: "Enviar" }).click();
       await expect(
         success
@@ -124,11 +156,13 @@ test.describe("axe finds no violations", () => {
 
   test("on the form while it sends", async ({ page }) => {
     // Web3Forms never answers, so the form stays locked. No test ever sends a real message.
+    await mockCaptcha(page);
     await page.route(WEB3FORMS, () => {});
     await open(page, "/contacto");
     await page.getByLabel(/qué tienes en mente/i).fill("Una mesa de 2 m.");
     await page.getByLabel("Nombre").fill("Prueba automática");
     await page.getByLabel("Correo electrónico").fill("prueba@example.com");
+    await passCaptcha(page);
     await page.getByRole("button", { name: "Enviar" }).click();
     await expect(
       page.getByRole("button", { name: "Enviando…" }),
@@ -140,11 +174,13 @@ test.describe("axe finds no violations", () => {
   test("on the form after a send with no answer", async ({ page }) => {
     // The clock of the page is ours, so the test does not wait for the form to give up.
     await page.clock.install();
+    await mockCaptcha(page);
     await page.route(WEB3FORMS, () => {});
     await open(page, "/contacto");
     await page.getByLabel(/qué tienes en mente/i).fill("Una mesa de 2 m.");
     await page.getByLabel("Nombre").fill("Prueba automática");
     await page.getByLabel("Correo electrónico").fill("prueba@example.com");
+    await passCaptcha(page);
     await page.getByRole("button", { name: "Enviar" }).click();
     await expect(
       page.getByRole("button", { name: "Enviando…" }),

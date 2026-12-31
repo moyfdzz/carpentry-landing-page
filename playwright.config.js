@@ -15,7 +15,15 @@ export default defineConfig({
   use: {
     baseURL: `http://localhost:${PORT}`,
     trace: "on-first-retry",
-    launchOptions: { executablePath },
+    launchOptions: {
+      executablePath,
+      // No test may reach the real hCaptcha (the captcha of the contact form, CLB-49): its
+      // names resolve to nothing here. A spec that needs the captcha answers for it itself
+      // (tests/e2e/captcha-mock.js), before the browser ever looks the name up.
+      args: [
+        "--host-resolver-rules=MAP hcaptcha.com ~NOTFOUND, MAP *.hcaptcha.com ~NOTFOUND",
+      ],
+    },
   },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },

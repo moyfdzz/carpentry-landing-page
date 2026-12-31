@@ -565,6 +565,14 @@ export const es = {
       timeout:
         "El envío está tardando demasiado y no sabemos si tu mensaje llegó. Para no enviarlo dos veces,",
       noscript: "Para usar el formulario activa JavaScript, o",
+      // The captcha above the send button (hCaptcha, CLB-49). The first one is shown when the
+      // visitor sends without ticking its box; the second, followed by the WhatsApp link, when
+      // the captcha cannot load or work (a blocker, no connection), since nothing is sent
+      // without it.
+      captchaRequired:
+        "Antes de enviar, marca la casilla de verificación que está arriba del botón.",
+      captchaFailure:
+        "No pudimos cargar la verificación que protege el formulario del spam, y sin ella no podemos enviar tu mensaje. Revisa tu conexión o tu bloqueador de anuncios e inténtalo de nuevo, o",
       whatsappCta: "escríbenos por WhatsApp.",
       // What the WhatsApp chat starts with after a send that failed: one line per field the
       // visitor filled in, so nothing has to be typed again.
@@ -613,6 +621,7 @@ export const es = {
           ],
           "No pedimos datos personales sensibles, como los de salud, religión, origen étnico u opiniones políticas, ni datos financieros o patrimoniales. Por favor no los incluyas en tu mensaje.",
           "Cuando visitas el sitio, el servicio que lo aloja (Cloudflare) registra de forma automática datos técnicos de la conexión: la dirección IP, el navegador y la página que se pide. Los usa para mostrar las páginas y protegerlas de ataques; nosotros no los usamos para identificarte.",
+          "Cuando empiezas a usar el formulario se carga hCaptcha, el servicio que comprueba que quien lo envía es una persona y no un programa automático. Para hacerlo, hCaptcha recoge de forma automática datos técnicos, como tu dirección IP, datos de tu navegador y de tu dispositivo, y cómo usas la casilla de verificación; nosotros no recibimos esos datos, solo el resultado de la comprobación.",
           "Además, para medir las visitas, Cloudflare Web Analytics recoge qué página ves y desde cuál llegaste, tu país, el tipo de dispositivo, el navegador y el sistema operativo, cómo se cargó la página y cuánto tardó, y cómo respondió mientras la usabas, incluidas las partes que tardaron o se movieron.",
         ],
       },
@@ -645,6 +654,7 @@ export const es = {
           "Para funcionar usamos proveedores que tratan tus datos por nuestra cuenta, para darnos su servicio y conforme a sus propios términos y avisos de privacidad:",
           [
             "Web3Forms, que recibe el formulario y nos lo envía por correo electrónico.",
+            "hCaptcha (de la empresa Intuition Machines, Inc.), que protege el formulario del spam comprobando que quien lo envía es una persona.",
             "Cloudflare, que aloja y protege este sitio, mide sus visitas y nos reenvía los correos que mandas a la dirección de nuestro dominio.",
             "Resend, que envía los correos con los que te respondemos desde la dirección de nuestro dominio.",
             "El servicio de correo electrónico donde recibimos tus mensajes.",
@@ -703,6 +713,7 @@ export const es = {
           "Para medir las visitas, este sitio usa Cloudflare Web Analytics, una herramienta de analítica que funciona con un pequeño programa (web beacon) en cada página. Según Cloudflare, no usa cookies ni el almacenamiento de tu navegador para medir, y no sigue a las personas de un sitio a otro. Nosotros vemos cifras de conjunto, no quién eres.",
           "Puedes impedir esta medición con un bloqueador de anuncios o de rastreadores, o desactivando JavaScript en tu navegador. Sin JavaScript no funcionan el formulario de contacto ni el menú en el celular, pero sí los enlaces del final de cada página, y puedes escribirnos por WhatsApp o por correo, o llamarnos.",
           "El sitio no usa cookies de publicidad ni otras tecnologías para rastrearte. Si Cloudflare detecta tráfico sospechoso, puede guardar una cookie técnica, necesaria para proteger el sitio, que no sirve para rastrearte. Los enlaces a WhatsApp, Facebook e Instagram te llevan a esos sitios, que tienen sus propias políticas.",
+          "En la página de contacto, la verificación de hCaptcha se carga solo cuando empiezas a usar el formulario. Para funcionar y detectar abusos, hCaptcha puede guardar cookies técnicas propias o usar el almacenamiento de tu navegador. Si prefieres no cargarla, no uses el formulario: escríbenos por WhatsApp o por correo, o llámanos.",
         ],
       },
       {
