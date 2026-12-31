@@ -86,11 +86,7 @@ for (const path of PAGES) {
       expect(policy).toContain(
         `connect-src 'self' https://api.web3forms.com ${CAPTCHA.join(" ")}`,
       );
-      expect(policy).toMatch(
-        new RegExp(
-          `style-src 'self' ${CAPTCHA.join(" ").replaceAll("*", "\\*")}`,
-        ),
-      );
+      expect(policy).toContain(`style-src 'self' ${CAPTCHA.join(" ")}`);
     } else {
       // No other page lets hCaptcha in.
       expect(policy).not.toContain("hcaptcha");
