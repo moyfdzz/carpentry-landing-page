@@ -719,56 +719,73 @@ html:has(.nav__panel--open) {
 }
 
 /* -------------------- FAQ Section -------------------- */
-/* A column narrow enough to read, as the steps above it. */
-.FAQ__header,
-.accordion {
-  max-width: 80rem;
-  margin-inline: auto;
+/* The title and its button on the left, the questions on the right, each in its own card (owner,
+   2026-12-31, CLB-59). One column below the laptop width, the title first. */
+.FAQ__container {
+  display: grid;
+  gap: var(--space-6);
+  align-items: start;
 }
 
 .FAQ__header {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 2rem;
+  gap: var(--space-5);
 }
 
-@media screen and (min-width: 768px) {
-  .FAQ__header {
-    flex-direction: row;
-    /* With a large browser font the button goes under the title instead of out of the column. */
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: end;
+/* In em, as the header: with a large browser font the two columns start later, when the title
+   still fits in its column. */
+@media screen and (min-width: 64em) {
+  .FAQ__container {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: var(--space-8);
   }
 }
 
-/* The button of the header is a Button component: it keeps its text on one line beside the
-   title. */
-.FAQ__header .btn {
-  flex: none;
+/* Stays in view under the fixed header while the questions scroll past, where the menu link to
+   the section leaves it; the grid row ends with the questions, so it never leaves the section.
+   Not on a screen too short to hold it. */
+@media screen and (min-width: 64em) and (min-height: 30em) {
+  .FAQ__header {
+    position: sticky;
+    top: var(--header-offset);
+  }
 }
 
 .FAQ__title {
   font-size: var(--text-3xl);
   font-weight: 500;
-  max-width: 45rem;
 }
 
-/* No box behind a question: only a thin line between them, on the page color. */
+.accordion {
+  display: grid;
+  gap: var(--space-3);
+}
+
+/* The same card as the Card component. */
 .accordion__item {
-  margin-top: 3rem;
+  background-color: var(--color-surface-raised);
+  border: 0.1rem solid var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--duration-base) var(--ease);
+}
+
+.accordion__item[open] {
+  box-shadow: var(--shadow-md);
 }
 
 .accordion__link {
-  width: 100%;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: var(--space-3);
+  min-height: var(--target-size);
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-5);
+  /* The focus ring follows the card. */
+  border-radius: var(--radius-lg);
   color: var(--color-text);
-  background-color: transparent;
-  border-bottom: 0.1rem solid var(--color-border);
-  padding: 1rem 0;
   cursor: pointer;
   /* The arrow replaces the browser's triangle. */
   list-style: none;
@@ -779,23 +796,23 @@ html:has(.nav__panel--open) {
 }
 
 .accordion__title {
-  font-size: var(--text-lg);
+  font-size: var(--text-md);
   font-weight: 500;
   color: var(--color-text);
   text-wrap: balance;
-  transition: all var(--duration-fast) var(--ease);
+  transition: color var(--duration-fast) var(--ease);
 }
 
 /* Only the clickable question reacts, not the open answer below it. */
 .accordion__link:hover .accordion__title {
   color: var(--color-primary);
-  transform: translateX(0.4rem);
 }
 
 /* The arrow points down on a closed question and up on an open one. content-box: the padding
    goes around the 1em icon instead of eating it. */
 .accordion__icon {
   box-sizing: content-box;
+  flex: none;
   color: var(--color-text);
   padding: 0.8rem;
   transition: transform var(--duration-slow) var(--ease);
@@ -805,14 +822,12 @@ html:has(.nav__panel--open) {
   transform: rotate(180deg);
 }
 
-.answer {
-  background: var(--color-primary);
-}
-
 .answer__text {
-  color: var(--color-on-primary);
+  /* A readable line where the card is wider than one, as on a tablet. */
+  max-width: calc(var(--measure) + 2 * var(--space-5));
+  color: var(--color-text-muted);
   font-size: var(--text-base);
-  padding: var(--space-5);
+  padding: 0 var(--space-5) var(--space-5);
   text-wrap: pretty;
 }
 

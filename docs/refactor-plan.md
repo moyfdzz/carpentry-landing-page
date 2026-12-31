@@ -116,8 +116,12 @@ Status as of 2026-12-25. Keep this table up to date in each PR.
 | CLB-45 | Home page layout fixes                                   | M5 · Audit 2026-12    | Done      |
 | CLB-46 | Right image sizes for the service cards                  | M5 · Audit 2026-12    | Done      |
 | CLB-47 | Lighthouse weight budgets                                | M5 · Audit 2026-12    | Done      |
-| CLB-48 | Secret scan before every commit                          | M5 · Audit 2026-12    | In Review |
+| CLB-48 | Secret scan before every commit                          | M5 · Audit 2026-12    | Done      |
+| CLB-49 | Captcha on the contact form                              | M5 · Audit 2026-12    | Dropped   |
 | CLB-56 | Country selector for the phone field                     | M5 · Audit 2026-12    | Done      |
+| CLB-57 | Migrate to @astrojs/cloudflare 15                        | M5 · Audit 2026-12    | Todo      |
+| CLB-58 | Wording of the phone error for other countries           | M5 · Audit 2026-12    | Todo      |
+| CLB-59 | Questions section in two columns with cards              | M5 · Audit 2026-12    | In Review |
 
 ## Order and dependencies
 

@@ -67,6 +67,6 @@ Every GitHub Action is pinned to a full commit SHA with its version in a comment
 These are set once in GitHub (Settings, Rules, Rulesets, for `main`; in place since 2026-11-26, with Lighthouse not required):
 
 - Require a pull request before merging (0 required approvals is fine for a solo project)
-- Require status checks to pass: **Quality checks**, **End-to-end tests**, **PR title**
+- Require status checks to pass: **Quality checks**, **End-to-end tests**, **PR title**, **Secrets (gitleaks)**, **CodeQL (JS/TS)**, **Dependency review**
 - Block force pushes and branch deletion
 - Allow squash merging only, and automatically delete head branches after merge (already set in Settings, General)
