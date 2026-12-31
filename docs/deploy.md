@@ -4,7 +4,7 @@ The site is static: `npm run build` writes everything to `dist/client`, and Clou
 
 ## How it works
 
-- `wrangler.jsonc` holds the Worker name, the compatibility date and `keep_vars` (variables set in the dashboard survive a deploy).
+- `wrangler.jsonc` holds the Worker name, the compatibility date, `keep_vars` (variables set in the dashboard survive a deploy), and the two switches of the `workers.dev` addresses: `workers_dev: false` (production answers only at its own domain, not at `carpentry-landing-page.<account>.workers.dev`, which would be a second copy of the site; CLB-50) and `preview_urls: true` (the preview addresses of pull requests stay on). A deploy applies both, so a change made to them in the dashboard lasts only until the next one.
 - `npm run build` runs `astro build`. The Cloudflare adapter writes `dist/client/wrangler.json` and `.wrangler/deploy/config.json`, which tells `wrangler deploy` to use the generated configuration, so no `main` or `assets` entry is needed in `wrangler.jsonc`.
 - `npx wrangler deploy --dry-run` after a build shows what would be uploaded without sending anything.
 - `main` deploys to production. Any other branch is uploaded as a **version** with its own preview URL (`npx wrangler versions upload`), and Workers Builds comments the link on the pull request.
@@ -49,7 +49,7 @@ Public values that the browser needs are build variables (Settings, Build, Varia
 
 1. Open a pull request: Workers Builds adds a check and a comment with the preview URL. Open it on a phone and on a laptop.
 2. After the merge, the production build runs on `main`. Open `https://www.carpinterialagosdelbosque.com`.
-3. `/index.html` must answer with a 301 to `/`, and `/contact.html` with a 301 to `/contacto`.
+3. `/index.html` must answer with a 301 to `/`, and `/contact.html` with a 301 to `/contacto`. The production `workers.dev` address must not serve the site, and the preview link of an open pull request must still open.
 4. After a change in the dashboard: `http://` and the address without `www` must end, with 301s, at the `https://www.` address of the same page.
 
 ## Search Console

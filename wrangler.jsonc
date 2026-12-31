@@ -4,6 +4,11 @@
   "compatibility_date": "2026-11-01",
   // Keep the variables set in the Cloudflare dashboard when a deploy from GitHub runs.
   "keep_vars": true,
+  // The site answers only at its own domain (a custom domain set in the dashboard): the
+  // workers.dev address of production would be a second copy of it (CLB-50). The preview
+  // addresses of the versions that pull requests upload stay on.
+  "workers_dev": false,
+  "preview_urls": true,
   // An address without a file gets 404.html (src/pages/404.astro) with the status 404, instead
   // of an empty answer.
   "assets": { "not_found_handling": "404-page" },
